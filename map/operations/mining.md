@@ -2,7 +2,7 @@
 
 # Mining — operations
 
-Accessor: `client.mining` · Source: `binance_public_spot_api/apis/mining.py` · 13 operations
+Accessor: `client.mining` · Source: `binance/apis/mining.py` · 13 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,9 +20,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MiningStatisticsUserListResponse` | `binance_public_spot_api/models/sapi_v1_mining_statistics_user_list_response.py` |
-| `AccountListUserDataErrorBody` | `binance_public_spot_api/errors/account_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MiningStatisticsUserListResponse` | `binance/models/sapi_v1_mining_statistics_user_list_response.py` |
+| `AccountListUserDataErrorBody` | `binance/errors/account_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.mining.acquiring_algorithm_market_data
 
@@ -36,9 +36,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MiningPubAlgoListResponse` | `binance_public_spot_api/models/sapi_v1_mining_pub_algo_list_response.py` |
-| `AcquiringAlgorithmMarketDataErrorBody` | `binance_public_spot_api/errors/acquiring_algorithm_market_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MiningPubAlgoListResponse` | `binance/models/sapi_v1_mining_pub_algo_list_response.py` |
+| `AcquiringAlgorithmMarketDataErrorBody` | `binance/errors/acquiring_algorithm_market_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.mining.acquiring_coin_name_market_data
 
@@ -52,9 +52,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MiningPubCoinListResponse` | `binance_public_spot_api/models/sapi_v1_mining_pub_coin_list_response.py` |
-| `AcquiringCoinNameMarketDataErrorBody` | `binance_public_spot_api/errors/acquiring_coin_name_market_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MiningPubCoinListResponse` | `binance/models/sapi_v1_mining_pub_coin_list_response.py` |
+| `AcquiringCoinNameMarketDataErrorBody` | `binance/errors/acquiring_coin_name_market_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.mining.cancel_hashrate_resale_configuration_user_data
 
@@ -70,9 +70,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MiningHashTransferConfigCancelResponse` | `binance_public_spot_api/models/sapi_v1_mining_hash_transfer_config_cancel_response.py` |
-| `CancelHashrateResaleConfigurationUserDataErrorBody` | `binance_public_spot_api/errors/cancel_hashrate_resale_configuration_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MiningHashTransferConfigCancelResponse` | `binance/models/sapi_v1_mining_hash_transfer_config_cancel_response.py` |
+| `CancelHashrateResaleConfigurationUserDataErrorBody` | `binance/errors/cancel_hashrate_resale_configuration_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.mining.earnings_list_user_data
 
@@ -88,9 +88,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MiningPaymentListResponse` | `binance_public_spot_api/models/sapi_v1_mining_payment_list_response.py` |
-| `EarningsListUserDataErrorBody` | `binance_public_spot_api/errors/earnings_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MiningPaymentListResponse` | `binance/models/sapi_v1_mining_payment_list_response.py` |
+| `EarningsListUserDataErrorBody` | `binance/errors/earnings_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.mining.extra_bonus_list_user_data
 
@@ -106,9 +106,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MiningPaymentOtherResponse` | `binance_public_spot_api/models/sapi_v1_mining_payment_other_response.py` |
-| `ExtraBonusListUserDataErrorBody` | `binance_public_spot_api/errors/extra_bonus_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MiningPaymentOtherResponse` | `binance/models/sapi_v1_mining_payment_other_response.py` |
+| `ExtraBonusListUserDataErrorBody` | `binance/errors/extra_bonus_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.mining.hashrate_resale_details_user_data
 
@@ -124,9 +124,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MiningHashTransferProfitDetailsResponse` | `binance_public_spot_api/models/sapi_v1_mining_hash_transfer_profit_details_response.py` |
-| `HashrateResaleDetailsUserDataErrorBody` | `binance_public_spot_api/errors/hashrate_resale_details_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MiningHashTransferProfitDetailsResponse` | `binance/models/sapi_v1_mining_hash_transfer_profit_details_response.py` |
+| `HashrateResaleDetailsUserDataErrorBody` | `binance/errors/hashrate_resale_details_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.mining.hashrate_resale_list_user_data
 
@@ -142,9 +142,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MiningHashTransferConfigDetailsListResponse` | `binance_public_spot_api/models/sapi_v1_mining_hash_transfer_config_details_list_response.py` |
-| `HashrateResaleListUserDataErrorBody` | `binance_public_spot_api/errors/hashrate_resale_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MiningHashTransferConfigDetailsListResponse` | `binance/models/sapi_v1_mining_hash_transfer_config_details_list_response.py` |
+| `HashrateResaleListUserDataErrorBody` | `binance/errors/hashrate_resale_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.mining.hashrate_resale_request_user_data
 
@@ -160,9 +160,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MiningHashTransferConfigResponse` | `binance_public_spot_api/models/sapi_v1_mining_hash_transfer_config_response.py` |
-| `HashrateResaleRequestUserDataErrorBody` | `binance_public_spot_api/errors/hashrate_resale_request_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MiningHashTransferConfigResponse` | `binance/models/sapi_v1_mining_hash_transfer_config_response.py` |
+| `HashrateResaleRequestUserDataErrorBody` | `binance/errors/hashrate_resale_request_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.mining.mining_account_earning_user_data
 
@@ -178,9 +178,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MiningPaymentUidResponse` | `binance_public_spot_api/models/sapi_v1_mining_payment_uid_response.py` |
-| `MiningAccountEarningUserDataErrorBody` | `binance_public_spot_api/errors/mining_account_earning_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MiningPaymentUidResponse` | `binance/models/sapi_v1_mining_payment_uid_response.py` |
+| `MiningAccountEarningUserDataErrorBody` | `binance/errors/mining_account_earning_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.mining.request_for_detail_miner_list_user_data
 
@@ -196,9 +196,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MiningWorkerDetailResponse` | `binance_public_spot_api/models/sapi_v1_mining_worker_detail_response.py` |
-| `RequestForDetailMinerListUserDataErrorBody` | `binance_public_spot_api/errors/request_for_detail_miner_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MiningWorkerDetailResponse` | `binance/models/sapi_v1_mining_worker_detail_response.py` |
+| `RequestForDetailMinerListUserDataErrorBody` | `binance/errors/request_for_detail_miner_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.mining.request_for_miner_list_user_data
 
@@ -214,9 +214,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MiningWorkerListResponse` | `binance_public_spot_api/models/sapi_v1_mining_worker_list_response.py` |
-| `RequestForMinerListUserDataErrorBody` | `binance_public_spot_api/errors/request_for_miner_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MiningWorkerListResponse` | `binance/models/sapi_v1_mining_worker_list_response.py` |
+| `RequestForMinerListUserDataErrorBody` | `binance/errors/request_for_miner_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.mining.statistic_list_user_data
 
@@ -232,7 +232,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MiningStatisticsUserStatusResponse` | `binance_public_spot_api/models/sapi_v1_mining_statistics_user_status_response.py` |
-| `StatisticListUserDataErrorBody` | `binance_public_spot_api/errors/statistic_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MiningStatisticsUserStatusResponse` | `binance/models/sapi_v1_mining_statistics_user_status_response.py` |
+| `StatisticListUserDataErrorBody` | `binance/errors/statistic_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 

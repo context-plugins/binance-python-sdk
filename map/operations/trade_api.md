@@ -2,7 +2,7 @@
 
 # TradeApi — operations
 
-Accessor: `client.trade_api` · Source: `binance_public_spot_api/apis/trade_api.py` · 23 operations
+Accessor: `client.trade_api` · Source: `binance/apis/trade_api.py` · 23 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,9 +20,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Account` | `binance_public_spot_api/models/account.py` |
-| `AccountInformationUserDataErrorBody` | `binance_public_spot_api/errors/account_information_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `Account` | `binance/models/account.py` |
+| `AccountInformationUserDataErrorBody` | `binance/errors/account_information_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.account_trade_list_user_data
 
@@ -38,9 +38,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `MyTrade` | `binance_public_spot_api/models/my_trade.py` |
-| `AccountTradeListUserDataErrorBody` | `binance_public_spot_api/errors/account_trade_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `MyTrade` | `binance/models/my_trade.py` |
+| `AccountTradeListUserDataErrorBody` | `binance/errors/account_trade_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.all_orders_user_data
 
@@ -56,9 +56,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `OrderDetails` | `binance_public_spot_api/models/order_details.py` |
-| `AllOrdersUserDataErrorBody` | `binance_public_spot_api/errors/all_orders_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `OrderDetails` | `binance/models/order_details.py` |
+| `AllOrdersUserDataErrorBody` | `binance/errors/all_orders_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.cancel_oco_trade
 
@@ -74,9 +74,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `OcoOrder` | `binance_public_spot_api/models/oco_order.py` |
-| `CancelOcoTradeErrorBody` | `binance_public_spot_api/errors/cancel_oco_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `OcoOrder` | `binance/models/oco_order.py` |
+| `CancelOcoTradeErrorBody` | `binance/errors/cancel_oco_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.cancel_order_trade
 
@@ -92,10 +92,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `CancelRestrictionsOrStr` | `binance_public_spot_api/models/enums/cancel_restrictions.py` |
-| `Order` | `binance_public_spot_api/models/order.py` |
-| `CancelOrderTradeErrorBody` | `binance_public_spot_api/errors/cancel_order_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `CancelRestrictionsOrStr` | `binance/models/enums/cancel_restrictions.py` |
+| `Order` | `binance/models/order.py` |
+| `CancelOrderTradeErrorBody` | `binance/errors/cancel_order_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.cancel_all_open_orders_on_a_symbol_trade
 
@@ -111,9 +111,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ApiV3OpenOrdersResponse` | `binance_public_spot_api/models/unions/api_v3_open_orders_response.py` |
-| `CancelAllOpenOrdersOnASymbolTradeErrorBody` | `binance_public_spot_api/errors/cancel_all_open_orders_on_a_symbol_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `ApiV3OpenOrdersResponse` | `binance/models/unions/api_v3_open_orders_response.py` |
+| `CancelAllOpenOrdersOnASymbolTradeErrorBody` | `binance/errors/cancel_all_open_orders_on_a_symbol_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.cancel_an_existing_order_and_send_a_new_order_trade
 
@@ -129,15 +129,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SideOrStr` | `binance_public_spot_api/models/enums/side.py` |
-| `Type1OrStr` | `binance_public_spot_api/models/enums/type1.py` |
-| `CancelRestrictionsOrStr` | `binance_public_spot_api/models/enums/cancel_restrictions.py` |
-| `TimeInForceOrStr` | `binance_public_spot_api/models/enums/time_in_force.py` |
-| `NewOrderRespTypeOrStr` | `binance_public_spot_api/models/enums/new_order_resp_type.py` |
-| `SelfTradePreventionModeOrStr` | `binance_public_spot_api/models/enums/self_trade_prevention_mode.py` |
-| `ApiV3OrderCancelReplaceResponse` | `binance_public_spot_api/models/api_v3_order_cancel_replace_response.py` |
-| `CancelAnExistingOrderAndSendANewOrderTradeErrorBody` | `binance_public_spot_api/errors/cancel_an_existing_order_and_send_a_new_order_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SideOrStr` | `binance/models/enums/side.py` |
+| `Type1OrStr` | `binance/models/enums/type1.py` |
+| `CancelRestrictionsOrStr` | `binance/models/enums/cancel_restrictions.py` |
+| `TimeInForceOrStr` | `binance/models/enums/time_in_force.py` |
+| `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
+| `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
+| `ApiV3OrderCancelReplaceResponse` | `binance/models/api_v3_order_cancel_replace_response.py` |
+| `CancelAnExistingOrderAndSendANewOrderTradeErrorBody` | `binance/errors/cancel_an_existing_order_and_send_a_new_order_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.current_open_orders_user_data
 
@@ -153,9 +153,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `OrderDetails` | `binance_public_spot_api/models/order_details.py` |
-| `CurrentOpenOrdersUserDataErrorBody` | `binance_public_spot_api/errors/current_open_orders_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `OrderDetails` | `binance/models/order_details.py` |
+| `CurrentOpenOrdersUserDataErrorBody` | `binance/errors/current_open_orders_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.new_order_trade
 
@@ -171,14 +171,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SideOrStr` | `binance_public_spot_api/models/enums/side.py` |
-| `Type1OrStr` | `binance_public_spot_api/models/enums/type1.py` |
-| `TimeInForceOrStr` | `binance_public_spot_api/models/enums/time_in_force.py` |
-| `NewOrderRespTypeOrStr` | `binance_public_spot_api/models/enums/new_order_resp_type.py` |
-| `SelfTradePreventionModeOrStr` | `binance_public_spot_api/models/enums/self_trade_prevention_mode.py` |
-| `ApiV3OrderResponse` | `binance_public_spot_api/models/unions/api_v3_order_response.py` |
-| `NewOrderTradeErrorBody` | `binance_public_spot_api/errors/new_order_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SideOrStr` | `binance/models/enums/side.py` |
+| `Type1OrStr` | `binance/models/enums/type1.py` |
+| `TimeInForceOrStr` | `binance/models/enums/time_in_force.py` |
+| `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
+| `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
+| `ApiV3OrderResponse` | `binance/models/unions/api_v3_order_response.py` |
+| `NewOrderTradeErrorBody` | `binance/errors/new_order_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.new_order_list_oto_trade
 
@@ -194,17 +194,17 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `WorkingTypeOrStr` | `binance_public_spot_api/models/enums/working_type.py` |
-| `WorkingSideOrStr` | `binance_public_spot_api/models/enums/working_side.py` |
-| `PendingTypeOrStr` | `binance_public_spot_api/models/enums/pending_type.py` |
-| `PendingSideOrStr` | `binance_public_spot_api/models/enums/pending_side.py` |
-| `NewOrderRespTypeOrStr` | `binance_public_spot_api/models/enums/new_order_resp_type.py` |
-| `SelfTradePreventionModeOrStr` | `binance_public_spot_api/models/enums/self_trade_prevention_mode.py` |
-| `WorkingTimeInForceOrStr` | `binance_public_spot_api/models/enums/working_time_in_force.py` |
-| `PendingTimeInForceOrStr` | `binance_public_spot_api/models/enums/pending_time_in_force.py` |
-| `ApiV3OrderListOtoResponse` | `binance_public_spot_api/models/api_v3_order_list_oto_response.py` |
-| `NewOrderListOtoTradeErrorBody` | `binance_public_spot_api/errors/new_order_list_oto_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `WorkingTypeOrStr` | `binance/models/enums/working_type.py` |
+| `WorkingSideOrStr` | `binance/models/enums/working_side.py` |
+| `PendingTypeOrStr` | `binance/models/enums/pending_type.py` |
+| `PendingSideOrStr` | `binance/models/enums/pending_side.py` |
+| `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
+| `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
+| `WorkingTimeInForceOrStr` | `binance/models/enums/working_time_in_force.py` |
+| `PendingTimeInForceOrStr` | `binance/models/enums/pending_time_in_force.py` |
+| `ApiV3OrderListOtoResponse` | `binance/models/api_v3_order_list_oto_response.py` |
+| `NewOrderListOtoTradeErrorBody` | `binance/errors/new_order_list_oto_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.new_order_list_otoco_trade
 
@@ -220,19 +220,19 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `WorkingTypeOrStr` | `binance_public_spot_api/models/enums/working_type.py` |
-| `WorkingSideOrStr` | `binance_public_spot_api/models/enums/working_side.py` |
-| `PendingSideOrStr` | `binance_public_spot_api/models/enums/pending_side.py` |
-| `PendingAboveTypeOrStr` | `binance_public_spot_api/models/enums/pending_above_type.py` |
-| `NewOrderRespTypeOrStr` | `binance_public_spot_api/models/enums/new_order_resp_type.py` |
-| `SelfTradePreventionModeOrStr` | `binance_public_spot_api/models/enums/self_trade_prevention_mode.py` |
-| `WorkingTimeInForceOrStr` | `binance_public_spot_api/models/enums/working_time_in_force.py` |
-| `PendingAboveTimeInForceOrStr` | `binance_public_spot_api/models/enums/pending_above_time_in_force.py` |
-| `PendingBelowTypeOrStr` | `binance_public_spot_api/models/enums/pending_below_type.py` |
-| `PendingBelowTimeInForceOrStr` | `binance_public_spot_api/models/enums/pending_below_time_in_force.py` |
-| `ApiV3OrderListOtocoResponse` | `binance_public_spot_api/models/api_v3_order_list_otoco_response.py` |
-| `NewOrderListOtocoTradeErrorBody` | `binance_public_spot_api/errors/new_order_list_otoco_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `WorkingTypeOrStr` | `binance/models/enums/working_type.py` |
+| `WorkingSideOrStr` | `binance/models/enums/working_side.py` |
+| `PendingSideOrStr` | `binance/models/enums/pending_side.py` |
+| `PendingAboveTypeOrStr` | `binance/models/enums/pending_above_type.py` |
+| `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
+| `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
+| `WorkingTimeInForceOrStr` | `binance/models/enums/working_time_in_force.py` |
+| `PendingAboveTimeInForceOrStr` | `binance/models/enums/pending_above_time_in_force.py` |
+| `PendingBelowTypeOrStr` | `binance/models/enums/pending_below_type.py` |
+| `PendingBelowTimeInForceOrStr` | `binance/models/enums/pending_below_time_in_force.py` |
+| `ApiV3OrderListOtocoResponse` | `binance/models/api_v3_order_list_otoco_response.py` |
+| `NewOrderListOtocoTradeErrorBody` | `binance/errors/new_order_list_otoco_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.new_order_list_oco_trade
 
@@ -248,14 +248,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SideOrStr` | `binance_public_spot_api/models/enums/side.py` |
-| `AboveTimeInForceOrStr` | `binance_public_spot_api/models/enums/above_time_in_force.py` |
-| `BelowTimeInForceOrStr` | `binance_public_spot_api/models/enums/below_time_in_force.py` |
-| `NewOrderRespTypeOrStr` | `binance_public_spot_api/models/enums/new_order_resp_type.py` |
-| `SelfTradePreventionModeOrStr` | `binance_public_spot_api/models/enums/self_trade_prevention_mode.py` |
-| `ApiV3OrderListOcoResponse` | `binance_public_spot_api/models/api_v3_order_list_oco_response.py` |
-| `NewOrderListOcoTradeErrorBody` | `binance_public_spot_api/errors/new_order_list_oco_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SideOrStr` | `binance/models/enums/side.py` |
+| `AboveTimeInForceOrStr` | `binance/models/enums/above_time_in_force.py` |
+| `BelowTimeInForceOrStr` | `binance/models/enums/below_time_in_force.py` |
+| `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
+| `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
+| `ApiV3OrderListOcoResponse` | `binance/models/api_v3_order_list_oco_response.py` |
+| `NewOrderListOcoTradeErrorBody` | `binance/errors/new_order_list_oco_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.new_order_using_sor_trade
 
@@ -271,14 +271,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SideOrStr` | `binance_public_spot_api/models/enums/side.py` |
-| `Type1OrStr` | `binance_public_spot_api/models/enums/type1.py` |
-| `TimeInForceOrStr` | `binance_public_spot_api/models/enums/time_in_force.py` |
-| `NewOrderRespTypeOrStr` | `binance_public_spot_api/models/enums/new_order_resp_type.py` |
-| `SelfTradePreventionModeOrStr` | `binance_public_spot_api/models/enums/self_trade_prevention_mode.py` |
-| `ApiV3SorOrderResponse` | `binance_public_spot_api/models/api_v3_sor_order_response.py` |
-| `NewOrderUsingSorTradeErrorBody` | `binance_public_spot_api/errors/new_order_using_sor_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SideOrStr` | `binance/models/enums/side.py` |
+| `Type1OrStr` | `binance/models/enums/type1.py` |
+| `TimeInForceOrStr` | `binance/models/enums/time_in_force.py` |
+| `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
+| `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
+| `ApiV3SorOrderResponse` | `binance/models/api_v3_sor_order_response.py` |
+| `NewOrderUsingSorTradeErrorBody` | `binance/errors/new_order_using_sor_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.query_allocations_user_data
 
@@ -294,9 +294,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ApiV3MyAllocationsResponse` | `binance_public_spot_api/models/api_v3_my_allocations_response.py` |
-| `QueryAllocationsUserDataErrorBody` | `binance_public_spot_api/errors/query_allocations_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `ApiV3MyAllocationsResponse` | `binance/models/api_v3_my_allocations_response.py` |
+| `QueryAllocationsUserDataErrorBody` | `binance/errors/query_allocations_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.query_commission_rates_user_data
 
@@ -312,9 +312,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ApiV3AccountCommissionResponse` | `binance_public_spot_api/models/api_v3_account_commission_response.py` |
-| `QueryCommissionRatesUserDataErrorBody` | `binance_public_spot_api/errors/query_commission_rates_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `ApiV3AccountCommissionResponse` | `binance/models/api_v3_account_commission_response.py` |
+| `QueryCommissionRatesUserDataErrorBody` | `binance/errors/query_commission_rates_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.query_current_order_count_usage_trade
 
@@ -330,9 +330,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ApiV3RateLimitOrderResponse` | `binance_public_spot_api/models/api_v3_rate_limit_order_response.py` |
-| `QueryCurrentOrderCountUsageTradeErrorBody` | `binance_public_spot_api/errors/query_current_order_count_usage_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `ApiV3RateLimitOrderResponse` | `binance/models/api_v3_rate_limit_order_response.py` |
+| `QueryCurrentOrderCountUsageTradeErrorBody` | `binance/errors/query_current_order_count_usage_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.query_oco_user_data
 
@@ -348,9 +348,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ApiV3OrderListResponse` | `binance_public_spot_api/models/api_v3_order_list_response.py` |
-| `QueryOcoUserDataErrorBody` | `binance_public_spot_api/errors/query_oco_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `ApiV3OrderListResponse` | `binance/models/api_v3_order_list_response.py` |
+| `QueryOcoUserDataErrorBody` | `binance/errors/query_oco_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.query_open_oco_user_data
 
@@ -366,9 +366,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ApiV3OpenOrderListResponse` | `binance_public_spot_api/models/api_v3_open_order_list_response.py` |
-| `QueryOpenOcoUserDataErrorBody` | `binance_public_spot_api/errors/query_open_oco_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `ApiV3OpenOrderListResponse` | `binance/models/api_v3_open_order_list_response.py` |
+| `QueryOpenOcoUserDataErrorBody` | `binance/errors/query_open_oco_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.query_order_user_data
 
@@ -384,9 +384,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `OrderDetails` | `binance_public_spot_api/models/order_details.py` |
-| `QueryOrderUserDataErrorBody` | `binance_public_spot_api/errors/query_order_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `OrderDetails` | `binance/models/order_details.py` |
+| `QueryOrderUserDataErrorBody` | `binance/errors/query_order_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.query_prevented_matches
 
@@ -402,9 +402,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ApiV3MyPreventedMatchesResponse` | `binance_public_spot_api/models/api_v3_my_prevented_matches_response.py` |
-| `QueryPreventedMatchesErrorBody` | `binance_public_spot_api/errors/query_prevented_matches_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `ApiV3MyPreventedMatchesResponse` | `binance/models/api_v3_my_prevented_matches_response.py` |
+| `QueryPreventedMatchesErrorBody` | `binance/errors/query_prevented_matches_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.query_all_oco_user_data
 
@@ -420,9 +420,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ApiV3AllOrderListResponse` | `binance_public_spot_api/models/api_v3_all_order_list_response.py` |
-| `QueryAllOcoUserDataErrorBody` | `binance_public_spot_api/errors/query_all_oco_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `ApiV3AllOrderListResponse` | `binance/models/api_v3_all_order_list_response.py` |
+| `QueryAllOcoUserDataErrorBody` | `binance/errors/query_all_oco_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.test_new_order_trade
 
@@ -438,12 +438,12 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SideOrStr` | `binance_public_spot_api/models/enums/side.py` |
-| `Type1OrStr` | `binance_public_spot_api/models/enums/type1.py` |
-| `TimeInForceOrStr` | `binance_public_spot_api/models/enums/time_in_force.py` |
-| `NewOrderRespTypeOrStr` | `binance_public_spot_api/models/enums/new_order_resp_type.py` |
-| `TestNewOrderTradeErrorBody` | `binance_public_spot_api/errors/test_new_order_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SideOrStr` | `binance/models/enums/side.py` |
+| `Type1OrStr` | `binance/models/enums/type1.py` |
+| `TimeInForceOrStr` | `binance/models/enums/time_in_force.py` |
+| `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
+| `TestNewOrderTradeErrorBody` | `binance/errors/test_new_order_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.trade_api.test_new_order_using_sor_trade
 
@@ -459,11 +459,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SideOrStr` | `binance_public_spot_api/models/enums/side.py` |
-| `Type1OrStr` | `binance_public_spot_api/models/enums/type1.py` |
-| `TimeInForceOrStr` | `binance_public_spot_api/models/enums/time_in_force.py` |
-| `NewOrderRespTypeOrStr` | `binance_public_spot_api/models/enums/new_order_resp_type.py` |
-| `SelfTradePreventionModeOrStr` | `binance_public_spot_api/models/enums/self_trade_prevention_mode.py` |
-| `TestNewOrderUsingSorTradeErrorBody` | `binance_public_spot_api/errors/test_new_order_using_sor_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SideOrStr` | `binance/models/enums/side.py` |
+| `Type1OrStr` | `binance/models/enums/type1.py` |
+| `TimeInForceOrStr` | `binance/models/enums/time_in_force.py` |
+| `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
+| `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
+| `TestNewOrderUsingSorTradeErrorBody` | `binance/errors/test_new_order_using_sor_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 

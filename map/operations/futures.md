@@ -2,7 +2,7 @@
 
 # Futures — operations
 
-Accessor: `client.futures` · Source: `binance_public_spot_api/apis/futures.py` · 3 operations
+Accessor: `client.futures` · Source: `binance/apis/futures.py` · 3 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,9 +20,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1FuturesTransferResponse1` | `binance_public_spot_api/models/sapi_v1_futures_transfer_response1.py` |
-| `GetFutureAccountTransactionHistoryListUserDataErrorBody` | `binance_public_spot_api/errors/get_future_account_transaction_history_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1FuturesTransferResponse1` | `binance/models/sapi_v1_futures_transfer_response1.py` |
+| `GetFutureAccountTransactionHistoryListUserDataErrorBody` | `binance/errors/get_future_account_transaction_history_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.futures.get_future_tick_level_orderbook_historical_data_download_link_user_data
 
@@ -38,10 +38,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DataTypeOrStr` | `binance_public_spot_api/models/enums/data_type.py` |
-| `SapiV1FuturesHistDataLinkResponse` | `binance_public_spot_api/models/sapi_v1_futures_hist_data_link_response.py` |
-| `GetFutureTickLevelOrderbookHistoricalDataDownloadLinkUserDataErrorBody` | `binance_public_spot_api/errors/get_future_tick_level_orderbook_historical_data_download_link_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `DataTypeOrStr` | `binance/models/enums/data_type.py` |
+| `SapiV1FuturesHistDataLinkResponse` | `binance/models/sapi_v1_futures_hist_data_link_response.py` |
+| `GetFutureTickLevelOrderbookHistoricalDataDownloadLinkUserDataErrorBody` | `binance/errors/get_future_tick_level_orderbook_historical_data_download_link_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.futures.new_future_account_transfer_user_data
 
@@ -57,7 +57,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1FuturesTransferResponse` | `binance_public_spot_api/models/sapi_v1_futures_transfer_response.py` |
-| `NewFutureAccountTransferUserDataErrorBody` | `binance_public_spot_api/errors/new_future_account_transfer_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1FuturesTransferResponse` | `binance/models/sapi_v1_futures_transfer_response.py` |
+| `NewFutureAccountTransferUserDataErrorBody` | `binance/errors/new_future_account_transfer_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 

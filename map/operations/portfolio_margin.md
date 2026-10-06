@@ -2,7 +2,7 @@
 
 # PortfolioMargin — operations
 
-Accessor: `client.portfolio_margin` · Source: `binance_public_spot_api/apis/portfolio_margin.py` · 14 operations
+Accessor: `client.portfolio_margin` · Source: `binance/apis/portfolio_margin.py` · 14 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,10 +20,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `TransferSideOrStr` | `binance_public_spot_api/models/enums/transfer_side.py` |
-| `SapiV1PortfolioBnbTransferResponse` | `binance_public_spot_api/models/sapi_v1_portfolio_bnb_transfer_response.py` |
-| `BnbTransferUserDataErrorBody` | `binance_public_spot_api/errors/bnb_transfer_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `TransferSideOrStr` | `binance/models/enums/transfer_side.py` |
+| `SapiV1PortfolioBnbTransferResponse` | `binance/models/sapi_v1_portfolio_bnb_transfer_response.py` |
+| `BnbTransferUserDataErrorBody` | `binance/errors/bnb_transfer_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.portfolio_margin.change_auto_repay_futures_status_user_data
 
@@ -39,9 +39,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1PortfolioRepayFuturesSwitchResponse` | `binance_public_spot_api/models/sapi_v1_portfolio_repay_futures_switch_response.py` |
-| `ChangeAutoRepayFuturesStatusUserDataErrorBody` | `binance_public_spot_api/errors/change_auto_repay_futures_status_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1PortfolioRepayFuturesSwitchResponse` | `binance/models/sapi_v1_portfolio_repay_futures_switch_response.py` |
+| `ChangeAutoRepayFuturesStatusUserDataErrorBody` | `binance/errors/change_auto_repay_futures_status_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.portfolio_margin.fund_auto_collection_user_data
 
@@ -57,9 +57,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1PortfolioAutoCollectionResponse` | `binance_public_spot_api/models/sapi_v1_portfolio_auto_collection_response.py` |
-| `FundAutoCollectionUserDataErrorBody` | `binance_public_spot_api/errors/fund_auto_collection_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1PortfolioAutoCollectionResponse` | `binance/models/sapi_v1_portfolio_auto_collection_response.py` |
+| `FundAutoCollectionUserDataErrorBody` | `binance/errors/fund_auto_collection_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.portfolio_margin.fund_collection_by_asset_user_data
 
@@ -75,9 +75,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1PortfolioAssetCollectionResponse` | `binance_public_spot_api/models/sapi_v1_portfolio_asset_collection_response.py` |
-| `FundCollectionByAssetUserDataErrorBody` | `binance_public_spot_api/errors/fund_collection_by_asset_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1PortfolioAssetCollectionResponse` | `binance/models/sapi_v1_portfolio_asset_collection_response.py` |
+| `FundCollectionByAssetUserDataErrorBody` | `binance/errors/fund_collection_by_asset_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.portfolio_margin.get_auto_repay_futures_status_user_data
 
@@ -93,9 +93,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1PortfolioRepayFuturesSwitchResponse1` | `binance_public_spot_api/models/sapi_v1_portfolio_repay_futures_switch_response1.py` |
-| `GetAutoRepayFuturesStatusUserDataErrorBody` | `binance_public_spot_api/errors/get_auto_repay_futures_status_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1PortfolioRepayFuturesSwitchResponse1` | `binance/models/sapi_v1_portfolio_repay_futures_switch_response1.py` |
+| `GetAutoRepayFuturesStatusUserDataErrorBody` | `binance/errors/get_auto_repay_futures_status_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.portfolio_margin.get_portfolio_margin_asset_leverage_user_data
 
@@ -108,9 +108,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1PortfolioMarginAssetLeverageResponse` | `binance_public_spot_api/models/sapi_v1_portfolio_margin_asset_leverage_response.py` |
-| `GetPortfolioMarginAssetLeverageUserDataErrorBody` | `binance_public_spot_api/errors/get_portfolio_margin_asset_leverage_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1PortfolioMarginAssetLeverageResponse` | `binance/models/sapi_v1_portfolio_margin_asset_leverage_response.py` |
+| `GetPortfolioMarginAssetLeverageUserDataErrorBody` | `binance/errors/get_portfolio_margin_asset_leverage_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.portfolio_margin.portfolio_margin_account_user_data
 
@@ -126,9 +126,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1PortfolioAccountResponse` | `binance_public_spot_api/models/sapi_v1_portfolio_account_response.py` |
-| `PortfolioMarginAccountUserDataErrorBody` | `binance_public_spot_api/errors/portfolio_margin_account_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1PortfolioAccountResponse` | `binance/models/sapi_v1_portfolio_account_response.py` |
+| `PortfolioMarginAccountUserDataErrorBody` | `binance/errors/portfolio_margin_account_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.portfolio_margin.portfolio_margin_bankruptcy_loan_amount_user_data
 
@@ -144,9 +144,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1PortfolioPmLoanResponse` | `binance_public_spot_api/models/sapi_v1_portfolio_pm_loan_response.py` |
-| `PortfolioMarginBankruptcyLoanAmountUserDataErrorBody` | `binance_public_spot_api/errors/portfolio_margin_bankruptcy_loan_amount_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1PortfolioPmLoanResponse` | `binance/models/sapi_v1_portfolio_pm_loan_response.py` |
+| `PortfolioMarginBankruptcyLoanAmountUserDataErrorBody` | `binance/errors/portfolio_margin_bankruptcy_loan_amount_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.portfolio_margin.portfolio_margin_bankruptcy_loan_repay_user_data
 
@@ -162,9 +162,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1PortfolioRepayResponse` | `binance_public_spot_api/models/sapi_v1_portfolio_repay_response.py` |
-| `PortfolioMarginBankruptcyLoanRepayUserDataErrorBody` | `binance_public_spot_api/errors/portfolio_margin_bankruptcy_loan_repay_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1PortfolioRepayResponse` | `binance/models/sapi_v1_portfolio_repay_response.py` |
+| `PortfolioMarginBankruptcyLoanRepayUserDataErrorBody` | `binance/errors/portfolio_margin_bankruptcy_loan_repay_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.portfolio_margin.portfolio_margin_collateral_rate_market_data
 
@@ -178,9 +178,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1PortfolioCollateralRateResponse` | `binance_public_spot_api/models/sapi_v1_portfolio_collateral_rate_response.py` |
-| `PortfolioMarginCollateralRateMarketDataErrorBody` | `binance_public_spot_api/errors/portfolio_margin_collateral_rate_market_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1PortfolioCollateralRateResponse` | `binance/models/sapi_v1_portfolio_collateral_rate_response.py` |
+| `PortfolioMarginCollateralRateMarketDataErrorBody` | `binance/errors/portfolio_margin_collateral_rate_market_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.portfolio_margin.portfolio_margin_pro_tiered_collateral_rate_user_data
 
@@ -196,9 +196,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV2PortfolioCollateralRateResponse` | `binance_public_spot_api/models/sapi_v2_portfolio_collateral_rate_response.py` |
-| `PortfolioMarginProTieredCollateralRateUserDataErrorBody` | `binance_public_spot_api/errors/portfolio_margin_pro_tiered_collateral_rate_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV2PortfolioCollateralRateResponse` | `binance/models/sapi_v2_portfolio_collateral_rate_response.py` |
+| `PortfolioMarginProTieredCollateralRateUserDataErrorBody` | `binance/errors/portfolio_margin_pro_tiered_collateral_rate_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.portfolio_margin.query_classic_portfolio_margin_negative_balance_interest_history_user_data
 
@@ -214,9 +214,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1PortfolioInterestHistoryResponse` | `binance_public_spot_api/models/sapi_v1_portfolio_interest_history_response.py` |
-| `QueryClassicPortfolioMarginNegativeBalanceInterestHistoryUserDataErrorBody` | `binance_public_spot_api/errors/query_classic_portfolio_margin_negative_balance_interest_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1PortfolioInterestHistoryResponse` | `binance/models/sapi_v1_portfolio_interest_history_response.py` |
+| `QueryClassicPortfolioMarginNegativeBalanceInterestHistoryUserDataErrorBody` | `binance/errors/query_classic_portfolio_margin_negative_balance_interest_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.portfolio_margin.query_portfolio_margin_asset_index_price_market_data
 
@@ -231,9 +231,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1PortfolioAssetIndexPriceResponse` | `binance_public_spot_api/models/sapi_v1_portfolio_asset_index_price_response.py` |
-| `QueryPortfolioMarginAssetIndexPriceMarketDataErrorBody` | `binance_public_spot_api/errors/query_portfolio_margin_asset_index_price_market_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1PortfolioAssetIndexPriceResponse` | `binance/models/sapi_v1_portfolio_asset_index_price_response.py` |
+| `QueryPortfolioMarginAssetIndexPriceMarketDataErrorBody` | `binance/errors/query_portfolio_margin_asset_index_price_market_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.portfolio_margin.repay_futures_negative_balance_user_data
 
@@ -249,7 +249,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1PortfolioRepayFuturesNegativeBalanceResponse` | `binance_public_spot_api/models/sapi_v1_portfolio_repay_futures_negative_balance_response.py` |
-| `RepayFuturesNegativeBalanceUserDataErrorBody` | `binance_public_spot_api/errors/repay_futures_negative_balance_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1PortfolioRepayFuturesNegativeBalanceResponse` | `binance/models/sapi_v1_portfolio_repay_futures_negative_balance_response.py` |
+| `RepayFuturesNegativeBalanceUserDataErrorBody` | `binance/errors/repay_futures_negative_balance_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 

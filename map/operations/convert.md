@@ -2,7 +2,7 @@
 
 # Convert — operations
 
-Accessor: `client.convert` · Source: `binance_public_spot_api/apis/convert.py` · 9 operations
+Accessor: `client.convert` · Source: `binance/apis/convert.py` · 9 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,9 +20,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1ConvertAcceptQuoteResponse` | `binance_public_spot_api/models/sapi_v1_convert_accept_quote_response.py` |
-| `AcceptQuoteTradeErrorBody` | `binance_public_spot_api/errors/accept_quote_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1ConvertAcceptQuoteResponse` | `binance/models/sapi_v1_convert_accept_quote_response.py` |
+| `AcceptQuoteTradeErrorBody` | `binance/errors/accept_quote_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.convert.cancel_limit_order_user_data
 
@@ -38,9 +38,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1ConvertLimitCancelOrderResponse` | `binance_public_spot_api/models/sapi_v1_convert_limit_cancel_order_response.py` |
-| `CancelLimitOrderUserDataErrorBody` | `binance_public_spot_api/errors/cancel_limit_order_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1ConvertLimitCancelOrderResponse` | `binance/models/sapi_v1_convert_limit_cancel_order_response.py` |
+| `CancelLimitOrderUserDataErrorBody` | `binance/errors/cancel_limit_order_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.convert.get_convert_trade_history_user_data
 
@@ -56,9 +56,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1ConvertTradeFlowResponse` | `binance_public_spot_api/models/sapi_v1_convert_trade_flow_response.py` |
-| `GetConvertTradeHistoryUserDataErrorBody` | `binance_public_spot_api/errors/get_convert_trade_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1ConvertTradeFlowResponse` | `binance/models/sapi_v1_convert_trade_flow_response.py` |
+| `GetConvertTradeHistoryUserDataErrorBody` | `binance/errors/get_convert_trade_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.convert.list_all_convert_pairs
 
@@ -72,9 +72,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1ConvertExchangeInfoResponse` | `binance_public_spot_api/models/sapi_v1_convert_exchange_info_response.py` |
-| `ListAllConvertPairsErrorBody` | `binance_public_spot_api/errors/list_all_convert_pairs_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1ConvertExchangeInfoResponse` | `binance/models/sapi_v1_convert_exchange_info_response.py` |
+| `ListAllConvertPairsErrorBody` | `binance/errors/list_all_convert_pairs_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.convert.order_status_user_data
 
@@ -90,9 +90,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1ConvertOrderStatusResponse` | `binance_public_spot_api/models/sapi_v1_convert_order_status_response.py` |
-| `OrderStatusUserDataErrorBody` | `binance_public_spot_api/errors/order_status_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1ConvertOrderStatusResponse` | `binance/models/sapi_v1_convert_order_status_response.py` |
+| `OrderStatusUserDataErrorBody` | `binance/errors/order_status_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.convert.place_limit_order_user_data
 
@@ -108,12 +108,12 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SideOrStr` | `binance_public_spot_api/models/enums/side.py` |
-| `WalletTypeOrStr` | `binance_public_spot_api/models/enums/wallet_type.py` |
-| `ExpiredTypeOrStr` | `binance_public_spot_api/models/enums/expired_type.py` |
-| `SapiV1ConvertLimitPlaceOrderResponse` | `binance_public_spot_api/models/sapi_v1_convert_limit_place_order_response.py` |
-| `PlaceLimitOrderUserDataErrorBody` | `binance_public_spot_api/errors/place_limit_order_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SideOrStr` | `binance/models/enums/side.py` |
+| `WalletTypeOrStr` | `binance/models/enums/wallet_type.py` |
+| `ExpiredTypeOrStr` | `binance/models/enums/expired_type.py` |
+| `SapiV1ConvertLimitPlaceOrderResponse` | `binance/models/sapi_v1_convert_limit_place_order_response.py` |
+| `PlaceLimitOrderUserDataErrorBody` | `binance/errors/place_limit_order_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.convert.query_limit_open_orders_user_data
 
@@ -129,9 +129,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1ConvertLimitQueryOpenOrdersResponse` | `binance_public_spot_api/models/sapi_v1_convert_limit_query_open_orders_response.py` |
-| `QueryLimitOpenOrdersUserDataErrorBody` | `binance_public_spot_api/errors/query_limit_open_orders_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1ConvertLimitQueryOpenOrdersResponse` | `binance/models/sapi_v1_convert_limit_query_open_orders_response.py` |
+| `QueryLimitOpenOrdersUserDataErrorBody` | `binance/errors/query_limit_open_orders_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.convert.query_order_quantity_precision_per_asset_user_data
 
@@ -147,9 +147,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1ConvertAssetInfoResponse` | `binance_public_spot_api/models/sapi_v1_convert_asset_info_response.py` |
-| `QueryOrderQuantityPrecisionPerAssetUserDataErrorBody` | `binance_public_spot_api/errors/query_order_quantity_precision_per_asset_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1ConvertAssetInfoResponse` | `binance/models/sapi_v1_convert_asset_info_response.py` |
+| `QueryOrderQuantityPrecisionPerAssetUserDataErrorBody` | `binance/errors/query_order_quantity_precision_per_asset_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.convert.send_quote_request_user_data
 
@@ -165,7 +165,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1ConvertGetQuoteResponse` | `binance_public_spot_api/models/sapi_v1_convert_get_quote_response.py` |
-| `SendQuoteRequestUserDataErrorBody` | `binance_public_spot_api/errors/send_quote_request_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1ConvertGetQuoteResponse` | `binance/models/sapi_v1_convert_get_quote_response.py` |
+| `SendQuoteRequestUserDataErrorBody` | `binance/errors/send_quote_request_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 

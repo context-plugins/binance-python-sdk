@@ -2,7 +2,7 @@
 
 # Staking — operations
 
-Accessor: `client.staking` · Source: `binance_public_spot_api/apis/staking.py` · 12 operations
+Accessor: `client.staking` · Source: `binance/apis/staking.py` · 12 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,9 +20,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV2EthStakingAccountResponse` | `binance_public_spot_api/models/sapi_v2_eth_staking_account_response.py` |
-| `EthStakingAccountV2UserDataErrorBody` | `binance_public_spot_api/errors/eth_staking_account_v2_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV2EthStakingAccountResponse` | `binance/models/sapi_v2_eth_staking_account_response.py` |
+| `EthStakingAccountV2UserDataErrorBody` | `binance/errors/eth_staking_account_v2_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.staking.get_beth_rewards_distribution_history_user_data
 
@@ -38,9 +38,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1EthStakingEthHistoryRewardsHistoryResponse` | `binance_public_spot_api/models/sapi_v1_eth_staking_eth_history_rewards_history_response.py` |
-| `GetBethRewardsDistributionHistoryUserDataErrorBody` | `binance_public_spot_api/errors/get_beth_rewards_distribution_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1EthStakingEthHistoryRewardsHistoryResponse` | `binance/models/sapi_v1_eth_staking_eth_history_rewards_history_response.py` |
+| `GetBethRewardsDistributionHistoryUserDataErrorBody` | `binance/errors/get_beth_rewards_distribution_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.staking.get_eth_redemption_history_user_data
 
@@ -56,9 +56,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1EthStakingEthHistoryRedemptionHistoryResponse` | `binance_public_spot_api/models/sapi_v1_eth_staking_eth_history_redemption_history_response.py` |
-| `GetEthRedemptionHistoryUserDataErrorBody` | `binance_public_spot_api/errors/get_eth_redemption_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1EthStakingEthHistoryRedemptionHistoryResponse` | `binance/models/sapi_v1_eth_staking_eth_history_redemption_history_response.py` |
+| `GetEthRedemptionHistoryUserDataErrorBody` | `binance/errors/get_eth_redemption_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.staking.get_eth_staking_history_user_data
 
@@ -74,9 +74,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1EthStakingEthHistoryStakingHistoryResponse` | `binance_public_spot_api/models/sapi_v1_eth_staking_eth_history_staking_history_response.py` |
-| `GetEthStakingHistoryUserDataErrorBody` | `binance_public_spot_api/errors/get_eth_staking_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1EthStakingEthHistoryStakingHistoryResponse` | `binance/models/sapi_v1_eth_staking_eth_history_staking_history_response.py` |
+| `GetEthStakingHistoryUserDataErrorBody` | `binance/errors/get_eth_staking_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.staking.get_wbeth_rate_history_user_data
 
@@ -92,9 +92,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1EthStakingEthHistoryRateHistoryResponse` | `binance_public_spot_api/models/sapi_v1_eth_staking_eth_history_rate_history_response.py` |
-| `GetWbethRateHistoryUserDataErrorBody` | `binance_public_spot_api/errors/get_wbeth_rate_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1EthStakingEthHistoryRateHistoryResponse` | `binance/models/sapi_v1_eth_staking_eth_history_rate_history_response.py` |
+| `GetWbethRateHistoryUserDataErrorBody` | `binance/errors/get_wbeth_rate_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.staking.get_wbeth_rewards_history_user_data
 
@@ -110,9 +110,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1EthStakingEthHistoryWbethRewardsHistoryResponse` | `binance_public_spot_api/models/sapi_v1_eth_staking_eth_history_wbeth_rewards_history_response.py` |
-| `GetWbethRewardsHistoryUserDataErrorBody` | `binance_public_spot_api/errors/get_wbeth_rewards_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1EthStakingEthHistoryWbethRewardsHistoryResponse` | `binance/models/sapi_v1_eth_staking_eth_history_wbeth_rewards_history_response.py` |
+| `GetWbethRewardsHistoryUserDataErrorBody` | `binance/errors/get_wbeth_rewards_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.staking.get_wbeth_unwrap_history_user_data
 
@@ -128,9 +128,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1EthStakingWbethHistoryUnwrapHistoryResponse` | `binance_public_spot_api/models/sapi_v1_eth_staking_wbeth_history_unwrap_history_response.py` |
-| `GetWbethUnwrapHistoryUserDataErrorBody` | `binance_public_spot_api/errors/get_wbeth_unwrap_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1EthStakingWbethHistoryUnwrapHistoryResponse` | `binance/models/sapi_v1_eth_staking_wbeth_history_unwrap_history_response.py` |
+| `GetWbethUnwrapHistoryUserDataErrorBody` | `binance/errors/get_wbeth_unwrap_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.staking.get_wbeth_wrap_history_user_data
 
@@ -146,9 +146,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1EthStakingWbethHistoryWrapHistoryResponse` | `binance_public_spot_api/models/sapi_v1_eth_staking_wbeth_history_wrap_history_response.py` |
-| `GetWbethWrapHistoryUserDataErrorBody` | `binance_public_spot_api/errors/get_wbeth_wrap_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1EthStakingWbethHistoryWrapHistoryResponse` | `binance/models/sapi_v1_eth_staking_wbeth_history_wrap_history_response.py` |
+| `GetWbethWrapHistoryUserDataErrorBody` | `binance/errors/get_wbeth_wrap_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.staking.get_current_eth_staking_quota_user_data
 
@@ -164,9 +164,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1EthStakingEthQuotaResponse` | `binance_public_spot_api/models/sapi_v1_eth_staking_eth_quota_response.py` |
-| `GetCurrentEthStakingQuotaUserDataErrorBody` | `binance_public_spot_api/errors/get_current_eth_staking_quota_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1EthStakingEthQuotaResponse` | `binance/models/sapi_v1_eth_staking_eth_quota_response.py` |
+| `GetCurrentEthStakingQuotaUserDataErrorBody` | `binance/errors/get_current_eth_staking_quota_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.staking.redeem_eth_trade
 
@@ -182,9 +182,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1EthStakingEthRedeemResponse` | `binance_public_spot_api/models/sapi_v1_eth_staking_eth_redeem_response.py` |
-| `RedeemEthTradeErrorBody` | `binance_public_spot_api/errors/redeem_eth_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1EthStakingEthRedeemResponse` | `binance/models/sapi_v1_eth_staking_eth_redeem_response.py` |
+| `RedeemEthTradeErrorBody` | `binance/errors/redeem_eth_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.staking.subscribe_eth_staking_v2_trade
 
@@ -200,9 +200,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV2EthStakingEthStakeResponse` | `binance_public_spot_api/models/sapi_v2_eth_staking_eth_stake_response.py` |
-| `SubscribeEthStakingV2TradeErrorBody` | `binance_public_spot_api/errors/subscribe_eth_staking_v2_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV2EthStakingEthStakeResponse` | `binance/models/sapi_v2_eth_staking_eth_stake_response.py` |
+| `SubscribeEthStakingV2TradeErrorBody` | `binance/errors/subscribe_eth_staking_v2_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.staking.wrap_beth_trade
 
@@ -218,7 +218,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1EthStakingWbethWrapResponse` | `binance_public_spot_api/models/sapi_v1_eth_staking_wbeth_wrap_response.py` |
-| `WrapBethTradeErrorBody` | `binance_public_spot_api/errors/wrap_beth_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1EthStakingWbethWrapResponse` | `binance/models/sapi_v1_eth_staking_wbeth_wrap_response.py` |
+| `WrapBethTradeErrorBody` | `binance/errors/wrap_beth_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 

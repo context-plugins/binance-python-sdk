@@ -2,7 +2,7 @@
 
 # GiftCard — operations
 
-Accessor: `client.gift_card` · Source: `binance_public_spot_api/apis/gift_card.py` · 6 operations
+Accessor: `client.gift_card` · Source: `binance/apis/gift_card.py` · 6 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,9 +20,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1GiftcardBuyCodeResponse` | `binance_public_spot_api/models/sapi_v1_giftcard_buy_code_response.py` |
-| `BuyABinanceCodeTradeErrorBody` | `binance_public_spot_api/errors/buy_a_binance_code_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1GiftcardBuyCodeResponse` | `binance/models/sapi_v1_giftcard_buy_code_response.py` |
+| `BuyABinanceCodeTradeErrorBody` | `binance/errors/buy_a_binance_code_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.gift_card.create_a_binance_code_user_data
 
@@ -38,9 +38,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1GiftcardCreateCodeResponse` | `binance_public_spot_api/models/sapi_v1_giftcard_create_code_response.py` |
-| `CreateABinanceCodeUserDataErrorBody` | `binance_public_spot_api/errors/create_a_binance_code_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1GiftcardCreateCodeResponse` | `binance/models/sapi_v1_giftcard_create_code_response.py` |
+| `CreateABinanceCodeUserDataErrorBody` | `binance/errors/create_a_binance_code_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.gift_card.fetch_rsa_public_key_user_data
 
@@ -56,9 +56,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1GiftcardCryptographyRsaPublicKeyResponse` | `binance_public_spot_api/models/sapi_v1_giftcard_cryptography_rsa_public_key_response.py` |
-| `FetchRsaPublicKeyUserDataErrorBody` | `binance_public_spot_api/errors/fetch_rsa_public_key_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1GiftcardCryptographyRsaPublicKeyResponse` | `binance/models/sapi_v1_giftcard_cryptography_rsa_public_key_response.py` |
+| `FetchRsaPublicKeyUserDataErrorBody` | `binance/errors/fetch_rsa_public_key_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.gift_card.fetch_token_limit_user_data
 
@@ -74,9 +74,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1GiftcardBuyCodeTokenLimitResponse` | `binance_public_spot_api/models/sapi_v1_giftcard_buy_code_token_limit_response.py` |
-| `FetchTokenLimitUserDataErrorBody` | `binance_public_spot_api/errors/fetch_token_limit_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1GiftcardBuyCodeTokenLimitResponse` | `binance/models/sapi_v1_giftcard_buy_code_token_limit_response.py` |
+| `FetchTokenLimitUserDataErrorBody` | `binance/errors/fetch_token_limit_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.gift_card.redeem_a_binance_code_user_data
 
@@ -92,9 +92,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1GiftcardRedeemCodeResponse` | `binance_public_spot_api/models/sapi_v1_giftcard_redeem_code_response.py` |
-| `RedeemABinanceCodeUserDataErrorBody` | `binance_public_spot_api/errors/redeem_a_binance_code_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1GiftcardRedeemCodeResponse` | `binance/models/sapi_v1_giftcard_redeem_code_response.py` |
+| `RedeemABinanceCodeUserDataErrorBody` | `binance/errors/redeem_a_binance_code_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.gift_card.verify_a_binance_code_user_data
 
@@ -110,7 +110,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1GiftcardVerifyResponse` | `binance_public_spot_api/models/sapi_v1_giftcard_verify_response.py` |
-| `VerifyABinanceCodeUserDataErrorBody` | `binance_public_spot_api/errors/verify_a_binance_code_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1GiftcardVerifyResponse` | `binance/models/sapi_v1_giftcard_verify_response.py` |
+| `VerifyABinanceCodeUserDataErrorBody` | `binance/errors/verify_a_binance_code_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 

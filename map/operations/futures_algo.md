@@ -2,7 +2,7 @@
 
 # FuturesAlgo — operations
 
-Accessor: `client.futures_algo` · Source: `binance_public_spot_api/apis/futures_algo.py` · 6 operations
+Accessor: `client.futures_algo` · Source: `binance/apis/futures_algo.py` · 6 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,9 +20,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AlgoFuturesOrderResponse` | `binance_public_spot_api/models/sapi_v1_algo_futures_order_response.py` |
-| `CancelAlgoOrderTradeErrorBody` | `binance_public_spot_api/errors/cancel_algo_order_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AlgoFuturesOrderResponse` | `binance/models/sapi_v1_algo_futures_order_response.py` |
+| `CancelAlgoOrderTradeErrorBody` | `binance/errors/cancel_algo_order_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.futures_algo.query_current_algo_open_orders_user_data
 
@@ -38,9 +38,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AlgoFuturesOpenOrdersResponse` | `binance_public_spot_api/models/sapi_v1_algo_futures_open_orders_response.py` |
-| `QueryCurrentAlgoOpenOrdersUserDataErrorBody` | `binance_public_spot_api/errors/query_current_algo_open_orders_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AlgoFuturesOpenOrdersResponse` | `binance/models/sapi_v1_algo_futures_open_orders_response.py` |
+| `QueryCurrentAlgoOpenOrdersUserDataErrorBody` | `binance/errors/query_current_algo_open_orders_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.futures_algo.query_historical_algo_orders_user_data
 
@@ -56,10 +56,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SideOrStr` | `binance_public_spot_api/models/enums/side.py` |
-| `SapiV1AlgoFuturesHistoricalOrdersResponse` | `binance_public_spot_api/models/sapi_v1_algo_futures_historical_orders_response.py` |
-| `QueryHistoricalAlgoOrdersUserDataErrorBody` | `binance_public_spot_api/errors/query_historical_algo_orders_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SideOrStr` | `binance/models/enums/side.py` |
+| `SapiV1AlgoFuturesHistoricalOrdersResponse` | `binance/models/sapi_v1_algo_futures_historical_orders_response.py` |
+| `QueryHistoricalAlgoOrdersUserDataErrorBody` | `binance/errors/query_historical_algo_orders_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.futures_algo.query_sub_orders_user_data
 
@@ -75,9 +75,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AlgoFuturesSubOrdersResponse` | `binance_public_spot_api/models/sapi_v1_algo_futures_sub_orders_response.py` |
-| `QuerySubOrdersUserDataErrorBody` | `binance_public_spot_api/errors/query_sub_orders_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AlgoFuturesSubOrdersResponse` | `binance/models/sapi_v1_algo_futures_sub_orders_response.py` |
+| `QuerySubOrdersUserDataErrorBody` | `binance/errors/query_sub_orders_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.futures_algo.time_weighted_average_price_twap_new_order_trade
 
@@ -93,11 +93,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SideOrStr` | `binance_public_spot_api/models/enums/side.py` |
-| `PositionSideOrStr` | `binance_public_spot_api/models/enums/position_side.py` |
-| `SapiV1AlgoFuturesNewOrderTwapResponse` | `binance_public_spot_api/models/sapi_v1_algo_futures_new_order_twap_response.py` |
-| `TimeWeightedAveragePriceTwapNewOrderTradeErrorBody` | `binance_public_spot_api/errors/time_weighted_average_price_twap_new_order_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SideOrStr` | `binance/models/enums/side.py` |
+| `PositionSideOrStr` | `binance/models/enums/position_side.py` |
+| `SapiV1AlgoFuturesNewOrderTwapResponse` | `binance/models/sapi_v1_algo_futures_new_order_twap_response.py` |
+| `TimeWeightedAveragePriceTwapNewOrderTradeErrorBody` | `binance/errors/time_weighted_average_price_twap_new_order_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.futures_algo.volume_participation_vp_new_order_trade
 
@@ -113,10 +113,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SideOrStr` | `binance_public_spot_api/models/enums/side.py` |
-| `UrgencyOrStr` | `binance_public_spot_api/models/enums/urgency.py` |
-| `PositionSideOrStr` | `binance_public_spot_api/models/enums/position_side.py` |
-| `SapiV1AlgoFuturesNewOrderVpResponse` | `binance_public_spot_api/models/sapi_v1_algo_futures_new_order_vp_response.py` |
-| `VolumeParticipationVpNewOrderTradeErrorBody` | `binance_public_spot_api/errors/volume_participation_vp_new_order_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SideOrStr` | `binance/models/enums/side.py` |
+| `UrgencyOrStr` | `binance/models/enums/urgency.py` |
+| `PositionSideOrStr` | `binance/models/enums/position_side.py` |
+| `SapiV1AlgoFuturesNewOrderVpResponse` | `binance/models/sapi_v1_algo_futures_new_order_vp_response.py` |
+| `VolumeParticipationVpNewOrderTradeErrorBody` | `binance/errors/volume_participation_vp_new_order_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 

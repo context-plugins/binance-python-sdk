@@ -2,7 +2,7 @@
 
 # IsolatedMarginStream — operations
 
-Accessor: `client.isolated_margin_stream` · Source: `binance_public_spot_api/apis/isolated_margin_stream.py` · 3 operations
+Accessor: `client.isolated_margin_stream` · Source: `binance/apis/isolated_margin_stream.py` · 3 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -19,8 +19,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `CloseAListenKeyUserStream3ErrorBody` | `binance_public_spot_api/errors/close_a_listen_key_user_stream3_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `CloseAListenKeyUserStream3ErrorBody` | `binance/errors/close_a_listen_key_user_stream3_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.isolated_margin_stream.generate_a_listen_key_user_stream
 
@@ -33,7 +33,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1UserDataStreamIsolatedResponse` | `binance_public_spot_api/models/sapi_v1_user_data_stream_isolated_response.py` |
+| `SapiV1UserDataStreamIsolatedResponse` | `binance/models/sapi_v1_user_data_stream_isolated_response.py` |
 
 ### client.isolated_margin_stream.ping_keep_alive_a_listen_key_user_stream
 
@@ -48,6 +48,6 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `PingKeepAliveAListenKeyUserStreamErrorBody` | `binance_public_spot_api/errors/ping_keep_alive_a_listen_key_user_stream_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `PingKeepAliveAListenKeyUserStreamErrorBody` | `binance/errors/ping_keep_alive_a_listen_key_user_stream_error.py` |
+| `Error` | `binance/models/error.py` |
 

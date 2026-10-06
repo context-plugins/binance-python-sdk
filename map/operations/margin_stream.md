@@ -2,7 +2,7 @@
 
 # MarginStream — operations
 
-Accessor: `client.margin_stream` · Source: `binance_public_spot_api/apis/margin_stream.py` · 3 operations
+Accessor: `client.margin_stream` · Source: `binance/apis/margin_stream.py` · 3 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -19,8 +19,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `CloseAListenKeyUserStream2ErrorBody` | `binance_public_spot_api/errors/close_a_listen_key_user_stream2_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `CloseAListenKeyUserStream2ErrorBody` | `binance/errors/close_a_listen_key_user_stream2_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin_stream.create_a_listen_key_user_stream_2
 
@@ -33,7 +33,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1UserDataStreamResponse` | `binance_public_spot_api/models/sapi_v1_user_data_stream_response.py` |
+| `SapiV1UserDataStreamResponse` | `binance/models/sapi_v1_user_data_stream_response.py` |
 
 ### client.margin_stream.ping_keep_alive_a_listen_key_user_stream_2
 
@@ -48,6 +48,6 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `PingKeepAliveAListenKeyUserStream2ErrorBody` | `binance_public_spot_api/errors/ping_keep_alive_a_listen_key_user_stream2_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `PingKeepAliveAListenKeyUserStream2ErrorBody` | `binance/errors/ping_keep_alive_a_listen_key_user_stream2_error.py` |
+| `Error` | `binance/models/error.py` |
 

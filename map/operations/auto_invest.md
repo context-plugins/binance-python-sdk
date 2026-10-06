@@ -2,7 +2,7 @@
 
 # AutoInvest — operations
 
-Accessor: `client.auto_invest` · Source: `binance_public_spot_api/apis/auto_invest.py` · 17 operations
+Accessor: `client.auto_invest` · Source: `binance/apis/auto_invest.py` · 17 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,10 +20,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Status1OrStr` | `binance_public_spot_api/models/enums/status1.py` |
-| `SapiV1LendingAutoInvestPlanEditStatusResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_plan_edit_status_response.py` |
-| `ChangePlanStatusErrorBody` | `binance_public_spot_api/errors/change_plan_status_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `Status1OrStr` | `binance/models/enums/status1.py` |
+| `SapiV1LendingAutoInvestPlanEditStatusResponse` | `binance/models/sapi_v1_lending_auto_invest_plan_edit_status_response.py` |
+| `ChangePlanStatusErrorBody` | `binance/errors/change_plan_status_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.get_list_of_plans
 
@@ -39,9 +39,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LendingAutoInvestPlanListResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_plan_list_response.py` |
-| `GetListOfPlansErrorBody` | `binance_public_spot_api/errors/get_list_of_plans_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LendingAutoInvestPlanListResponse` | `binance/models/sapi_v1_lending_auto_invest_plan_list_response.py` |
+| `GetListOfPlansErrorBody` | `binance/errors/get_list_of_plans_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.get_target_asset_roi_data_user_data
 
@@ -57,9 +57,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LendingAutoInvestTargetAssetRoiListResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_target_asset_roi_list_response.py` |
-| `GetTargetAssetRoiDataUserDataErrorBody` | `binance_public_spot_api/errors/get_target_asset_roi_data_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LendingAutoInvestTargetAssetRoiListResponse` | `binance/models/sapi_v1_lending_auto_invest_target_asset_roi_list_response.py` |
+| `GetTargetAssetRoiDataUserDataErrorBody` | `binance/errors/get_target_asset_roi_data_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.get_target_asset_list_user_data
 
@@ -75,9 +75,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LendingAutoInvestTargetAssetListResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_target_asset_list_response.py` |
-| `GetTargetAssetListUserDataErrorBody` | `binance_public_spot_api/errors/get_target_asset_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LendingAutoInvestTargetAssetListResponse` | `binance/models/sapi_v1_lending_auto_invest_target_asset_list_response.py` |
+| `GetTargetAssetListUserDataErrorBody` | `binance/errors/get_target_asset_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.index_linked_plan_rebalance_details_user_data
 
@@ -93,9 +93,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LendingAutoInvestRebalanceHistoryResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_rebalance_history_response.py` |
-| `IndexLinkedPlanRebalanceDetailsUserDataErrorBody` | `binance_public_spot_api/errors/index_linked_plan_rebalance_details_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LendingAutoInvestRebalanceHistoryResponse` | `binance/models/sapi_v1_lending_auto_invest_rebalance_history_response.py` |
+| `IndexLinkedPlanRebalanceDetailsUserDataErrorBody` | `binance/errors/index_linked_plan_rebalance_details_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.index_linked_plan_redemption_trade
 
@@ -111,9 +111,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LendingAutoInvestRedeemResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_redeem_response.py` |
-| `IndexLinkedPlanRedemptionTradeErrorBody` | `binance_public_spot_api/errors/index_linked_plan_redemption_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LendingAutoInvestRedeemResponse` | `binance/models/sapi_v1_lending_auto_invest_redeem_response.py` |
+| `IndexLinkedPlanRedemptionTradeErrorBody` | `binance/errors/index_linked_plan_redemption_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.index_linked_plan_redemption_history_user_data
 
@@ -129,9 +129,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LendingAutoInvestRedeemHistoryResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_redeem_history_response.py` |
-| `IndexLinkedPlanRedemptionHistoryUserDataErrorBody` | `binance_public_spot_api/errors/index_linked_plan_redemption_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LendingAutoInvestRedeemHistoryResponse` | `binance/models/sapi_v1_lending_auto_invest_redeem_history_response.py` |
+| `IndexLinkedPlanRedemptionHistoryUserDataErrorBody` | `binance/errors/index_linked_plan_redemption_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.investment_plan_adjustment
 
@@ -147,13 +147,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SubscriptionCycleOrStr` | `binance_public_spot_api/models/enums/subscription_cycle.py` |
-| `SubscriptionStartWeekdayOrStr` | `binance_public_spot_api/models/enums/subscription_start_weekday.py` |
-| `Detail1` | `binance_public_spot_api/models/detail1.py` |
-| `Detail1Dict` | `binance_public_spot_api/models/detail1.py` |
-| `SapiV1LendingAutoInvestPlanEditResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_plan_edit_response.py` |
-| `InvestmentPlanAdjustmentErrorBody` | `binance_public_spot_api/errors/investment_plan_adjustment_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SubscriptionCycleOrStr` | `binance/models/enums/subscription_cycle.py` |
+| `SubscriptionStartWeekdayOrStr` | `binance/models/enums/subscription_start_weekday.py` |
+| `Detail1` | `binance/models/detail1.py` |
+| `Detail1Dict` | `binance/models/detail1.py` |
+| `SapiV1LendingAutoInvestPlanEditResponse` | `binance/models/sapi_v1_lending_auto_invest_plan_edit_response.py` |
+| `InvestmentPlanAdjustmentErrorBody` | `binance/errors/investment_plan_adjustment_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.investment_plan_creation_user_data
 
@@ -169,15 +169,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SourceTypeOrStr` | `binance_public_spot_api/models/enums/source_type.py` |
-| `PlanTypeOrStr` | `binance_public_spot_api/models/enums/plan_type.py` |
-| `SubscriptionCycleOrStr` | `binance_public_spot_api/models/enums/subscription_cycle.py` |
-| `Detail1` | `binance_public_spot_api/models/detail1.py` |
-| `Detail1Dict` | `binance_public_spot_api/models/detail1.py` |
-| `SubscriptionStartWeekdayOrStr` | `binance_public_spot_api/models/enums/subscription_start_weekday.py` |
-| `SapiV1LendingAutoInvestPlanAddResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_plan_add_response.py` |
-| `InvestmentPlanCreationUserDataErrorBody` | `binance_public_spot_api/errors/investment_plan_creation_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SourceTypeOrStr` | `binance/models/enums/source_type.py` |
+| `PlanTypeOrStr` | `binance/models/enums/plan_type.py` |
+| `SubscriptionCycleOrStr` | `binance/models/enums/subscription_cycle.py` |
+| `Detail1` | `binance/models/detail1.py` |
+| `Detail1Dict` | `binance/models/detail1.py` |
+| `SubscriptionStartWeekdayOrStr` | `binance/models/enums/subscription_start_weekday.py` |
+| `SapiV1LendingAutoInvestPlanAddResponse` | `binance/models/sapi_v1_lending_auto_invest_plan_add_response.py` |
+| `InvestmentPlanCreationUserDataErrorBody` | `binance/errors/investment_plan_creation_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.one_time_transaction_trade
 
@@ -193,11 +193,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Detail5` | `binance_public_spot_api/models/detail5.py` |
-| `Detail5Dict` | `binance_public_spot_api/models/detail5.py` |
-| `SapiV1LendingAutoInvestOneOffResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_one_off_response.py` |
-| `OneTimeTransactionTradeErrorBody` | `binance_public_spot_api/errors/one_time_transaction_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `Detail5` | `binance/models/detail5.py` |
+| `Detail5Dict` | `binance/models/detail5.py` |
+| `SapiV1LendingAutoInvestOneOffResponse` | `binance/models/sapi_v1_lending_auto_invest_one_off_response.py` |
+| `OneTimeTransactionTradeErrorBody` | `binance/errors/one_time_transaction_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.query_index_details_user_data
 
@@ -213,9 +213,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LendingAutoInvestIndexInfoResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_index_info_response.py` |
-| `QueryIndexDetailsUserDataErrorBody` | `binance_public_spot_api/errors/query_index_details_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LendingAutoInvestIndexInfoResponse` | `binance/models/sapi_v1_lending_auto_invest_index_info_response.py` |
+| `QueryIndexDetailsUserDataErrorBody` | `binance/errors/query_index_details_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.query_index_linked_plan_position_details_user_data
 
@@ -231,9 +231,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LendingAutoInvestIndexUserSummaryResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_index_user_summary_response.py` |
-| `QueryIndexLinkedPlanPositionDetailsUserDataErrorBody` | `binance_public_spot_api/errors/query_index_linked_plan_position_details_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LendingAutoInvestIndexUserSummaryResponse` | `binance/models/sapi_v1_lending_auto_invest_index_user_summary_response.py` |
+| `QueryIndexLinkedPlanPositionDetailsUserDataErrorBody` | `binance/errors/query_index_linked_plan_position_details_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.query_one_time_transaction_status_user_data
 
@@ -249,9 +249,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LendingAutoInvestOneOffStatusResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_one_off_status_response.py` |
-| `QueryOneTimeTransactionStatusUserDataErrorBody` | `binance_public_spot_api/errors/query_one_time_transaction_status_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LendingAutoInvestOneOffStatusResponse` | `binance/models/sapi_v1_lending_auto_invest_one_off_status_response.py` |
+| `QueryOneTimeTransactionStatusUserDataErrorBody` | `binance/errors/query_one_time_transaction_status_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.query_all_source_asset_and_target_asset_user_data
 
@@ -267,9 +267,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LendingAutoInvestAllAssetResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_all_asset_response.py` |
-| `QueryAllSourceAssetAndTargetAssetUserDataErrorBody` | `binance_public_spot_api/errors/query_all_source_asset_and_target_asset_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LendingAutoInvestAllAssetResponse` | `binance/models/sapi_v1_lending_auto_invest_all_asset_response.py` |
+| `QueryAllSourceAssetAndTargetAssetUserDataErrorBody` | `binance/errors/query_all_source_asset_and_target_asset_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.query_holding_details_of_the_plan
 
@@ -285,9 +285,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LendingAutoInvestPlanIdResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_plan_id_response.py` |
-| `QueryHoldingDetailsOfThePlanErrorBody` | `binance_public_spot_api/errors/query_holding_details_of_the_plan_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LendingAutoInvestPlanIdResponse` | `binance/models/sapi_v1_lending_auto_invest_plan_id_response.py` |
+| `QueryHoldingDetailsOfThePlanErrorBody` | `binance/errors/query_holding_details_of_the_plan_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.query_source_asset_list_user_data
 
@@ -303,9 +303,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LendingAutoInvestSourceAssetListResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_source_asset_list_response.py` |
-| `QuerySourceAssetListUserDataErrorBody` | `binance_public_spot_api/errors/query_source_asset_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LendingAutoInvestSourceAssetListResponse` | `binance/models/sapi_v1_lending_auto_invest_source_asset_list_response.py` |
+| `QuerySourceAssetListUserDataErrorBody` | `binance/errors/query_source_asset_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.auto_invest.query_subscription_transaction_history
 
@@ -321,8 +321,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `PlanType1OrStr` | `binance_public_spot_api/models/enums/plan_type1.py` |
-| `SapiV1LendingAutoInvestHistoryListResponse` | `binance_public_spot_api/models/sapi_v1_lending_auto_invest_history_list_response.py` |
-| `QuerySubscriptionTransactionHistoryErrorBody` | `binance_public_spot_api/errors/query_subscription_transaction_history_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `PlanType1OrStr` | `binance/models/enums/plan_type1.py` |
+| `SapiV1LendingAutoInvestHistoryListResponse` | `binance/models/sapi_v1_lending_auto_invest_history_list_response.py` |
+| `QuerySubscriptionTransactionHistoryErrorBody` | `binance/errors/query_subscription_transaction_history_error.py` |
+| `Error` | `binance/models/error.py` |
 

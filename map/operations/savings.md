@@ -2,7 +2,7 @@
 
 # Savings — operations
 
-Accessor: `client.savings` · Source: `binance_public_spot_api/apis/savings.py` · 4 operations
+Accessor: `client.savings` · Source: `binance/apis/savings.py` · 4 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,9 +20,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LendingPositionChangedResponse` | `binance_public_spot_api/models/sapi_v1_lending_position_changed_response.py` |
-| `ChangeFixedActivityPositionToDailyPositionUserDataErrorBody` | `binance_public_spot_api/errors/change_fixed_activity_position_to_daily_position_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LendingPositionChangedResponse` | `binance/models/sapi_v1_lending_position_changed_response.py` |
+| `ChangeFixedActivityPositionToDailyPositionUserDataErrorBody` | `binance/errors/change_fixed_activity_position_to_daily_position_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.savings.get_fixed_activity_project_list_user_data
 
@@ -38,12 +38,12 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Type8OrStr` | `binance_public_spot_api/models/enums/type8.py` |
-| `StatusOrStr` | `binance_public_spot_api/models/enums/status.py` |
-| `SortByOrStr` | `binance_public_spot_api/models/enums/sort_by.py` |
-| `SapiV1LendingProjectListResponse` | `binance_public_spot_api/models/sapi_v1_lending_project_list_response.py` |
-| `GetFixedActivityProjectListUserDataErrorBody` | `binance_public_spot_api/errors/get_fixed_activity_project_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `Type8OrStr` | `binance/models/enums/type8.py` |
+| `StatusOrStr` | `binance/models/enums/status.py` |
+| `SortByOrStr` | `binance/models/enums/sort_by.py` |
+| `SapiV1LendingProjectListResponse` | `binance/models/sapi_v1_lending_project_list_response.py` |
+| `GetFixedActivityProjectListUserDataErrorBody` | `binance/errors/get_fixed_activity_project_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.savings.get_fixed_activity_project_position_user_data
 
@@ -59,10 +59,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `StatusOrStr` | `binance_public_spot_api/models/enums/status.py` |
-| `SapiV1LendingProjectPositionListResponse` | `binance_public_spot_api/models/sapi_v1_lending_project_position_list_response.py` |
-| `GetFixedActivityProjectPositionUserDataErrorBody` | `binance_public_spot_api/errors/get_fixed_activity_project_position_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `StatusOrStr` | `binance/models/enums/status.py` |
+| `SapiV1LendingProjectPositionListResponse` | `binance/models/sapi_v1_lending_project_position_list_response.py` |
+| `GetFixedActivityProjectPositionUserDataErrorBody` | `binance/errors/get_fixed_activity_project_position_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.savings.purchase_fixed_activity_project_user_data
 
@@ -78,7 +78,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LendingCustomizedFixedPurchaseResponse` | `binance_public_spot_api/models/sapi_v1_lending_customized_fixed_purchase_response.py` |
-| `PurchaseFixedActivityProjectUserDataErrorBody` | `binance_public_spot_api/errors/purchase_fixed_activity_project_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LendingCustomizedFixedPurchaseResponse` | `binance/models/sapi_v1_lending_customized_fixed_purchase_response.py` |
+| `PurchaseFixedActivityProjectUserDataErrorBody` | `binance/errors/purchase_fixed_activity_project_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 

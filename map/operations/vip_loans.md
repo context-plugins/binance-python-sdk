@@ -2,7 +2,7 @@
 
 # VipLoans — operations
 
-Accessor: `client.vip_loans` · Source: `binance_public_spot_api/apis/vip_loans.py` · 10 operations
+Accessor: `client.vip_loans` · Source: `binance/apis/vip_loans.py` · 10 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,9 +20,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LoanVipCollateralAccountResponse` | `binance_public_spot_api/models/sapi_v1_loan_vip_collateral_account_response.py` |
-| `CheckLockedValueOfVipCollateralAccountUserDataErrorBody` | `binance_public_spot_api/errors/check_locked_value_of_vip_collateral_account_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LoanVipCollateralAccountResponse` | `binance/models/sapi_v1_loan_vip_collateral_account_response.py` |
+| `CheckLockedValueOfVipCollateralAccountUserDataErrorBody` | `binance/errors/check_locked_value_of_vip_collateral_account_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.vip_loans.get_borrow_interest_rate_user_data
 
@@ -38,9 +38,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LoanVipRequestInterestRateResponse` | `binance_public_spot_api/models/sapi_v1_loan_vip_request_interest_rate_response.py` |
-| `GetBorrowInterestRateUserDataErrorBody` | `binance_public_spot_api/errors/get_borrow_interest_rate_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LoanVipRequestInterestRateResponse` | `binance/models/sapi_v1_loan_vip_request_interest_rate_response.py` |
+| `GetBorrowInterestRateUserDataErrorBody` | `binance/errors/get_borrow_interest_rate_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.vip_loans.get_collateral_asset_data_user_data
 
@@ -56,9 +56,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LoanVipCollateralDataResponse` | `binance_public_spot_api/models/sapi_v1_loan_vip_collateral_data_response.py` |
-| `GetCollateralAssetDataUserDataErrorBody` | `binance_public_spot_api/errors/get_collateral_asset_data_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LoanVipCollateralDataResponse` | `binance/models/sapi_v1_loan_vip_collateral_data_response.py` |
+| `GetCollateralAssetDataUserDataErrorBody` | `binance/errors/get_collateral_asset_data_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.vip_loans.get_loanable_assets_data
 
@@ -74,9 +74,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LoanVipLoanableDataResponse` | `binance_public_spot_api/models/sapi_v1_loan_vip_loanable_data_response.py` |
-| `GetLoanableAssetsDataErrorBody` | `binance_public_spot_api/errors/get_loanable_assets_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LoanVipLoanableDataResponse` | `binance/models/sapi_v1_loan_vip_loanable_data_response.py` |
+| `GetLoanableAssetsDataErrorBody` | `binance/errors/get_loanable_assets_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.vip_loans.get_vip_loan_ongoing_orders_user_data
 
@@ -92,9 +92,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LoanVipOngoingOrdersResponse` | `binance_public_spot_api/models/sapi_v1_loan_vip_ongoing_orders_response.py` |
-| `GetVipLoanOngoingOrdersUserDataErrorBody` | `binance_public_spot_api/errors/get_vip_loan_ongoing_orders_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LoanVipOngoingOrdersResponse` | `binance/models/sapi_v1_loan_vip_ongoing_orders_response.py` |
+| `GetVipLoanOngoingOrdersUserDataErrorBody` | `binance/errors/get_vip_loan_ongoing_orders_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.vip_loans.get_vip_loan_repayment_history_user_data
 
@@ -110,9 +110,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LoanVipRepayHistoryResponse` | `binance_public_spot_api/models/sapi_v1_loan_vip_repay_history_response.py` |
-| `GetVipLoanRepaymentHistoryUserDataErrorBody` | `binance_public_spot_api/errors/get_vip_loan_repayment_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LoanVipRepayHistoryResponse` | `binance/models/sapi_v1_loan_vip_repay_history_response.py` |
+| `GetVipLoanRepaymentHistoryUserDataErrorBody` | `binance/errors/get_vip_loan_repayment_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.vip_loans.query_application_status_user_data
 
@@ -128,9 +128,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LoanVipRequestDataResponse` | `binance_public_spot_api/models/sapi_v1_loan_vip_request_data_response.py` |
-| `QueryApplicationStatusUserDataErrorBody` | `binance_public_spot_api/errors/query_application_status_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LoanVipRequestDataResponse` | `binance/models/sapi_v1_loan_vip_request_data_response.py` |
+| `QueryApplicationStatusUserDataErrorBody` | `binance/errors/query_application_status_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.vip_loans.vip_loan_borrow
 
@@ -146,10 +146,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `IsFlexibleRateOrStr` | `binance_public_spot_api/models/enums/is_flexible_rate.py` |
-| `SapiV1LoanVipBorrowResponse` | `binance_public_spot_api/models/sapi_v1_loan_vip_borrow_response.py` |
-| `VipLoanBorrowErrorBody` | `binance_public_spot_api/errors/vip_loan_borrow_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `IsFlexibleRateOrStr` | `binance/models/enums/is_flexible_rate.py` |
+| `SapiV1LoanVipBorrowResponse` | `binance/models/sapi_v1_loan_vip_borrow_response.py` |
+| `VipLoanBorrowErrorBody` | `binance/errors/vip_loan_borrow_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.vip_loans.vip_loan_renew
 
@@ -165,9 +165,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LoanVipRenewResponse` | `binance_public_spot_api/models/sapi_v1_loan_vip_renew_response.py` |
-| `VipLoanRenewErrorBody` | `binance_public_spot_api/errors/vip_loan_renew_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LoanVipRenewResponse` | `binance/models/sapi_v1_loan_vip_renew_response.py` |
+| `VipLoanRenewErrorBody` | `binance/errors/vip_loan_renew_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.vip_loans.vip_loan_repay_trade
 
@@ -183,7 +183,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1LoanVipRepayResponse` | `binance_public_spot_api/models/sapi_v1_loan_vip_repay_response.py` |
-| `VipLoanRepayTradeErrorBody` | `binance_public_spot_api/errors/vip_loan_repay_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1LoanVipRepayResponse` | `binance/models/sapi_v1_loan_vip_repay_response.py` |
+| `VipLoanRepayTradeErrorBody` | `binance/errors/vip_loan_repay_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 

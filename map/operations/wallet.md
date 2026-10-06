@@ -2,7 +2,7 @@
 
 # Wallet — operations
 
-Accessor: `client.wallet` · Source: `binance_public_spot_api/apis/wallet.py` · 34 operations
+Accessor: `client.wallet` · Source: `binance/apis/wallet.py` · 34 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,9 +20,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AccountApiTradingStatusResponse` | `binance_public_spot_api/models/sapi_v1_account_api_trading_status_response.py` |
-| `AccountApiTradingStatusUserDataErrorBody` | `binance_public_spot_api/errors/account_api_trading_status_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AccountApiTradingStatusResponse` | `binance/models/sapi_v1_account_api_trading_status_response.py` |
+| `AccountApiTradingStatusUserDataErrorBody` | `binance/errors/account_api_trading_status_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.account_status_user_data
 
@@ -38,9 +38,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AccountStatusResponse` | `binance_public_spot_api/models/sapi_v1_account_status_response.py` |
-| `AccountStatusUserDataErrorBody` | `binance_public_spot_api/errors/account_status_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AccountStatusResponse` | `binance/models/sapi_v1_account_status_response.py` |
+| `AccountStatusUserDataErrorBody` | `binance/errors/account_status_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.account_info_user_data
 
@@ -56,9 +56,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AccountInfoResponse` | `binance_public_spot_api/models/sapi_v1_account_info_response.py` |
-| `AccountInfoUserDataErrorBody` | `binance_public_spot_api/errors/account_info_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AccountInfoResponse` | `binance/models/sapi_v1_account_info_response.py` |
+| `AccountInfoUserDataErrorBody` | `binance/errors/account_info_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.all_coins_information_user_data
 
@@ -74,9 +74,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1CapitalConfigGetallResponse` | `binance_public_spot_api/models/sapi_v1_capital_config_getall_response.py` |
-| `AllCoinsInformationUserDataErrorBody` | `binance_public_spot_api/errors/all_coins_information_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1CapitalConfigGetallResponse` | `binance/models/sapi_v1_capital_config_getall_response.py` |
+| `AllCoinsInformationUserDataErrorBody` | `binance/errors/all_coins_information_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.asset_detail_user_data
 
@@ -92,9 +92,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AssetAssetDetailResponse` | `binance_public_spot_api/models/sapi_v1_asset_asset_detail_response.py` |
-| `AssetDetailUserDataErrorBody` | `binance_public_spot_api/errors/asset_detail_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AssetAssetDetailResponse` | `binance/models/sapi_v1_asset_asset_detail_response.py` |
+| `AssetDetailUserDataErrorBody` | `binance/errors/asset_detail_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.asset_dividend_record_user_data
 
@@ -110,9 +110,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AssetAssetDividendResponse` | `binance_public_spot_api/models/sapi_v1_asset_asset_dividend_response.py` |
-| `AssetDividendRecordUserDataErrorBody` | `binance_public_spot_api/errors/asset_dividend_record_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AssetAssetDividendResponse` | `binance/models/sapi_v1_asset_asset_dividend_response.py` |
+| `AssetDividendRecordUserDataErrorBody` | `binance/errors/asset_dividend_record_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.convert_transfer_user_data
 
@@ -128,9 +128,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AssetConvertTransferResponse` | `binance_public_spot_api/models/sapi_v1_asset_convert_transfer_response.py` |
-| `ConvertTransferUserDataErrorBody` | `binance_public_spot_api/errors/convert_transfer_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AssetConvertTransferResponse` | `binance/models/sapi_v1_asset_convert_transfer_response.py` |
+| `ConvertTransferUserDataErrorBody` | `binance/errors/convert_transfer_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.daily_account_snapshot_user_data
 
@@ -146,10 +146,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Type6OrStr` | `binance_public_spot_api/models/enums/type6.py` |
-| `SapiV1AccountSnapshotResponse` | `binance_public_spot_api/models/unions/sapi_v1_account_snapshot_response.py` |
-| `DailyAccountSnapshotUserDataErrorBody` | `binance_public_spot_api/errors/daily_account_snapshot_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `Type6OrStr` | `binance/models/enums/type6.py` |
+| `SapiV1AccountSnapshotResponse` | `binance/models/unions/sapi_v1_account_snapshot_response.py` |
+| `DailyAccountSnapshotUserDataErrorBody` | `binance/errors/daily_account_snapshot_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.deposit_address_supporting_network_user_data
 
@@ -165,9 +165,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1CapitalDepositAddressResponse` | `binance_public_spot_api/models/sapi_v1_capital_deposit_address_response.py` |
-| `DepositAddressSupportingNetworkUserDataErrorBody` | `binance_public_spot_api/errors/deposit_address_supporting_network_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1CapitalDepositAddressResponse` | `binance/models/sapi_v1_capital_deposit_address_response.py` |
+| `DepositAddressSupportingNetworkUserDataErrorBody` | `binance/errors/deposit_address_supporting_network_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.deposit_history_supporting_network_user_data
 
@@ -183,9 +183,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1CapitalDepositHisrecResponse` | `binance_public_spot_api/models/sapi_v1_capital_deposit_hisrec_response.py` |
-| `DepositHistorySupportingNetworkUserDataErrorBody` | `binance_public_spot_api/errors/deposit_history_supporting_network_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1CapitalDepositHisrecResponse` | `binance/models/sapi_v1_capital_deposit_hisrec_response.py` |
+| `DepositHistorySupportingNetworkUserDataErrorBody` | `binance/errors/deposit_history_supporting_network_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.disable_fast_withdraw_switch_user_data
 
@@ -201,8 +201,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DisableFastWithdrawSwitchUserDataErrorBody` | `binance_public_spot_api/errors/disable_fast_withdraw_switch_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `DisableFastWithdrawSwitchUserDataErrorBody` | `binance/errors/disable_fast_withdraw_switch_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.dust_transfer_user_data
 
@@ -218,10 +218,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `AccountTypeOrStr` | `binance_public_spot_api/models/enums/account_type.py` |
-| `SapiV1AssetDustResponse` | `binance_public_spot_api/models/sapi_v1_asset_dust_response.py` |
-| `DustTransferUserDataErrorBody` | `binance_public_spot_api/errors/dust_transfer_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `AccountTypeOrStr` | `binance/models/enums/account_type.py` |
+| `SapiV1AssetDustResponse` | `binance/models/sapi_v1_asset_dust_response.py` |
+| `DustTransferUserDataErrorBody` | `binance/errors/dust_transfer_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.dust_log_user_data
 
@@ -237,10 +237,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `AccountTypeOrStr` | `binance_public_spot_api/models/enums/account_type.py` |
-| `SapiV1AssetDribbletResponse` | `binance_public_spot_api/models/sapi_v1_asset_dribblet_response.py` |
-| `DustLogUserDataErrorBody` | `binance_public_spot_api/errors/dust_log_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `AccountTypeOrStr` | `binance/models/enums/account_type.py` |
+| `SapiV1AssetDribbletResponse` | `binance/models/sapi_v1_asset_dribblet_response.py` |
+| `DustLogUserDataErrorBody` | `binance/errors/dust_log_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.enable_fast_withdraw_switch_user_data
 
@@ -256,8 +256,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `EnableFastWithdrawSwitchUserDataErrorBody` | `binance_public_spot_api/errors/enable_fast_withdraw_switch_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `EnableFastWithdrawSwitchUserDataErrorBody` | `binance/errors/enable_fast_withdraw_switch_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.fetch_deposit_address_list_with_network_user_data
 
@@ -273,9 +273,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1CapitalDepositAddressListResponse` | `binance_public_spot_api/models/sapi_v1_capital_deposit_address_list_response.py` |
-| `FetchDepositAddressListWithNetworkUserDataErrorBody` | `binance_public_spot_api/errors/fetch_deposit_address_list_with_network_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1CapitalDepositAddressListResponse` | `binance/models/sapi_v1_capital_deposit_address_list_response.py` |
+| `FetchDepositAddressListWithNetworkUserDataErrorBody` | `binance/errors/fetch_deposit_address_list_with_network_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.fetch_withdraw_address_list_user_data
 
@@ -289,9 +289,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1CapitalWithdrawAddressListResponse` | `binance_public_spot_api/models/sapi_v1_capital_withdraw_address_list_response.py` |
-| `FetchWithdrawAddressListUserDataErrorBody` | `binance_public_spot_api/errors/fetch_withdraw_address_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1CapitalWithdrawAddressListResponse` | `binance/models/sapi_v1_capital_withdraw_address_list_response.py` |
+| `FetchWithdrawAddressListUserDataErrorBody` | `binance/errors/fetch_withdraw_address_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.funding_wallet_user_data
 
@@ -307,10 +307,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `NeedBtcValuationOrStr` | `binance_public_spot_api/models/enums/need_btc_valuation.py` |
-| `SapiV1AssetGetFundingAssetResponse` | `binance_public_spot_api/models/sapi_v1_asset_get_funding_asset_response.py` |
-| `FundingWalletUserDataErrorBody` | `binance_public_spot_api/errors/funding_wallet_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `NeedBtcValuationOrStr` | `binance/models/enums/need_btc_valuation.py` |
+| `SapiV1AssetGetFundingAssetResponse` | `binance/models/sapi_v1_asset_get_funding_asset_response.py` |
+| `FundingWalletUserDataErrorBody` | `binance/errors/funding_wallet_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.get_api_key_permission_user_data
 
@@ -326,9 +326,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AccountApiRestrictionsResponse` | `binance_public_spot_api/models/sapi_v1_account_api_restrictions_response.py` |
-| `GetApiKeyPermissionUserDataErrorBody` | `binance_public_spot_api/errors/get_api_key_permission_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AccountApiRestrictionsResponse` | `binance/models/sapi_v1_account_api_restrictions_response.py` |
+| `GetApiKeyPermissionUserDataErrorBody` | `binance/errors/get_api_key_permission_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.get_assets_that_can_be_converted_into_bnb_user_data
 
@@ -344,10 +344,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `AccountTypeOrStr` | `binance_public_spot_api/models/enums/account_type.py` |
-| `SapiV1AssetDustBtcResponse` | `binance_public_spot_api/models/sapi_v1_asset_dust_btc_response.py` |
-| `GetAssetsThatCanBeConvertedIntoBnbUserDataErrorBody` | `binance_public_spot_api/errors/get_assets_that_can_be_converted_into_bnb_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `AccountTypeOrStr` | `binance/models/enums/account_type.py` |
+| `SapiV1AssetDustBtcResponse` | `binance/models/sapi_v1_asset_dust_btc_response.py` |
+| `GetAssetsThatCanBeConvertedIntoBnbUserDataErrorBody` | `binance/errors/get_assets_that_can_be_converted_into_bnb_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.get_cloud_mining_payment_and_refund_history_user_data
 
@@ -363,9 +363,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AssetLedgerTransferCloudMiningQueryByPageResponse` | `binance_public_spot_api/models/sapi_v1_asset_ledger_transfer_cloud_mining_query_by_page_response.py` |
-| `GetCloudMiningPaymentAndRefundHistoryUserDataErrorBody` | `binance_public_spot_api/errors/get_cloud_mining_payment_and_refund_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AssetLedgerTransferCloudMiningQueryByPageResponse` | `binance/models/sapi_v1_asset_ledger_transfer_cloud_mining_query_by_page_response.py` |
+| `GetCloudMiningPaymentAndRefundHistoryUserDataErrorBody` | `binance/errors/get_cloud_mining_payment_and_refund_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.get_symbols_delist_schedule_for_spot_market_data
 
@@ -381,9 +381,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1SpotDelistScheduleResponse` | `binance_public_spot_api/models/sapi_v1_spot_delist_schedule_response.py` |
-| `GetSymbolsDelistScheduleForSpotMarketDataErrorBody` | `binance_public_spot_api/errors/get_symbols_delist_schedule_for_spot_market_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1SpotDelistScheduleResponse` | `binance/models/sapi_v1_spot_delist_schedule_response.py` |
+| `GetSymbolsDelistScheduleForSpotMarketDataErrorBody` | `binance/errors/get_symbols_delist_schedule_for_spot_market_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.one_click_arrival_deposit_apply_user_data
 
@@ -399,9 +399,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1CapitalDepositCreditApplyResponse` | `binance_public_spot_api/models/sapi_v1_capital_deposit_credit_apply_response.py` |
-| `OneClickArrivalDepositApplyUserDataErrorBody` | `binance_public_spot_api/errors/one_click_arrival_deposit_apply_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1CapitalDepositCreditApplyResponse` | `binance/models/sapi_v1_capital_deposit_credit_apply_response.py` |
+| `OneClickArrivalDepositApplyUserDataErrorBody` | `binance/errors/one_click_arrival_deposit_apply_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.query_convert_transfer_user_data
 
@@ -417,10 +417,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `AccountType3OrStr` | `binance_public_spot_api/models/enums/account_type3.py` |
-| `SapiV1AssetConvertTransferQueryByPageResponse` | `binance_public_spot_api/models/sapi_v1_asset_convert_transfer_query_by_page_response.py` |
-| `QueryConvertTransferUserDataErrorBody` | `binance_public_spot_api/errors/query_convert_transfer_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `AccountType3OrStr` | `binance/models/enums/account_type3.py` |
+| `SapiV1AssetConvertTransferQueryByPageResponse` | `binance/models/sapi_v1_asset_convert_transfer_query_by_page_response.py` |
+| `QueryConvertTransferUserDataErrorBody` | `binance/errors/query_convert_transfer_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.query_user_delegation_history_for_master_account_user_data
 
@@ -436,9 +436,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AssetCustodyTransferHistoryResponse` | `binance_public_spot_api/models/sapi_v1_asset_custody_transfer_history_response.py` |
-| `QueryUserDelegationHistoryForMasterAccountUserDataErrorBody` | `binance_public_spot_api/errors/query_user_delegation_history_for_master_account_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AssetCustodyTransferHistoryResponse` | `binance/models/sapi_v1_asset_custody_transfer_history_response.py` |
+| `QueryUserDelegationHistoryForMasterAccountUserDataErrorBody` | `binance/errors/query_user_delegation_history_for_master_account_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.query_user_universal_transfer_history_user_data
 
@@ -454,10 +454,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Type7OrStr` | `binance_public_spot_api/models/enums/type7.py` |
-| `SapiV1AssetTransferResponse` | `binance_public_spot_api/models/sapi_v1_asset_transfer_response.py` |
-| `QueryUserUniversalTransferHistoryUserDataErrorBody` | `binance_public_spot_api/errors/query_user_universal_transfer_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `Type7OrStr` | `binance/models/enums/type7.py` |
+| `SapiV1AssetTransferResponse` | `binance/models/sapi_v1_asset_transfer_response.py` |
+| `QueryUserUniversalTransferHistoryUserDataErrorBody` | `binance/errors/query_user_universal_transfer_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.query_user_wallet_balance_user_data
 
@@ -473,9 +473,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AssetWalletBalanceResponse` | `binance_public_spot_api/models/sapi_v1_asset_wallet_balance_response.py` |
-| `QueryUserWalletBalanceUserDataErrorBody` | `binance_public_spot_api/errors/query_user_wallet_balance_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AssetWalletBalanceResponse` | `binance/models/sapi_v1_asset_wallet_balance_response.py` |
+| `QueryUserWalletBalanceUserDataErrorBody` | `binance/errors/query_user_wallet_balance_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.query_auto_converting_stable_coins_user_data
 
@@ -489,9 +489,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1CapitalContractConvertibleCoinsResponse` | `binance_public_spot_api/models/sapi_v1_capital_contract_convertible_coins_response.py` |
-| `QueryAutoConvertingStableCoinsUserDataErrorBody` | `binance_public_spot_api/errors/query_auto_converting_stable_coins_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1CapitalContractConvertibleCoinsResponse` | `binance/models/sapi_v1_capital_contract_convertible_coins_response.py` |
+| `QueryAutoConvertingStableCoinsUserDataErrorBody` | `binance/errors/query_auto_converting_stable_coins_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.switch_on_off_busd_and_stable_coins_conversion_user_data_user_data
 
@@ -507,8 +507,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SwitchOnOffBusdAndStableCoinsConversionUserDataUserDataErrorBody` | `binance_public_spot_api/errors/switch_on_off_busd_and_stable_coins_conversion_user_data_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SwitchOnOffBusdAndStableCoinsConversionUserDataUserDataErrorBody` | `binance/errors/switch_on_off_busd_and_stable_coins_conversion_user_data_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.system_status_system
 
@@ -520,7 +520,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1SystemStatusResponse` | `binance_public_spot_api/models/sapi_v1_system_status_response.py` |
+| `SapiV1SystemStatusResponse` | `binance/models/sapi_v1_system_status_response.py` |
 
 ### client.wallet.trade_fee_user_data
 
@@ -536,9 +536,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AssetTradeFeeResponse` | `binance_public_spot_api/models/sapi_v1_asset_trade_fee_response.py` |
-| `TradeFeeUserDataErrorBody` | `binance_public_spot_api/errors/trade_fee_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AssetTradeFeeResponse` | `binance/models/sapi_v1_asset_trade_fee_response.py` |
+| `TradeFeeUserDataErrorBody` | `binance/errors/trade_fee_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.user_asset_user_data
 
@@ -554,10 +554,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `NeedBtcValuationOrStr` | `binance_public_spot_api/models/enums/need_btc_valuation.py` |
-| `SapiV3AssetGetUserAssetResponse` | `binance_public_spot_api/models/sapi_v3_asset_get_user_asset_response.py` |
-| `UserAssetUserDataErrorBody` | `binance_public_spot_api/errors/user_asset_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `NeedBtcValuationOrStr` | `binance/models/enums/need_btc_valuation.py` |
+| `SapiV3AssetGetUserAssetResponse` | `binance/models/sapi_v3_asset_get_user_asset_response.py` |
+| `UserAssetUserDataErrorBody` | `binance/errors/user_asset_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.user_universal_transfer_user_data
 
@@ -573,10 +573,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Type7OrStr` | `binance_public_spot_api/models/enums/type7.py` |
-| `SapiV1AssetTransferResponse1` | `binance_public_spot_api/models/sapi_v1_asset_transfer_response1.py` |
-| `UserUniversalTransferUserDataErrorBody` | `binance_public_spot_api/errors/user_universal_transfer_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `Type7OrStr` | `binance/models/enums/type7.py` |
+| `SapiV1AssetTransferResponse1` | `binance/models/sapi_v1_asset_transfer_response1.py` |
+| `UserUniversalTransferUserDataErrorBody` | `binance/errors/user_universal_transfer_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.withdraw_user_data
 
@@ -592,9 +592,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1CapitalWithdrawApplyResponse` | `binance_public_spot_api/models/sapi_v1_capital_withdraw_apply_response.py` |
-| `WithdrawUserDataErrorBody` | `binance_public_spot_api/errors/withdraw_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1CapitalWithdrawApplyResponse` | `binance/models/sapi_v1_capital_withdraw_apply_response.py` |
+| `WithdrawUserDataErrorBody` | `binance/errors/withdraw_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.wallet.withdraw_history_supporting_network_user_data
 
@@ -610,7 +610,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1CapitalWithdrawHistoryResponse` | `binance_public_spot_api/models/sapi_v1_capital_withdraw_history_response.py` |
-| `WithdrawHistorySupportingNetworkUserDataErrorBody` | `binance_public_spot_api/errors/withdraw_history_supporting_network_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1CapitalWithdrawHistoryResponse` | `binance/models/sapi_v1_capital_withdraw_history_response.py` |
+| `WithdrawHistorySupportingNetworkUserDataErrorBody` | `binance/errors/withdraw_history_supporting_network_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 

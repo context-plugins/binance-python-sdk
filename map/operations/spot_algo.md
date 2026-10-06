@@ -2,7 +2,7 @@
 
 # SpotAlgo — operations
 
-Accessor: `client.spot_algo` · Source: `binance_public_spot_api/apis/spot_algo.py` · 5 operations
+Accessor: `client.spot_algo` · Source: `binance/apis/spot_algo.py` · 5 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,9 +20,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AlgoSpotOrderResponse` | `binance_public_spot_api/models/sapi_v1_algo_spot_order_response.py` |
-| `CancelAlgoOrderErrorBody` | `binance_public_spot_api/errors/cancel_algo_order_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AlgoSpotOrderResponse` | `binance/models/sapi_v1_algo_spot_order_response.py` |
+| `CancelAlgoOrderErrorBody` | `binance/errors/cancel_algo_order_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.spot_algo.query_current_algo_open_orders
 
@@ -38,9 +38,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AlgoSpotOpenOrdersResponse` | `binance_public_spot_api/models/sapi_v1_algo_spot_open_orders_response.py` |
-| `QueryCurrentAlgoOpenOrdersErrorBody` | `binance_public_spot_api/errors/query_current_algo_open_orders_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AlgoSpotOpenOrdersResponse` | `binance/models/sapi_v1_algo_spot_open_orders_response.py` |
+| `QueryCurrentAlgoOpenOrdersErrorBody` | `binance/errors/query_current_algo_open_orders_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.spot_algo.query_historical_algo_orders
 
@@ -56,10 +56,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SideOrStr` | `binance_public_spot_api/models/enums/side.py` |
-| `SapiV1AlgoSpotHistoricalOrdersResponse` | `binance_public_spot_api/models/sapi_v1_algo_spot_historical_orders_response.py` |
-| `QueryHistoricalAlgoOrdersErrorBody` | `binance_public_spot_api/errors/query_historical_algo_orders_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SideOrStr` | `binance/models/enums/side.py` |
+| `SapiV1AlgoSpotHistoricalOrdersResponse` | `binance/models/sapi_v1_algo_spot_historical_orders_response.py` |
+| `QueryHistoricalAlgoOrdersErrorBody` | `binance/errors/query_historical_algo_orders_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.spot_algo.query_sub_orders
 
@@ -75,9 +75,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1AlgoSpotSubOrdersResponse` | `binance_public_spot_api/models/sapi_v1_algo_spot_sub_orders_response.py` |
-| `QuerySubOrdersErrorBody` | `binance_public_spot_api/errors/query_sub_orders_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1AlgoSpotSubOrdersResponse` | `binance/models/sapi_v1_algo_spot_sub_orders_response.py` |
+| `QuerySubOrdersErrorBody` | `binance/errors/query_sub_orders_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.spot_algo.time_weighted_average_price_twap_new_order
 
@@ -93,8 +93,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SideOrStr` | `binance_public_spot_api/models/enums/side.py` |
-| `SapiV1AlgoSpotNewOrderTwapResponse` | `binance_public_spot_api/models/sapi_v1_algo_spot_new_order_twap_response.py` |
-| `TimeWeightedAveragePriceTwapNewOrderErrorBody` | `binance_public_spot_api/errors/time_weighted_average_price_twap_new_order_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SideOrStr` | `binance/models/enums/side.py` |
+| `SapiV1AlgoSpotNewOrderTwapResponse` | `binance/models/sapi_v1_algo_spot_new_order_twap_response.py` |
+| `TimeWeightedAveragePriceTwapNewOrderErrorBody` | `binance/errors/time_weighted_average_price_twap_new_order_error.py` |
+| `Error` | `binance/models/error.py` |
 

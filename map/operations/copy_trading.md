@@ -2,7 +2,7 @@
 
 # CopyTrading — operations
 
-Accessor: `client.copy_trading` · Source: `binance_public_spot_api/apis/copy_trading.py` · 2 operations
+Accessor: `client.copy_trading` · Source: `binance/apis/copy_trading.py` · 2 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,9 +20,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1CopyTradingFuturesUserStatusResponse` | `binance_public_spot_api/models/sapi_v1_copy_trading_futures_user_status_response.py` |
-| `GetFuturesLeadTraderStatusTradeErrorBody` | `binance_public_spot_api/errors/get_futures_lead_trader_status_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1CopyTradingFuturesUserStatusResponse` | `binance/models/sapi_v1_copy_trading_futures_user_status_response.py` |
+| `GetFuturesLeadTraderStatusTradeErrorBody` | `binance/errors/get_futures_lead_trader_status_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.copy_trading.get_futures_lead_trading_symbol_whitelist_user_data
 
@@ -38,7 +38,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1CopyTradingFuturesLeadSymbolResponse` | `binance_public_spot_api/models/sapi_v1_copy_trading_futures_lead_symbol_response.py` |
-| `GetFuturesLeadTradingSymbolWhitelistUserDataErrorBody` | `binance_public_spot_api/errors/get_futures_lead_trading_symbol_whitelist_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1CopyTradingFuturesLeadSymbolResponse` | `binance/models/sapi_v1_copy_trading_futures_lead_symbol_response.py` |
+| `GetFuturesLeadTradingSymbolWhitelistUserDataErrorBody` | `binance/errors/get_futures_lead_trading_symbol_whitelist_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 

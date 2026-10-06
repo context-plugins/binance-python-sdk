@@ -2,7 +2,7 @@
 
 # Margin — operations
 
-Accessor: `client.margin` · Source: `binance_public_spot_api/apis/margin.py` · 48 operations
+Accessor: `client.margin` · Source: `binance/apis/margin.py` · 48 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,9 +20,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginMaxLeverageResponse` | `binance_public_spot_api/models/sapi_v1_margin_max_leverage_response.py` |
-| `AdjustCrossMarginMaxLeverageUserDataErrorBody` | `binance_public_spot_api/errors/adjust_cross_margin_max_leverage_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginMaxLeverageResponse` | `binance/models/sapi_v1_margin_max_leverage_response.py` |
+| `AdjustCrossMarginMaxLeverageUserDataErrorBody` | `binance/errors/adjust_cross_margin_max_leverage_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.cross_margin_collateral_ratio_market_data
 
@@ -36,9 +36,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginCrossMarginCollateralRatioResponse` | `binance_public_spot_api/models/sapi_v1_margin_cross_margin_collateral_ratio_response.py` |
-| `CrossMarginCollateralRatioMarketDataErrorBody` | `binance_public_spot_api/errors/cross_margin_collateral_ratio_market_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginCrossMarginCollateralRatioResponse` | `binance/models/sapi_v1_margin_cross_margin_collateral_ratio_response.py` |
+| `CrossMarginCollateralRatioMarketDataErrorBody` | `binance/errors/cross_margin_collateral_ratio_market_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.disable_isolated_margin_account_trade
 
@@ -54,9 +54,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginIsolatedAccountResponse` | `binance_public_spot_api/models/sapi_v1_margin_isolated_account_response.py` |
-| `DisableIsolatedMarginAccountTradeErrorBody` | `binance_public_spot_api/errors/disable_isolated_margin_account_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginIsolatedAccountResponse` | `binance/models/sapi_v1_margin_isolated_account_response.py` |
+| `DisableIsolatedMarginAccountTradeErrorBody` | `binance/errors/disable_isolated_margin_account_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.enable_isolated_margin_account_trade
 
@@ -72,9 +72,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginIsolatedAccountResponse` | `binance_public_spot_api/models/sapi_v1_margin_isolated_account_response.py` |
-| `EnableIsolatedMarginAccountTradeErrorBody` | `binance_public_spot_api/errors/enable_isolated_margin_account_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginIsolatedAccountResponse` | `binance/models/sapi_v1_margin_isolated_account_response.py` |
+| `EnableIsolatedMarginAccountTradeErrorBody` | `binance/errors/enable_isolated_margin_account_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.get_all_cross_margin_pairs_market_data
 
@@ -90,9 +90,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginAllPairsResponse` | `binance_public_spot_api/models/sapi_v1_margin_all_pairs_response.py` |
-| `GetAllCrossMarginPairsMarketDataErrorBody` | `binance_public_spot_api/errors/get_all_cross_margin_pairs_market_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginAllPairsResponse` | `binance/models/sapi_v1_margin_all_pairs_response.py` |
+| `GetAllCrossMarginPairsMarketDataErrorBody` | `binance/errors/get_all_cross_margin_pairs_market_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.get_all_isolated_margin_symbol_user_data
 
@@ -108,9 +108,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginIsolatedAllPairsResponse` | `binance_public_spot_api/models/sapi_v1_margin_isolated_all_pairs_response.py` |
-| `GetAllIsolatedMarginSymbolUserDataErrorBody` | `binance_public_spot_api/errors/get_all_isolated_margin_symbol_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginIsolatedAllPairsResponse` | `binance/models/sapi_v1_margin_isolated_all_pairs_response.py` |
+| `GetAllIsolatedMarginSymbolUserDataErrorBody` | `binance/errors/get_all_isolated_margin_symbol_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.get_all_margin_assets_market_data
 
@@ -126,9 +126,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginAllAssetsResponse` | `binance_public_spot_api/models/sapi_v1_margin_all_assets_response.py` |
-| `GetAllMarginAssetsMarketDataErrorBody` | `binance_public_spot_api/errors/get_all_margin_assets_market_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginAllAssetsResponse` | `binance/models/sapi_v1_margin_all_assets_response.py` |
+| `GetAllMarginAssetsMarketDataErrorBody` | `binance/errors/get_all_margin_assets_market_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.get_bnb_burn_status_user_data
 
@@ -144,9 +144,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `BnbBurnStatus` | `binance_public_spot_api/models/bnb_burn_status.py` |
-| `GetBnbBurnStatusUserDataErrorBody` | `binance_public_spot_api/errors/get_bnb_burn_status_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `BnbBurnStatus` | `binance/models/bnb_burn_status.py` |
+| `GetBnbBurnStatusUserDataErrorBody` | `binance/errors/get_bnb_burn_status_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.get_cross_margin_transfer_history_user_data
 
@@ -162,10 +162,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Type2OrStr` | `binance_public_spot_api/models/enums/type2.py` |
-| `SapiV1MarginTransferResponse` | `binance_public_spot_api/models/sapi_v1_margin_transfer_response.py` |
-| `GetCrossMarginTransferHistoryUserDataErrorBody` | `binance_public_spot_api/errors/get_cross_margin_transfer_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `Type2OrStr` | `binance/models/enums/type2.py` |
+| `SapiV1MarginTransferResponse` | `binance/models/sapi_v1_margin_transfer_response.py` |
+| `GetCrossMarginTransferHistoryUserDataErrorBody` | `binance/errors/get_cross_margin_transfer_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.get_force_liquidation_record_user_data
 
@@ -181,9 +181,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginForceLiquidationRecResponse` | `binance_public_spot_api/models/sapi_v1_margin_force_liquidation_rec_response.py` |
-| `GetForceLiquidationRecordUserDataErrorBody` | `binance_public_spot_api/errors/get_force_liquidation_record_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginForceLiquidationRecResponse` | `binance/models/sapi_v1_margin_force_liquidation_rec_response.py` |
+| `GetForceLiquidationRecordUserDataErrorBody` | `binance/errors/get_force_liquidation_record_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.get_interest_history_user_data
 
@@ -199,9 +199,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginInterestHistoryResponse` | `binance_public_spot_api/models/sapi_v1_margin_interest_history_response.py` |
-| `GetInterestHistoryUserDataErrorBody` | `binance_public_spot_api/errors/get_interest_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginInterestHistoryResponse` | `binance/models/sapi_v1_margin_interest_history_response.py` |
+| `GetInterestHistoryUserDataErrorBody` | `binance/errors/get_interest_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.get_small_liability_exchange_coin_list_user_data
 
@@ -217,9 +217,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginExchangeSmallLiabilityResponse` | `binance_public_spot_api/models/sapi_v1_margin_exchange_small_liability_response.py` |
-| `GetSmallLiabilityExchangeCoinListUserDataErrorBody` | `binance_public_spot_api/errors/get_small_liability_exchange_coin_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginExchangeSmallLiabilityResponse` | `binance/models/sapi_v1_margin_exchange_small_liability_response.py` |
+| `GetSmallLiabilityExchangeCoinListUserDataErrorBody` | `binance/errors/get_small_liability_exchange_coin_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.get_small_liability_exchange_history_user_data
 
@@ -235,9 +235,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginExchangeSmallLiabilityHistoryResponse` | `binance_public_spot_api/models/sapi_v1_margin_exchange_small_liability_history_response.py` |
-| `GetSmallLiabilityExchangeHistoryUserDataErrorBody` | `binance_public_spot_api/errors/get_small_liability_exchange_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginExchangeSmallLiabilityHistoryResponse` | `binance/models/sapi_v1_margin_exchange_small_liability_history_response.py` |
+| `GetSmallLiabilityExchangeHistoryUserDataErrorBody` | `binance/errors/get_small_liability_exchange_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.get_summary_of_margin_account_user_data
 
@@ -253,9 +253,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginTradeCoeffResponse` | `binance_public_spot_api/models/sapi_v1_margin_trade_coeff_response.py` |
-| `GetSummaryOfMarginAccountUserDataErrorBody` | `binance_public_spot_api/errors/get_summary_of_margin_account_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginTradeCoeffResponse` | `binance/models/sapi_v1_margin_trade_coeff_response.py` |
+| `GetSummaryOfMarginAccountUserDataErrorBody` | `binance/errors/get_summary_of_margin_account_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.get_a_future_hourly_interest_rate_user_data
 
@@ -271,10 +271,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `SapiV1MarginNextHourlyInterestRateResponse` | `binance_public_spot_api/models/sapi_v1_margin_next_hourly_interest_rate_response.py` |
-| `GetAFutureHourlyInterestRateUserDataErrorBody` | `binance_public_spot_api/errors/get_a_future_hourly_interest_rate_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `SapiV1MarginNextHourlyInterestRateResponse` | `binance/models/sapi_v1_margin_next_hourly_interest_rate_response.py` |
+| `GetAFutureHourlyInterestRateUserDataErrorBody` | `binance/errors/get_a_future_hourly_interest_rate_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.get_cross_or_isolated_margin_capital_flow_user_data
 
@@ -290,10 +290,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Type3OrStr` | `binance_public_spot_api/models/enums/type3.py` |
-| `SapiV1MarginCapitalFlowResponse` | `binance_public_spot_api/models/sapi_v1_margin_capital_flow_response.py` |
-| `GetCrossOrIsolatedMarginCapitalFlowUserDataErrorBody` | `binance_public_spot_api/errors/get_cross_or_isolated_margin_capital_flow_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `Type3OrStr` | `binance/models/enums/type3.py` |
+| `SapiV1MarginCapitalFlowResponse` | `binance/models/sapi_v1_margin_capital_flow_response.py` |
+| `GetCrossOrIsolatedMarginCapitalFlowUserDataErrorBody` | `binance/errors/get_cross_or_isolated_margin_capital_flow_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.get_tokens_or_symbols_delist_schedule_for_cross_margin_and_isolated_margin_market_data
 
@@ -309,9 +309,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginDelistScheduleResponse` | `binance_public_spot_api/models/sapi_v1_margin_delist_schedule_response.py` |
-| `GetTokensOrSymbolsDelistScheduleForCrossMarginAndIsolatedMarginMarketDataErrorBody` | `binance_public_spot_api/errors/get_tokens_or_symbols_delist_schedule_for_cross_margin_and_isolated_margin_market_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginDelistScheduleResponse` | `binance/models/sapi_v1_margin_delist_schedule_response.py` |
+| `GetTokensOrSymbolsDelistScheduleForCrossMarginAndIsolatedMarginMarketDataErrorBody` | `binance/errors/get_tokens_or_symbols_delist_schedule_for_cross_margin_and_isolated_margin_market_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.margin_account_cancel_oco_trade
 
@@ -327,10 +327,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `MarginOcoOrder` | `binance_public_spot_api/models/margin_oco_order.py` |
-| `MarginAccountCancelOcoTradeErrorBody` | `binance_public_spot_api/errors/margin_account_cancel_oco_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `MarginOcoOrder` | `binance/models/margin_oco_order.py` |
+| `MarginAccountCancelOcoTradeErrorBody` | `binance/errors/margin_account_cancel_oco_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.margin_account_cancel_order_trade
 
@@ -346,10 +346,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `MarginOrder` | `binance_public_spot_api/models/margin_order.py` |
-| `MarginAccountCancelOrderTradeErrorBody` | `binance_public_spot_api/errors/margin_account_cancel_order_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `MarginOrder` | `binance/models/margin_order.py` |
+| `MarginAccountCancelOrderTradeErrorBody` | `binance/errors/margin_account_cancel_order_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.margin_account_cancel_all_open_orders_on_a_symbol_trade
 
@@ -365,10 +365,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `SapiV1MarginOpenOrdersResponse` | `binance_public_spot_api/models/unions/sapi_v1_margin_open_orders_response.py` |
-| `MarginAccountCancelAllOpenOrdersOnASymbolTradeErrorBody` | `binance_public_spot_api/errors/margin_account_cancel_all_open_orders_on_a_symbol_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `SapiV1MarginOpenOrdersResponse` | `binance/models/unions/sapi_v1_margin_open_orders_response.py` |
+| `MarginAccountCancelAllOpenOrdersOnASymbolTradeErrorBody` | `binance/errors/margin_account_cancel_all_open_orders_on_a_symbol_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.margin_account_new_oco_trade
 
@@ -384,15 +384,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SideOrStr` | `binance_public_spot_api/models/enums/side.py` |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `StopLimitTimeInForceOrStr` | `binance_public_spot_api/models/enums/stop_limit_time_in_force.py` |
-| `NewOrderRespTypeOrStr` | `binance_public_spot_api/models/enums/new_order_resp_type.py` |
-| `SideEffectTypeOrStr` | `binance_public_spot_api/models/enums/side_effect_type.py` |
-| `SelfTradePreventionModeOrStr` | `binance_public_spot_api/models/enums/self_trade_prevention_mode.py` |
-| `SapiV1MarginOrderOcoResponse` | `binance_public_spot_api/models/sapi_v1_margin_order_oco_response.py` |
-| `MarginAccountNewOcoTradeErrorBody` | `binance_public_spot_api/errors/margin_account_new_oco_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SideOrStr` | `binance/models/enums/side.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `StopLimitTimeInForceOrStr` | `binance/models/enums/stop_limit_time_in_force.py` |
+| `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
+| `SideEffectTypeOrStr` | `binance/models/enums/side_effect_type.py` |
+| `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
+| `SapiV1MarginOrderOcoResponse` | `binance/models/sapi_v1_margin_order_oco_response.py` |
+| `MarginAccountNewOcoTradeErrorBody` | `binance/errors/margin_account_new_oco_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.margin_account_new_oto_trade
 
@@ -408,19 +408,19 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `WorkingTypeOrStr` | `binance_public_spot_api/models/enums/working_type.py` |
-| `WorkingSideOrStr` | `binance_public_spot_api/models/enums/working_side.py` |
-| `PendingTypeOrStr` | `binance_public_spot_api/models/enums/pending_type.py` |
-| `PendingSideOrStr` | `binance_public_spot_api/models/enums/pending_side.py` |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `NewOrderRespTypeOrStr` | `binance_public_spot_api/models/enums/new_order_resp_type.py` |
-| `SideEffectType1OrStr` | `binance_public_spot_api/models/enums/side_effect_type1.py` |
-| `SelfTradePreventionModeOrStr` | `binance_public_spot_api/models/enums/self_trade_prevention_mode.py` |
-| `WorkingTimeInForceOrStr` | `binance_public_spot_api/models/enums/working_time_in_force.py` |
-| `PendingTimeInForceOrStr` | `binance_public_spot_api/models/enums/pending_time_in_force.py` |
-| `SapiV1MarginOrderOtoResponse` | `binance_public_spot_api/models/sapi_v1_margin_order_oto_response.py` |
-| `MarginAccountNewOtoTradeErrorBody` | `binance_public_spot_api/errors/margin_account_new_oto_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `WorkingTypeOrStr` | `binance/models/enums/working_type.py` |
+| `WorkingSideOrStr` | `binance/models/enums/working_side.py` |
+| `PendingTypeOrStr` | `binance/models/enums/pending_type.py` |
+| `PendingSideOrStr` | `binance/models/enums/pending_side.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
+| `SideEffectType1OrStr` | `binance/models/enums/side_effect_type1.py` |
+| `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
+| `WorkingTimeInForceOrStr` | `binance/models/enums/working_time_in_force.py` |
+| `PendingTimeInForceOrStr` | `binance/models/enums/pending_time_in_force.py` |
+| `SapiV1MarginOrderOtoResponse` | `binance/models/sapi_v1_margin_order_oto_response.py` |
+| `MarginAccountNewOtoTradeErrorBody` | `binance/errors/margin_account_new_oto_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.margin_account_new_otoco_trade
 
@@ -436,21 +436,21 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `WorkingTypeOrStr` | `binance_public_spot_api/models/enums/working_type.py` |
-| `WorkingSideOrStr` | `binance_public_spot_api/models/enums/working_side.py` |
-| `PendingSideOrStr` | `binance_public_spot_api/models/enums/pending_side.py` |
-| `PendingAboveTypeOrStr` | `binance_public_spot_api/models/enums/pending_above_type.py` |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `SideEffectType1OrStr` | `binance_public_spot_api/models/enums/side_effect_type1.py` |
-| `NewOrderRespTypeOrStr` | `binance_public_spot_api/models/enums/new_order_resp_type.py` |
-| `SelfTradePreventionModeOrStr` | `binance_public_spot_api/models/enums/self_trade_prevention_mode.py` |
-| `WorkingTimeInForceOrStr` | `binance_public_spot_api/models/enums/working_time_in_force.py` |
-| `PendingAboveTimeInForceOrStr` | `binance_public_spot_api/models/enums/pending_above_time_in_force.py` |
-| `PendingBelowTypeOrStr` | `binance_public_spot_api/models/enums/pending_below_type.py` |
-| `PendingBelowTimeInForceOrStr` | `binance_public_spot_api/models/enums/pending_below_time_in_force.py` |
-| `SapiV1MarginOrderOtocoResponse` | `binance_public_spot_api/models/sapi_v1_margin_order_otoco_response.py` |
-| `MarginAccountNewOtocoTradeErrorBody` | `binance_public_spot_api/errors/margin_account_new_otoco_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `WorkingTypeOrStr` | `binance/models/enums/working_type.py` |
+| `WorkingSideOrStr` | `binance/models/enums/working_side.py` |
+| `PendingSideOrStr` | `binance/models/enums/pending_side.py` |
+| `PendingAboveTypeOrStr` | `binance/models/enums/pending_above_type.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `SideEffectType1OrStr` | `binance/models/enums/side_effect_type1.py` |
+| `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
+| `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
+| `WorkingTimeInForceOrStr` | `binance/models/enums/working_time_in_force.py` |
+| `PendingAboveTimeInForceOrStr` | `binance/models/enums/pending_above_time_in_force.py` |
+| `PendingBelowTypeOrStr` | `binance/models/enums/pending_below_type.py` |
+| `PendingBelowTimeInForceOrStr` | `binance/models/enums/pending_below_time_in_force.py` |
+| `SapiV1MarginOrderOtocoResponse` | `binance/models/sapi_v1_margin_order_otoco_response.py` |
+| `MarginAccountNewOtocoTradeErrorBody` | `binance/errors/margin_account_new_otoco_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.margin_account_new_order_trade
 
@@ -466,16 +466,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SideOrStr` | `binance_public_spot_api/models/enums/side.py` |
-| `Type1OrStr` | `binance_public_spot_api/models/enums/type1.py` |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `NewOrderRespTypeOrStr` | `binance_public_spot_api/models/enums/new_order_resp_type.py` |
-| `SideEffectTypeOrStr` | `binance_public_spot_api/models/enums/side_effect_type.py` |
-| `TimeInForceOrStr` | `binance_public_spot_api/models/enums/time_in_force.py` |
-| `SelfTradePreventionModeOrStr` | `binance_public_spot_api/models/enums/self_trade_prevention_mode.py` |
-| `SapiV1MarginOrderResponse` | `binance_public_spot_api/models/unions/sapi_v1_margin_order_response.py` |
-| `MarginAccountNewOrderTradeErrorBody` | `binance_public_spot_api/errors/margin_account_new_order_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SideOrStr` | `binance/models/enums/side.py` |
+| `Type1OrStr` | `binance/models/enums/type1.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
+| `SideEffectTypeOrStr` | `binance/models/enums/side_effect_type.py` |
+| `TimeInForceOrStr` | `binance/models/enums/time_in_force.py` |
+| `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
+| `SapiV1MarginOrderResponse` | `binance/models/unions/sapi_v1_margin_order_response.py` |
+| `MarginAccountNewOrderTradeErrorBody` | `binance/errors/margin_account_new_order_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.margin_interest_rate_history_user_data
 
@@ -491,9 +491,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginInterestRateHistoryResponse` | `binance_public_spot_api/models/sapi_v1_margin_interest_rate_history_response.py` |
-| `MarginInterestRateHistoryUserDataErrorBody` | `binance_public_spot_api/errors/margin_interest_rate_history_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginInterestRateHistoryResponse` | `binance/models/sapi_v1_margin_interest_rate_history_response.py` |
+| `MarginInterestRateHistoryUserDataErrorBody` | `binance/errors/margin_interest_rate_history_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.margin_account_borrow_repay_margin
 
@@ -509,9 +509,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginBorrowRepayResponse` | `binance_public_spot_api/models/sapi_v1_margin_borrow_repay_response.py` |
-| `MarginAccountBorrowRepayMarginErrorBody` | `binance_public_spot_api/errors/margin_account_borrow_repay_margin_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginBorrowRepayResponse` | `binance/models/sapi_v1_margin_borrow_repay_response.py` |
+| `MarginAccountBorrowRepayMarginErrorBody` | `binance/errors/margin_account_borrow_repay_margin_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.margin_manual_liquidation_margin
 
@@ -527,10 +527,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Type4OrStr` | `binance_public_spot_api/models/enums/type4.py` |
-| `SapiV1MarginManualLiquidationResponse` | `binance_public_spot_api/models/sapi_v1_margin_manual_liquidation_response.py` |
-| `MarginManualLiquidationMarginErrorBody` | `binance_public_spot_api/errors/margin_manual_liquidation_margin_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `Type4OrStr` | `binance/models/enums/type4.py` |
+| `SapiV1MarginManualLiquidationResponse` | `binance/models/sapi_v1_margin_manual_liquidation_response.py` |
+| `MarginManualLiquidationMarginErrorBody` | `binance/errors/margin_manual_liquidation_margin_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_cross_margin_account_details_user_data
 
@@ -546,9 +546,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginAccountResponse` | `binance_public_spot_api/models/sapi_v1_margin_account_response.py` |
-| `QueryCrossMarginAccountDetailsUserDataErrorBody` | `binance_public_spot_api/errors/query_cross_margin_account_details_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginAccountResponse` | `binance/models/sapi_v1_margin_account_response.py` |
+| `QueryCrossMarginAccountDetailsUserDataErrorBody` | `binance/errors/query_cross_margin_account_details_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_cross_margin_fee_data_user_data
 
@@ -564,9 +564,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginCrossMarginDataResponse` | `binance_public_spot_api/models/sapi_v1_margin_cross_margin_data_response.py` |
-| `QueryCrossMarginFeeDataUserDataErrorBody` | `binance_public_spot_api/errors/query_cross_margin_fee_data_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginCrossMarginDataResponse` | `binance/models/sapi_v1_margin_cross_margin_data_response.py` |
+| `QueryCrossMarginFeeDataUserDataErrorBody` | `binance/errors/query_cross_margin_fee_data_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_current_margin_order_count_usage_trade
 
@@ -582,9 +582,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginRateLimitOrderResponse` | `binance_public_spot_api/models/sapi_v1_margin_rate_limit_order_response.py` |
-| `QueryCurrentMarginOrderCountUsageTradeErrorBody` | `binance_public_spot_api/errors/query_current_margin_order_count_usage_trade_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginRateLimitOrderResponse` | `binance/models/sapi_v1_margin_rate_limit_order_response.py` |
+| `QueryCurrentMarginOrderCountUsageTradeErrorBody` | `binance/errors/query_current_margin_order_count_usage_trade_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_enabled_isolated_margin_account_limit_user_data
 
@@ -600,9 +600,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginIsolatedAccountLimitResponse` | `binance_public_spot_api/models/sapi_v1_margin_isolated_account_limit_response.py` |
-| `QueryEnabledIsolatedMarginAccountLimitUserDataErrorBody` | `binance_public_spot_api/errors/query_enabled_isolated_margin_account_limit_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginIsolatedAccountLimitResponse` | `binance/models/sapi_v1_margin_isolated_account_limit_response.py` |
+| `QueryEnabledIsolatedMarginAccountLimitUserDataErrorBody` | `binance/errors/query_enabled_isolated_margin_account_limit_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_isolated_margin_account_info_user_data
 
@@ -618,9 +618,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `IsolatedMarginAccountInfo` | `binance_public_spot_api/models/isolated_margin_account_info.py` |
-| `QueryIsolatedMarginAccountInfoUserDataErrorBody` | `binance_public_spot_api/errors/query_isolated_margin_account_info_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `IsolatedMarginAccountInfo` | `binance/models/isolated_margin_account_info.py` |
+| `QueryIsolatedMarginAccountInfoUserDataErrorBody` | `binance/errors/query_isolated_margin_account_info_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_isolated_margin_fee_data_user_data
 
@@ -636,9 +636,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginIsolatedMarginDataResponse` | `binance_public_spot_api/models/sapi_v1_margin_isolated_margin_data_response.py` |
-| `QueryIsolatedMarginFeeDataUserDataErrorBody` | `binance_public_spot_api/errors/query_isolated_margin_fee_data_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginIsolatedMarginDataResponse` | `binance/models/sapi_v1_margin_isolated_margin_data_response.py` |
+| `QueryIsolatedMarginFeeDataUserDataErrorBody` | `binance/errors/query_isolated_margin_fee_data_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_isolated_margin_tier_data_user_data
 
@@ -654,9 +654,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginIsolatedMarginTierResponse` | `binance_public_spot_api/models/sapi_v1_margin_isolated_margin_tier_response.py` |
-| `QueryIsolatedMarginTierDataUserDataErrorBody` | `binance_public_spot_api/errors/query_isolated_margin_tier_data_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginIsolatedMarginTierResponse` | `binance/models/sapi_v1_margin_isolated_margin_tier_response.py` |
+| `QueryIsolatedMarginTierDataUserDataErrorBody` | `binance/errors/query_isolated_margin_tier_data_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_liability_coin_leverage_bracket_in_cross_margin_pro_mode_market_data
 
@@ -670,9 +670,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginLeverageBracketResponse` | `binance_public_spot_api/models/sapi_v1_margin_leverage_bracket_response.py` |
-| `QueryLiabilityCoinLeverageBracketInCrossMarginProModeMarketDataErrorBody` | `binance_public_spot_api/errors/query_liability_coin_leverage_bracket_in_cross_margin_pro_mode_market_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginLeverageBracketResponse` | `binance/models/sapi_v1_margin_leverage_bracket_response.py` |
+| `QueryLiabilityCoinLeverageBracketInCrossMarginProModeMarketDataErrorBody` | `binance/errors/query_liability_coin_leverage_bracket_in_cross_margin_pro_mode_market_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_margin_account_s_all_orders_user_data
 
@@ -688,10 +688,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `MarginOrderDetail` | `binance_public_spot_api/models/margin_order_detail.py` |
-| `QueryMarginAccountSAllOrdersUserDataErrorBody` | `binance_public_spot_api/errors/query_margin_account_s_all_orders_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `MarginOrderDetail` | `binance/models/margin_order_detail.py` |
+| `QueryMarginAccountSAllOrdersUserDataErrorBody` | `binance/errors/query_margin_account_s_all_orders_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_margin_account_s_oco_user_data
 
@@ -707,10 +707,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `SapiV1MarginOrderListResponse` | `binance_public_spot_api/models/sapi_v1_margin_order_list_response.py` |
-| `QueryMarginAccountSOcoUserDataErrorBody` | `binance_public_spot_api/errors/query_margin_account_s_oco_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `SapiV1MarginOrderListResponse` | `binance/models/sapi_v1_margin_order_list_response.py` |
+| `QueryMarginAccountSOcoUserDataErrorBody` | `binance/errors/query_margin_account_s_oco_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_margin_account_s_open_oco_user_data
 
@@ -726,10 +726,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `SapiV1MarginOpenOrderListResponse` | `binance_public_spot_api/models/sapi_v1_margin_open_order_list_response.py` |
-| `QueryMarginAccountSOpenOcoUserDataErrorBody` | `binance_public_spot_api/errors/query_margin_account_s_open_oco_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `SapiV1MarginOpenOrderListResponse` | `binance/models/sapi_v1_margin_open_order_list_response.py` |
+| `QueryMarginAccountSOpenOcoUserDataErrorBody` | `binance/errors/query_margin_account_s_open_oco_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_margin_account_s_open_orders_user_data
 
@@ -745,10 +745,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `MarginOrderDetail` | `binance_public_spot_api/models/margin_order_detail.py` |
-| `QueryMarginAccountSOpenOrdersUserDataErrorBody` | `binance_public_spot_api/errors/query_margin_account_s_open_orders_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `MarginOrderDetail` | `binance/models/margin_order_detail.py` |
+| `QueryMarginAccountSOpenOrdersUserDataErrorBody` | `binance/errors/query_margin_account_s_open_orders_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_margin_account_s_order_user_data
 
@@ -764,10 +764,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `MarginOrderDetail` | `binance_public_spot_api/models/margin_order_detail.py` |
-| `QueryMarginAccountSOrderUserDataErrorBody` | `binance_public_spot_api/errors/query_margin_account_s_order_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `MarginOrderDetail` | `binance/models/margin_order_detail.py` |
+| `QueryMarginAccountSOrderUserDataErrorBody` | `binance/errors/query_margin_account_s_order_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_margin_account_s_trade_list_user_data
 
@@ -783,10 +783,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `MarginTrade` | `binance_public_spot_api/models/margin_trade.py` |
-| `QueryMarginAccountSTradeListUserDataErrorBody` | `binance_public_spot_api/errors/query_margin_account_s_trade_list_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `MarginTrade` | `binance/models/margin_trade.py` |
+| `QueryMarginAccountSTradeListUserDataErrorBody` | `binance/errors/query_margin_account_s_trade_list_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_margin_account_s_all_oco_user_data
 
@@ -802,10 +802,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `IsIsolatedOrStr` | `binance_public_spot_api/models/enums/is_isolated.py` |
-| `SapiV1MarginAllOrderListResponse` | `binance_public_spot_api/models/sapi_v1_margin_all_order_list_response.py` |
-| `QueryMarginAccountSAllOcoUserDataErrorBody` | `binance_public_spot_api/errors/query_margin_account_s_all_oco_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
+| `SapiV1MarginAllOrderListResponse` | `binance/models/sapi_v1_margin_all_order_list_response.py` |
+| `QueryMarginAccountSAllOcoUserDataErrorBody` | `binance/errors/query_margin_account_s_all_oco_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_margin_available_inventory_user_data
 
@@ -821,10 +821,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Type4OrStr` | `binance_public_spot_api/models/enums/type4.py` |
-| `SapiV1MarginAvailableInventoryResponse` | `binance_public_spot_api/models/sapi_v1_margin_available_inventory_response.py` |
-| `QueryMarginAvailableInventoryUserDataErrorBody` | `binance_public_spot_api/errors/query_margin_available_inventory_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `Type4OrStr` | `binance/models/enums/type4.py` |
+| `SapiV1MarginAvailableInventoryResponse` | `binance/models/sapi_v1_margin_available_inventory_response.py` |
+| `QueryMarginAvailableInventoryUserDataErrorBody` | `binance/errors/query_margin_available_inventory_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_margin_price_index_market_data
 
@@ -840,9 +840,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginPriceIndexResponse` | `binance_public_spot_api/models/sapi_v1_margin_price_index_response.py` |
-| `QueryMarginPriceIndexMarketDataErrorBody` | `binance_public_spot_api/errors/query_margin_price_index_market_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginPriceIndexResponse` | `binance/models/sapi_v1_margin_price_index_response.py` |
+| `QueryMarginPriceIndexMarketDataErrorBody` | `binance/errors/query_margin_price_index_market_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_max_borrow_user_data
 
@@ -858,9 +858,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginMaxBorrowableResponse` | `binance_public_spot_api/models/sapi_v1_margin_max_borrowable_response.py` |
-| `QueryMaxBorrowUserDataErrorBody` | `binance_public_spot_api/errors/query_max_borrow_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginMaxBorrowableResponse` | `binance/models/sapi_v1_margin_max_borrowable_response.py` |
+| `QueryMaxBorrowUserDataErrorBody` | `binance/errors/query_max_borrow_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_max_transfer_out_amount_user_data
 
@@ -876,9 +876,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginMaxTransferableResponse` | `binance_public_spot_api/models/sapi_v1_margin_max_transferable_response.py` |
-| `QueryMaxTransferOutAmountUserDataErrorBody` | `binance_public_spot_api/errors/query_max_transfer_out_amount_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginMaxTransferableResponse` | `binance/models/sapi_v1_margin_max_transferable_response.py` |
+| `QueryMaxTransferOutAmountUserDataErrorBody` | `binance/errors/query_max_transfer_out_amount_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.query_borrow_repay_records_in_margin_account_user_data
 
@@ -894,9 +894,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginBorrowRepayResponse1` | `binance_public_spot_api/models/sapi_v1_margin_borrow_repay_response1.py` |
-| `QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody` | `binance_public_spot_api/errors/query_borrow_repay_records_in_margin_account_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SapiV1MarginBorrowRepayResponse1` | `binance/models/sapi_v1_margin_borrow_repay_response1.py` |
+| `QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody` | `binance/errors/query_borrow_repay_records_in_margin_account_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
 ### client.margin.toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data
 
@@ -912,9 +912,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SpotBnbburnOrStr` | `binance_public_spot_api/models/enums/spot_bnbburn.py` |
-| `InterestBnbburnOrStr` | `binance_public_spot_api/models/enums/interest_bnbburn.py` |
-| `BnbBurnStatus` | `binance_public_spot_api/models/bnb_burn_status.py` |
-| `ToggleBnbBurnOnSpotTradeAndMarginInterestUserDataErrorBody` | `binance_public_spot_api/errors/toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data_error.py` |
-| `Error` | `binance_public_spot_api/models/error.py` |
+| `SpotBnbburnOrStr` | `binance/models/enums/spot_bnbburn.py` |
+| `InterestBnbburnOrStr` | `binance/models/enums/interest_bnbburn.py` |
+| `BnbBurnStatus` | `binance/models/bnb_burn_status.py` |
+| `ToggleBnbBurnOnSpotTradeAndMarginInterestUserDataErrorBody` | `binance/errors/toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data_error.py` |
+| `Error` | `binance/models/error.py` |
 
