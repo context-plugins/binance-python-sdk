@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.get_collateral_record_user_data_error import (
     GetCollateralRecordUserDataErrorBody,
@@ -201,17 +202,19 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_collateral_record_user_data(
-            timestamp,
-            signature,
-            product_id=product_id,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_collateral_record_user_data(
+                timestamp,
+                signature,
+                product_id=product_id,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_flexible_personal_left_quota_user_data(
         self,
@@ -237,9 +240,11 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_flexible_personal_left_quota_user_data(
-            product_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_flexible_personal_left_quota_user_data(
+                product_id, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_flexible_product_position_user_data(
         self,
@@ -271,16 +276,18 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_flexible_product_position_user_data(
-            timestamp,
-            signature,
-            asset=asset,
-            product_id=product_id,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_flexible_product_position_user_data(
+                timestamp,
+                signature,
+                asset=asset,
+                product_id=product_id,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_flexible_redemption_record_user_data(
         self,
@@ -312,16 +319,18 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_flexible_redemption_record_user_data(
-            product_id=product_id,
-            redeem_id=redeem_id,
-            asset=asset,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_flexible_redemption_record_user_data(
+                product_id=product_id,
+                redeem_id=redeem_id,
+                asset=asset,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                request_options=request_options,
+            ),
+        )
 
     def get_flexible_rewards_history_user_data(
         self,
@@ -349,14 +358,16 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_flexible_rewards_history_user_data(
-            type_,
-            product_id=product_id,
-            asset=asset,
-            start_time=start_time,
-            end_time=end_time,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_flexible_rewards_history_user_data(
+                type_,
+                product_id=product_id,
+                asset=asset,
+                start_time=start_time,
+                end_time=end_time,
+                request_options=request_options,
+            ),
+        )
 
     def get_flexible_subscription_preview_user_data(
         self,
@@ -384,9 +395,11 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_flexible_subscription_preview_user_data(
-            product_id, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_flexible_subscription_preview_user_data(
+                product_id, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_flexible_subscription_record_user_data(
         self,
@@ -424,19 +437,21 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_flexible_subscription_record_user_data(
-            timestamp,
-            signature,
-            product_id=product_id,
-            purchase_id=purchase_id,
-            asset=asset,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_flexible_subscription_record_user_data(
+                timestamp,
+                signature,
+                product_id=product_id,
+                purchase_id=purchase_id,
+                asset=asset,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_locked_personal_left_quota_user_data(
         self,
@@ -462,9 +477,11 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_locked_personal_left_quota_user_data(
-            project_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_locked_personal_left_quota_user_data(
+                project_id, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_locked_product_position_user_data(
         self,
@@ -498,17 +515,19 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_locked_product_position_user_data(
-            timestamp,
-            signature,
-            asset=asset,
-            position_id=position_id,
-            project_id=project_id,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_locked_product_position_user_data(
+                timestamp,
+                signature,
+                asset=asset,
+                position_id=position_id,
+                project_id=project_id,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_locked_redemption_record_user_data(
         self,
@@ -546,19 +565,21 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_locked_redemption_record_user_data(
-            timestamp,
-            signature,
-            position_id=position_id,
-            redeem_id=redeem_id,
-            asset=asset,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_locked_redemption_record_user_data(
+                timestamp,
+                signature,
+                position_id=position_id,
+                redeem_id=redeem_id,
+                asset=asset,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_locked_rewards_history_user_data(
         self,
@@ -592,17 +613,19 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_locked_rewards_history_user_data(
-            timestamp,
-            signature,
-            position_id=position_id,
-            asset=asset,
-            start_time=start_time,
-            end_time=end_time,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_locked_rewards_history_user_data(
+                timestamp,
+                signature,
+                position_id=position_id,
+                asset=asset,
+                start_time=start_time,
+                end_time=end_time,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_locked_subscription_preview_user_data(
         self,
@@ -632,15 +655,17 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_locked_subscription_preview_user_data(
-            project_id,
-            amount,
-            timestamp,
-            signature,
-            auto_subscribe=auto_subscribe,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_locked_subscription_preview_user_data(
+                project_id,
+                amount,
+                timestamp,
+                signature,
+                auto_subscribe=auto_subscribe,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_locked_subscription_record_user_data(
         self,
@@ -676,18 +701,20 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_locked_subscription_record_user_data(
-            timestamp,
-            signature,
-            purchase_id=purchase_id,
-            asset=asset,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_locked_subscription_record_user_data(
+                timestamp,
+                signature,
+                purchase_id=purchase_id,
+                asset=asset,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_rate_history_user_data(
         self,
@@ -721,17 +748,19 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_rate_history_user_data(
-            product_id,
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_rate_history_user_data(
+                product_id,
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_simple_earn_flexible_product_list_user_data(
         self,
@@ -763,15 +792,17 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_simple_earn_flexible_product_list_user_data(
-            timestamp,
-            signature,
-            asset=asset,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_simple_earn_flexible_product_list_user_data(
+                timestamp,
+                signature,
+                asset=asset,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_simple_earn_locked_product_list_user_data(
         self,
@@ -801,15 +832,17 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_simple_earn_locked_product_list_user_data(
-            timestamp,
-            signature,
-            asset=asset,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_simple_earn_locked_product_list_user_data(
+                timestamp,
+                signature,
+                asset=asset,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def redeem_flexible_product_trade(
         self,
@@ -843,16 +876,18 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.redeem_flexible_product_trade(
-            product_id,
-            timestamp,
-            signature,
-            redeem_all=redeem_all,
-            amount=amount,
-            dest_account=dest_account,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.redeem_flexible_product_trade(
+                product_id,
+                timestamp,
+                signature,
+                redeem_all=redeem_all,
+                amount=amount,
+                dest_account=dest_account,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def redeem_locked_product_trade(
         self,
@@ -880,9 +915,11 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.redeem_locked_product_trade(
-            position_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.redeem_locked_product_trade(
+                position_id, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def set_flexible_auto_subscribe_user_data(
         self,
@@ -910,9 +947,16 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.set_flexible_auto_subscribe_user_data(
-            product_id, auto_subscribe, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.set_flexible_auto_subscribe_user_data(
+                product_id,
+                auto_subscribe,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def set_locked_auto_subscribe_user_data(
         self,
@@ -940,9 +984,16 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.set_locked_auto_subscribe_user_data(
-            position_id, auto_subscribe, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.set_locked_auto_subscribe_user_data(
+                position_id,
+                auto_subscribe,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def set_locked_product_redeem_option_user_data(
         self,
@@ -972,14 +1023,16 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.set_locked_product_redeem_option_user_data(
-            position_id,
-            timestamp,
-            signature,
-            redeem_to=redeem_to,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.set_locked_product_redeem_option_user_data(
+                position_id,
+                timestamp,
+                signature,
+                redeem_to=redeem_to,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def simple_account_user_data(
         self,
@@ -1003,9 +1056,11 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.simple_account_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.simple_account_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def subscribe_flexible_product_trade(
         self,
@@ -1039,16 +1094,18 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.subscribe_flexible_product_trade(
-            product_id,
-            amount,
-            timestamp,
-            signature,
-            auto_subscribe=auto_subscribe,
-            source_account=source_account,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.subscribe_flexible_product_trade(
+                product_id,
+                amount,
+                timestamp,
+                signature,
+                auto_subscribe=auto_subscribe,
+                source_account=source_account,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def subscribe_locked_product_trade(
         self,
@@ -1084,17 +1141,19 @@ class SimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.subscribe_locked_product_trade(
-            project_id,
-            amount,
-            timestamp,
-            signature,
-            auto_subscribe=auto_subscribe,
-            source_account=source_account,
-            redeem_to=redeem_to,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.subscribe_locked_product_trade(
+                project_id,
+                amount,
+                timestamp,
+                signature,
+                auto_subscribe=auto_subscribe,
+                source_account=source_account,
+                redeem_to=redeem_to,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> SimpleEarnWithRawResponse:
@@ -1137,7 +1196,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_collateral_record_user_data(
                 timestamp,
                 signature,
@@ -1148,8 +1207,8 @@ class AsyncSimpleEarn:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_flexible_personal_left_quota_user_data(
         self,
@@ -1175,11 +1234,11 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_flexible_personal_left_quota_user_data(
                 product_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_flexible_product_position_user_data(
         self,
@@ -1211,7 +1270,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_flexible_product_position_user_data(
                 timestamp,
                 signature,
@@ -1221,8 +1280,8 @@ class AsyncSimpleEarn:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_flexible_redemption_record_user_data(
         self,
@@ -1254,7 +1313,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_flexible_redemption_record_user_data(
                 product_id=product_id,
                 redeem_id=redeem_id,
@@ -1264,8 +1323,8 @@ class AsyncSimpleEarn:
                 current=current,
                 size=size,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_flexible_rewards_history_user_data(
         self,
@@ -1293,7 +1352,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_flexible_rewards_history_user_data(
                 type_,
                 product_id=product_id,
@@ -1301,8 +1360,8 @@ class AsyncSimpleEarn:
                 start_time=start_time,
                 end_time=end_time,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_flexible_subscription_preview_user_data(
         self,
@@ -1330,11 +1389,11 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_flexible_subscription_preview_user_data(
                 product_id, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_flexible_subscription_record_user_data(
         self,
@@ -1372,7 +1431,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_flexible_subscription_record_user_data(
                 timestamp,
                 signature,
@@ -1385,8 +1444,8 @@ class AsyncSimpleEarn:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_locked_personal_left_quota_user_data(
         self,
@@ -1412,11 +1471,11 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_locked_personal_left_quota_user_data(
                 project_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_locked_product_position_user_data(
         self,
@@ -1450,7 +1509,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_locked_product_position_user_data(
                 timestamp,
                 signature,
@@ -1461,8 +1520,8 @@ class AsyncSimpleEarn:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_locked_redemption_record_user_data(
         self,
@@ -1500,7 +1559,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_locked_redemption_record_user_data(
                 timestamp,
                 signature,
@@ -1513,8 +1572,8 @@ class AsyncSimpleEarn:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_locked_rewards_history_user_data(
         self,
@@ -1548,7 +1607,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_locked_rewards_history_user_data(
                 timestamp,
                 signature,
@@ -1559,8 +1618,8 @@ class AsyncSimpleEarn:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_locked_subscription_preview_user_data(
         self,
@@ -1590,7 +1649,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_locked_subscription_preview_user_data(
                 project_id,
                 amount,
@@ -1599,8 +1658,8 @@ class AsyncSimpleEarn:
                 auto_subscribe=auto_subscribe,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_locked_subscription_record_user_data(
         self,
@@ -1636,7 +1695,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_locked_subscription_record_user_data(
                 timestamp,
                 signature,
@@ -1648,8 +1707,8 @@ class AsyncSimpleEarn:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_rate_history_user_data(
         self,
@@ -1683,7 +1742,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_rate_history_user_data(
                 product_id,
                 timestamp,
@@ -1694,8 +1753,8 @@ class AsyncSimpleEarn:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_simple_earn_flexible_product_list_user_data(
         self,
@@ -1727,7 +1786,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_simple_earn_flexible_product_list_user_data(
                 timestamp,
                 signature,
@@ -1736,8 +1795,8 @@ class AsyncSimpleEarn:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_simple_earn_locked_product_list_user_data(
         self,
@@ -1767,7 +1826,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_simple_earn_locked_product_list_user_data(
                 timestamp,
                 signature,
@@ -1776,8 +1835,8 @@ class AsyncSimpleEarn:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def redeem_flexible_product_trade(
         self,
@@ -1811,7 +1870,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.redeem_flexible_product_trade(
                 product_id,
                 timestamp,
@@ -1821,8 +1880,8 @@ class AsyncSimpleEarn:
                 dest_account=dest_account,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def redeem_locked_product_trade(
         self,
@@ -1850,11 +1909,11 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.redeem_locked_product_trade(
                 position_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def set_flexible_auto_subscribe_user_data(
         self,
@@ -1882,7 +1941,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.set_flexible_auto_subscribe_user_data(
                 product_id,
                 auto_subscribe,
@@ -1890,8 +1949,8 @@ class AsyncSimpleEarn:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def set_locked_auto_subscribe_user_data(
         self,
@@ -1919,7 +1978,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.set_locked_auto_subscribe_user_data(
                 position_id,
                 auto_subscribe,
@@ -1927,8 +1986,8 @@ class AsyncSimpleEarn:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def set_locked_product_redeem_option_user_data(
         self,
@@ -1958,7 +2017,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.set_locked_product_redeem_option_user_data(
                 position_id,
                 timestamp,
@@ -1966,8 +2025,8 @@ class AsyncSimpleEarn:
                 redeem_to=redeem_to,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def simple_account_user_data(
         self,
@@ -1991,11 +2050,11 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.simple_account_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def subscribe_flexible_product_trade(
         self,
@@ -2029,7 +2088,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.subscribe_flexible_product_trade(
                 product_id,
                 amount,
@@ -2039,8 +2098,8 @@ class AsyncSimpleEarn:
                 source_account=source_account,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def subscribe_locked_product_trade(
         self,
@@ -2076,7 +2135,7 @@ class AsyncSimpleEarn:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.subscribe_locked_product_trade(
                 project_id,
                 amount,
@@ -2087,8 +2146,8 @@ class AsyncSimpleEarn:
                 redeem_to=redeem_to,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncSimpleEarnWithRawResponse:

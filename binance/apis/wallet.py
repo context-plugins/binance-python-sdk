@@ -15,6 +15,7 @@ from ..core import (
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..errors.account_api_trading_status_user_data_error import (
     AccountApiTradingStatusUserDataErrorBody,
@@ -196,9 +197,11 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.account_api_trading_status_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.account_api_trading_status_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def account_status_user_data(
         self,
@@ -224,9 +227,11 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.account_status_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.account_status_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def account_info_user_data(
         self,
@@ -252,9 +257,11 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.account_info_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.account_info_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def all_coins_information_user_data(
         self,
@@ -280,9 +287,11 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.all_coins_information_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.all_coins_information_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def asset_detail_user_data(
         self,
@@ -312,9 +321,11 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.asset_detail_user_data(
-            timestamp, signature, asset=asset, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.asset_detail_user_data(
+                timestamp, signature, asset=asset, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def asset_dividend_record_user_data(
         self,
@@ -348,16 +359,18 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.asset_dividend_record_user_data(
-            timestamp,
-            signature,
-            asset=asset,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.asset_dividend_record_user_data(
+                timestamp,
+                signature,
+                asset=asset,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def convert_transfer_user_data(
         self,
@@ -392,16 +405,18 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.convert_transfer_user_data(
-            client_tran_id,
-            asset,
-            amount,
-            target_asset,
-            timestamp,
-            signature,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.convert_transfer_user_data(
+                client_tran_id,
+                asset,
+                amount,
+                target_asset,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def daily_account_snapshot_user_data(
         self,
@@ -437,16 +452,18 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.daily_account_snapshot_user_data(
-            type_,
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.daily_account_snapshot_user_data(
+                type_,
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def deposit_address_supporting_network_user_data(
         self,
@@ -480,9 +497,11 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.deposit_address_supporting_network_user_data(
-            coin, timestamp, signature, network=network, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.deposit_address_supporting_network_user_data(
+                coin, timestamp, signature, network=network, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def deposit_history_supporting_network_user_data(
         self,
@@ -524,18 +543,20 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.deposit_history_supporting_network_user_data(
-            timestamp,
-            signature,
-            coin=coin,
-            status=status,
-            start_time=start_time,
-            end_time=end_time,
-            offset=offset,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.deposit_history_supporting_network_user_data(
+                timestamp,
+                signature,
+                coin=coin,
+                status=status,
+                start_time=start_time,
+                end_time=end_time,
+                offset=offset,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def disable_fast_withdraw_switch_user_data(
         self,
@@ -562,9 +583,11 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.disable_fast_withdraw_switch_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.disable_fast_withdraw_switch_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def dust_transfer_user_data(
         self,
@@ -594,14 +617,16 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.dust_transfer_user_data(
-            asset,
-            timestamp,
-            signature,
-            account_type=account_type,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.dust_transfer_user_data(
+                asset,
+                timestamp,
+                signature,
+                account_type=account_type,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def dust_log_user_data(
         self,
@@ -631,15 +656,17 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.dust_log_user_data(
-            timestamp,
-            signature,
-            account_type=account_type,
-            start_time=start_time,
-            end_time=end_time,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.dust_log_user_data(
+                timestamp,
+                signature,
+                account_type=account_type,
+                start_time=start_time,
+                end_time=end_time,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def enable_fast_withdraw_switch_user_data(
         self,
@@ -668,9 +695,11 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.enable_fast_withdraw_switch_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.enable_fast_withdraw_switch_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def fetch_deposit_address_list_with_network_user_data(
         self,
@@ -700,9 +729,11 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.fetch_deposit_address_list_with_network_user_data(
-            coin, timestamp, signature, network=network, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_deposit_address_list_with_network_user_data(
+                coin, timestamp, signature, network=network, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def fetch_withdraw_address_list_user_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -720,7 +751,7 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.fetch_withdraw_address_list_user_data(request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_withdraw_address_list_user_data(request_options=request_options))
 
     def funding_wallet_user_data(
         self,
@@ -751,14 +782,16 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.funding_wallet_user_data(
-            timestamp,
-            signature,
-            asset=asset,
-            need_btc_valuation=need_btc_valuation,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.funding_wallet_user_data(
+                timestamp,
+                signature,
+                asset=asset,
+                need_btc_valuation=need_btc_valuation,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_api_key_permission_user_data(
         self,
@@ -782,9 +815,11 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_api_key_permission_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_api_key_permission_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_assets_that_can_be_converted_into_bnb_user_data(
         self,
@@ -810,9 +845,15 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_assets_that_can_be_converted_into_bnb_user_data(
-            timestamp, signature, account_type=account_type, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_assets_that_can_be_converted_into_bnb_user_data(
+                timestamp,
+                signature,
+                account_type=account_type,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_cloud_mining_payment_and_refund_history_user_data(
         self,
@@ -852,19 +893,21 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_cloud_mining_payment_and_refund_history_user_data(
-            start_time,
-            end_time,
-            timestamp,
-            signature,
-            tran_id=tran_id,
-            client_tran_id=client_tran_id,
-            asset=asset,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_cloud_mining_payment_and_refund_history_user_data(
+                start_time,
+                end_time,
+                timestamp,
+                signature,
+                tran_id=tran_id,
+                client_tran_id=client_tran_id,
+                asset=asset,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_symbols_delist_schedule_for_spot_market_data(
         self,
@@ -890,9 +933,11 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_symbols_delist_schedule_for_spot_market_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_symbols_delist_schedule_for_spot_market_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def one_click_arrival_deposit_apply_user_data(
         self,
@@ -926,16 +971,18 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.one_click_arrival_deposit_apply_user_data(
-            timestamp,
-            signature,
-            deposit_id=deposit_id,
-            tx_id=tx_id,
-            sub_account_id=sub_account_id,
-            sub_user_id=sub_user_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.one_click_arrival_deposit_apply_user_data(
+                timestamp,
+                signature,
+                deposit_id=deposit_id,
+                tx_id=tx_id,
+                sub_account_id=sub_account_id,
+                sub_user_id=sub_user_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_convert_transfer_user_data(
         self,
@@ -974,19 +1021,21 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_convert_transfer_user_data(
-            start_time,
-            end_time,
-            timestamp,
-            signature,
-            tran_id=tran_id,
-            asset=asset,
-            account_type=account_type,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_convert_transfer_user_data(
+                start_time,
+                end_time,
+                timestamp,
+                signature,
+                tran_id=tran_id,
+                asset=asset,
+                account_type=account_type,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_user_delegation_history_for_master_account_user_data(
         self,
@@ -1026,19 +1075,21 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_user_delegation_history_for_master_account_user_data(
-            email,
-            start_time,
-            end_time,
-            asset,
-            timestamp,
-            signature,
-            type_=type_,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_user_delegation_history_for_master_account_user_data(
+                email,
+                start_time,
+                end_time,
+                asset,
+                timestamp,
+                signature,
+                type_=type_,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_user_universal_transfer_history_user_data(
         self,
@@ -1081,19 +1132,21 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_user_universal_transfer_history_user_data(
-            type_,
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            from_symbol=from_symbol,
-            to_symbol=to_symbol,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_user_universal_transfer_history_user_data(
+                type_,
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                from_symbol=from_symbol,
+                to_symbol=to_symbol,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_user_wallet_balance_user_data(
         self,
@@ -1119,9 +1172,11 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_user_wallet_balance_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_user_wallet_balance_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_auto_converting_stable_coins_user_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -1139,9 +1194,9 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_auto_converting_stable_coins_user_data(
-            request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_auto_converting_stable_coins_user_data(request_options=request_options)
+        )
 
     def switch_on_off_busd_and_stable_coins_conversion_user_data_user_data(
         self, coin: str, enable: bool, *, request_options: RequestOptionsOrDict | None = None
@@ -1161,9 +1216,11 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.switch_on_off_busd_and_stable_coins_conversion_user_data_user_data(
-            coin, enable, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.switch_on_off_busd_and_stable_coins_conversion_user_data_user_data(
+                coin, enable, request_options=request_options
+            ),
+        )
 
     def system_status_system(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -1181,7 +1238,7 @@ class Wallet:
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.system_status_system(request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.system_status_system(request_options=request_options))
 
     def trade_fee_user_data(
         self,
@@ -1209,9 +1266,11 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.trade_fee_user_data(
-            timestamp, signature, symbol=symbol, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.trade_fee_user_data(
+                timestamp, signature, symbol=symbol, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def user_asset_user_data(
         self,
@@ -1241,14 +1300,16 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.user_asset_user_data(
-            timestamp,
-            signature,
-            asset=asset,
-            need_btc_valuation=need_btc_valuation,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.user_asset_user_data(
+                timestamp,
+                signature,
+                asset=asset,
+                need_btc_valuation=need_btc_valuation,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def user_universal_transfer_user_data(
         self,
@@ -1322,17 +1383,19 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.user_universal_transfer_user_data(
-            type_,
-            asset,
-            amount,
-            timestamp,
-            signature,
-            from_symbol=from_symbol,
-            to_symbol=to_symbol,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.user_universal_transfer_user_data(
+                type_,
+                asset,
+                amount,
+                timestamp,
+                signature,
+                from_symbol=from_symbol,
+                to_symbol=to_symbol,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def withdraw_user_data(
         self,
@@ -1381,21 +1444,23 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.withdraw_user_data(
-            coin,
-            address,
-            amount,
-            timestamp,
-            signature,
-            withdraw_order_id=withdraw_order_id,
-            network=network,
-            address_tag=address_tag,
-            transaction_fee_flag=transaction_fee_flag,
-            name=name,
-            wallet_type=wallet_type,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.withdraw_user_data(
+                coin,
+                address,
+                amount,
+                timestamp,
+                signature,
+                withdraw_order_id=withdraw_order_id,
+                network=network,
+                address_tag=address_tag,
+                transaction_fee_flag=transaction_fee_flag,
+                name=name,
+                wallet_type=wallet_type,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def withdraw_history_supporting_network_user_data(
         self,
@@ -1447,19 +1512,21 @@ class Wallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.withdraw_history_supporting_network_user_data(
-            timestamp,
-            signature,
-            coin=coin,
-            withdraw_order_id=withdraw_order_id,
-            status=status,
-            start_time=start_time,
-            end_time=end_time,
-            offset=offset,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.withdraw_history_supporting_network_user_data(
+                timestamp,
+                signature,
+                coin=coin,
+                withdraw_order_id=withdraw_order_id,
+                status=status,
+                start_time=start_time,
+                end_time=end_time,
+                offset=offset,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> WalletWithRawResponse:
@@ -1494,11 +1561,11 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.account_api_trading_status_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def account_status_user_data(
         self,
@@ -1524,11 +1591,11 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.account_status_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def account_info_user_data(
         self,
@@ -1554,11 +1621,11 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.account_info_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def all_coins_information_user_data(
         self,
@@ -1584,11 +1651,11 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.all_coins_information_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def asset_detail_user_data(
         self,
@@ -1618,11 +1685,11 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.asset_detail_user_data(
                 timestamp, signature, asset=asset, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def asset_dividend_record_user_data(
         self,
@@ -1656,7 +1723,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.asset_dividend_record_user_data(
                 timestamp,
                 signature,
@@ -1666,8 +1733,8 @@ class AsyncWallet:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def convert_transfer_user_data(
         self,
@@ -1702,7 +1769,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.convert_transfer_user_data(
                 client_tran_id,
                 asset,
@@ -1712,8 +1779,8 @@ class AsyncWallet:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def daily_account_snapshot_user_data(
         self,
@@ -1749,7 +1816,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.daily_account_snapshot_user_data(
                 type_,
                 timestamp,
@@ -1759,8 +1826,8 @@ class AsyncWallet:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def deposit_address_supporting_network_user_data(
         self,
@@ -1794,11 +1861,11 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.deposit_address_supporting_network_user_data(
                 coin, timestamp, signature, network=network, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def deposit_history_supporting_network_user_data(
         self,
@@ -1840,7 +1907,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.deposit_history_supporting_network_user_data(
                 timestamp,
                 signature,
@@ -1852,8 +1919,8 @@ class AsyncWallet:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def disable_fast_withdraw_switch_user_data(
         self,
@@ -1880,11 +1947,11 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.disable_fast_withdraw_switch_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def dust_transfer_user_data(
         self,
@@ -1914,7 +1981,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.dust_transfer_user_data(
                 asset,
                 timestamp,
@@ -1922,8 +1989,8 @@ class AsyncWallet:
                 account_type=account_type,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def dust_log_user_data(
         self,
@@ -1953,7 +2020,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.dust_log_user_data(
                 timestamp,
                 signature,
@@ -1962,8 +2029,8 @@ class AsyncWallet:
                 end_time=end_time,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def enable_fast_withdraw_switch_user_data(
         self,
@@ -1992,11 +2059,11 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.enable_fast_withdraw_switch_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_deposit_address_list_with_network_user_data(
         self,
@@ -2026,11 +2093,11 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_deposit_address_list_with_network_user_data(
                 coin, timestamp, signature, network=network, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_withdraw_address_list_user_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -2048,9 +2115,9 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_withdraw_address_list_user_data(request_options=request_options)
-        ).unwrap()
+        )
 
     async def funding_wallet_user_data(
         self,
@@ -2081,7 +2148,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.funding_wallet_user_data(
                 timestamp,
                 signature,
@@ -2089,8 +2156,8 @@ class AsyncWallet:
                 need_btc_valuation=need_btc_valuation,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_api_key_permission_user_data(
         self,
@@ -2114,11 +2181,11 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_api_key_permission_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_assets_that_can_be_converted_into_bnb_user_data(
         self,
@@ -2144,15 +2211,15 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_assets_that_can_be_converted_into_bnb_user_data(
                 timestamp,
                 signature,
                 account_type=account_type,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_cloud_mining_payment_and_refund_history_user_data(
         self,
@@ -2192,7 +2259,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_cloud_mining_payment_and_refund_history_user_data(
                 start_time,
                 end_time,
@@ -2205,8 +2272,8 @@ class AsyncWallet:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_symbols_delist_schedule_for_spot_market_data(
         self,
@@ -2232,11 +2299,11 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_symbols_delist_schedule_for_spot_market_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def one_click_arrival_deposit_apply_user_data(
         self,
@@ -2270,7 +2337,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.one_click_arrival_deposit_apply_user_data(
                 timestamp,
                 signature,
@@ -2280,8 +2347,8 @@ class AsyncWallet:
                 sub_user_id=sub_user_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_convert_transfer_user_data(
         self,
@@ -2320,7 +2387,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_convert_transfer_user_data(
                 start_time,
                 end_time,
@@ -2333,8 +2400,8 @@ class AsyncWallet:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_user_delegation_history_for_master_account_user_data(
         self,
@@ -2374,7 +2441,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_user_delegation_history_for_master_account_user_data(
                 email,
                 start_time,
@@ -2387,8 +2454,8 @@ class AsyncWallet:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_user_universal_transfer_history_user_data(
         self,
@@ -2431,7 +2498,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_user_universal_transfer_history_user_data(
                 type_,
                 timestamp,
@@ -2444,8 +2511,8 @@ class AsyncWallet:
                 to_symbol=to_symbol,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_user_wallet_balance_user_data(
         self,
@@ -2471,11 +2538,11 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_user_wallet_balance_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_auto_converting_stable_coins_user_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -2493,9 +2560,9 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_auto_converting_stable_coins_user_data(request_options=request_options)
-        ).unwrap()
+        )
 
     async def switch_on_off_busd_and_stable_coins_conversion_user_data_user_data(
         self, coin: str, enable: bool, *, request_options: RequestOptionsOrDict | None = None
@@ -2515,11 +2582,11 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.switch_on_off_busd_and_stable_coins_conversion_user_data_user_data(
                 coin, enable, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def system_status_system(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -2537,7 +2604,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.system_status_system(request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.system_status_system(request_options=request_options))
 
     async def trade_fee_user_data(
         self,
@@ -2565,11 +2632,11 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.trade_fee_user_data(
                 timestamp, signature, symbol=symbol, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def user_asset_user_data(
         self,
@@ -2599,7 +2666,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.user_asset_user_data(
                 timestamp,
                 signature,
@@ -2607,8 +2674,8 @@ class AsyncWallet:
                 need_btc_valuation=need_btc_valuation,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def user_universal_transfer_user_data(
         self,
@@ -2682,7 +2749,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.user_universal_transfer_user_data(
                 type_,
                 asset,
@@ -2693,8 +2760,8 @@ class AsyncWallet:
                 to_symbol=to_symbol,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def withdraw_user_data(
         self,
@@ -2743,7 +2810,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.withdraw_user_data(
                 coin,
                 address,
@@ -2758,8 +2825,8 @@ class AsyncWallet:
                 wallet_type=wallet_type,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def withdraw_history_supporting_network_user_data(
         self,
@@ -2811,7 +2878,7 @@ class AsyncWallet:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.withdraw_history_supporting_network_user_data(
                 timestamp,
                 signature,
@@ -2824,8 +2891,8 @@ class AsyncWallet:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncWalletWithRawResponse:

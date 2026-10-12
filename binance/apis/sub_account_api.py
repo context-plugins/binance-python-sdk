@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.create_a_virtual_sub_account_for_master_account_error import (
     CreateAVirtualSubAccountForMasterAccountErrorBody,
@@ -300,9 +301,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.create_a_virtual_sub_account_for_master_account(
-            sub_account_string, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_a_virtual_sub_account_for_master_account(
+                sub_account_string, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def delete_ip_list_for_a_sub_account_api_key_for_master_account(
         self,
@@ -334,16 +337,18 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.delete_ip_list_for_a_sub_account_api_key_for_master_account(
-            email,
-            sub_account_api_key,
-            timestamp,
-            signature,
-            ip_address=ip_address,
-            third_party_name=third_party_name,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_ip_list_for_a_sub_account_api_key_for_master_account(
+                email,
+                sub_account_api_key,
+                timestamp,
+                signature,
+                ip_address=ip_address,
+                third_party_name=third_party_name,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def deposit_assets_into_the_managed_sub_account_for_investor_master_account(
         self,
@@ -373,9 +378,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.deposit_assets_into_the_managed_sub_account_for_investor_master_account(
-            to_email, asset, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.deposit_assets_into_the_managed_sub_account_for_investor_master_account(
+                to_email, asset, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def detail_on_sub_account_s_futures_account_for_master_account(
         self,
@@ -401,9 +408,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.detail_on_sub_account_s_futures_account_for_master_account(
-            email, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.detail_on_sub_account_s_futures_account_for_master_account(
+                email, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def detail_on_sub_account_s_futures_account_v2_for_master_account(
         self,
@@ -431,9 +440,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.detail_on_sub_account_s_futures_account_v2_for_master_account(
-            email, futures_type, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.detail_on_sub_account_s_futures_account_v2_for_master_account(
+                email, futures_type, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def detail_on_sub_account_s_margin_account_for_master_account(
         self,
@@ -459,9 +470,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.detail_on_sub_account_s_margin_account_for_master_account(
-            email, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.detail_on_sub_account_s_margin_account_for_master_account(
+                email, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def enable_futures_for_sub_account_for_master_account(
         self,
@@ -487,9 +500,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.enable_futures_for_sub_account_for_master_account(
-            email, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.enable_futures_for_sub_account_for_master_account(
+                email, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def enable_leverage_token_for_sub_account_for_master_account(
         self,
@@ -517,9 +532,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.enable_leverage_token_for_sub_account_for_master_account(
-            email, enable_blvt, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.enable_leverage_token_for_sub_account_for_master_account(
+                email, enable_blvt, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def enable_margin_for_sub_account_for_master_account(
         self,
@@ -545,9 +562,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.enable_margin_for_sub_account_for_master_account(
-            email, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.enable_margin_for_sub_account_for_master_account(
+                email, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def enable_options_for_sub_account_for_master_account_user_data(
         self,
@@ -575,9 +594,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.enable_options_for_sub_account_for_master_account_user_data(
-            email, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.enable_options_for_sub_account_for_master_account_user_data(
+                email, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def futures_position_risk_of_sub_account_for_master_account(
         self,
@@ -603,9 +624,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.futures_position_risk_of_sub_account_for_master_account(
-            email, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.futures_position_risk_of_sub_account_for_master_account(
+                email, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def futures_position_risk_of_sub_account_v2_for_master_account(
         self,
@@ -633,9 +656,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.futures_position_risk_of_sub_account_v2_for_master_account(
-            email, futures_type, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.futures_position_risk_of_sub_account_v2_for_master_account(
+                email, futures_type, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_ip_restriction_for_a_sub_account_api_key_for_master_account(
         self,
@@ -663,9 +688,16 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_ip_restriction_for_a_sub_account_api_key_for_master_account(
-            email, sub_account_api_key, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_ip_restriction_for_a_sub_account_api_key_for_master_account(
+                email,
+                sub_account_api_key,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_managed_sub_account_deposit_address_for_investor_master_account(
         self,
@@ -697,9 +729,17 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_managed_sub_account_deposit_address_for_investor_master_account(
-            email, coin, timestamp, signature, network=network, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_managed_sub_account_deposit_address_for_investor_master_account(
+                email,
+                coin,
+                timestamp,
+                signature,
+                network=network,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def managed_sub_account_asset_details_for_investor_master_account(
         self,
@@ -725,9 +765,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.managed_sub_account_asset_details_for_investor_master_account(
-            email, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.managed_sub_account_asset_details_for_investor_master_account(
+                email, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def managed_sub_account_snapshot_for_investor_master_account(
         self,
@@ -765,17 +807,19 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.managed_sub_account_snapshot_for_investor_master_account(
-            email,
-            type_,
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.managed_sub_account_snapshot_for_investor_master_account(
+                email,
+                type_,
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def margin_transfer_for_sub_account_for_master_account(
         self,
@@ -808,9 +852,18 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.margin_transfer_for_sub_account_for_master_account(
-            email, asset, amount, type_, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.margin_transfer_for_sub_account_for_master_account(
+                email,
+                asset,
+                amount,
+                type_,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_managed_sub_account_transfer_log_for_investor_master_account(
         self,
@@ -853,19 +906,21 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_managed_sub_account_transfer_log_for_investor_master_account(
-            email,
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            page=page,
-            limit=limit,
-            transfers=transfers,
-            transfer_function_account_type=transfer_function_account_type,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_managed_sub_account_transfer_log_for_investor_master_account(
+                email,
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                page=page,
+                limit=limit,
+                transfers=transfers,
+                transfer_function_account_type=transfer_function_account_type,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_managed_sub_account_transfer_log_for_trading_team_master_account(
         self,
@@ -908,19 +963,21 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_managed_sub_account_transfer_log_for_trading_team_master_account(
-            email,
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            page=page,
-            limit=limit,
-            transfers=transfers,
-            transfer_function_account_type=transfer_function_account_type,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_managed_sub_account_transfer_log_for_trading_team_master_account(
+                email,
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                page=page,
+                limit=limit,
+                transfers=transfers,
+                transfer_function_account_type=transfer_function_account_type,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_managed_sub_account_transfer_log_for_trading_team_sub_account_user_data(
         self,
@@ -958,18 +1015,20 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_managed_sub_account_transfer_log_for_trading_team_sub_account_user_data(
-            transfers,
-            transfer_function_account_type,
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            page=page,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_managed_sub_account_transfer_log_for_trading_team_sub_account_user_data(
+                transfers,
+                transfer_function_account_type,
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                page=page,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_managed_sub_account_futures_asset_details_for_investor_master_account(
         self,
@@ -995,9 +1054,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_managed_sub_account_futures_asset_details_for_investor_master_account(
-            email, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_managed_sub_account_futures_asset_details_for_investor_master_account(
+                email, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_managed_sub_account_list_for_investor(
         self,
@@ -1029,15 +1090,17 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_managed_sub_account_list_for_investor(
-            email,
-            timestamp,
-            signature,
-            page=page,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_managed_sub_account_list_for_investor(
+                email,
+                timestamp,
+                signature,
+                page=page,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_managed_sub_account_margin_asset_details_for_investor_master_account(
         self,
@@ -1063,9 +1126,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_managed_sub_account_margin_asset_details_for_investor_master_account(
-            email, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_managed_sub_account_margin_asset_details_for_investor_master_account(
+                email, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_sub_account_assets_for_master_account(
         self,
@@ -1093,9 +1158,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_sub_account_assets_for_master_account(
-            email, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_sub_account_assets_for_master_account(
+                email, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_sub_account_list_for_master_account(
         self,
@@ -1127,16 +1194,18 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_sub_account_list_for_master_account(
-            timestamp,
-            signature,
-            email=email,
-            is_freeze=is_freeze,
-            page=page,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_sub_account_list_for_master_account(
+                timestamp,
+                signature,
+                email=email,
+                is_freeze=is_freeze,
+                page=page,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_sub_account_transaction_statistics_for_master_account(
         self,
@@ -1164,9 +1233,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_sub_account_transaction_statistics_for_master_account(
-            email, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_sub_account_transaction_statistics_for_master_account(
+                email, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def sub_account_assets_for_master_account(
         self,
@@ -1194,9 +1265,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.sub_account_assets_for_master_account(
-            email, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.sub_account_assets_for_master_account(
+                email, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def sub_account_deposit_history_for_master_account(
         self,
@@ -1236,19 +1309,21 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.sub_account_deposit_history_for_master_account(
-            email,
-            timestamp,
-            signature,
-            coin=coin,
-            status=status,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            offset=offset,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.sub_account_deposit_history_for_master_account(
+                email,
+                timestamp,
+                signature,
+                coin=coin,
+                status=status,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                offset=offset,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def sub_account_futures_asset_transfer_for_master_account(
         self,
@@ -1284,17 +1359,19 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.sub_account_futures_asset_transfer_for_master_account(
-            from_email,
-            to_email,
-            futures_type,
-            asset,
-            amount,
-            timestamp,
-            signature,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.sub_account_futures_asset_transfer_for_master_account(
+                from_email,
+                to_email,
+                futures_type,
+                asset,
+                amount,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def sub_account_futures_asset_transfer_history_for_master_account(
         self,
@@ -1330,18 +1407,20 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.sub_account_futures_asset_transfer_history_for_master_account(
-            email,
-            futures_type,
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            page=page,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.sub_account_futures_asset_transfer_history_for_master_account(
+                email,
+                futures_type,
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                page=page,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def sub_account_spot_asset_transfer_history_for_master_account(
         self,
@@ -1380,18 +1459,20 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.sub_account_spot_asset_transfer_history_for_master_account(
-            timestamp,
-            signature,
-            from_email=from_email,
-            to_email=to_email,
-            start_time=start_time,
-            end_time=end_time,
-            page=page,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.sub_account_spot_asset_transfer_history_for_master_account(
+                timestamp,
+                signature,
+                from_email=from_email,
+                to_email=to_email,
+                start_time=start_time,
+                end_time=end_time,
+                page=page,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def sub_account_spot_assets_summary_for_master_account(
         self,
@@ -1423,15 +1504,17 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.sub_account_spot_assets_summary_for_master_account(
-            timestamp,
-            signature,
-            email=email,
-            page=page,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.sub_account_spot_assets_summary_for_master_account(
+                timestamp,
+                signature,
+                email=email,
+                page=page,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def sub_account_spot_assets_summary_for_master_account_2(
         self,
@@ -1463,9 +1546,17 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.sub_account_spot_assets_summary_for_master_account_2(
-            email, coin, timestamp, signature, network=network, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.sub_account_spot_assets_summary_for_master_account_2(
+                email,
+                coin,
+                timestamp,
+                signature,
+                network=network,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def sub_account_transfer_history_for_sub_account(
         self,
@@ -1502,17 +1593,19 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.sub_account_transfer_history_for_sub_account(
-            timestamp,
-            signature,
-            asset=asset,
-            type_=type_,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.sub_account_transfer_history_for_sub_account(
+                timestamp,
+                signature,
+                asset=asset,
+                type_=type_,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def sub_account_s_status_on_margin_futures_for_master_account(
         self,
@@ -1540,9 +1633,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.sub_account_s_status_on_margin_futures_for_master_account(
-            timestamp, signature, email=email, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.sub_account_s_status_on_margin_futures_for_master_account(
+                timestamp, signature, email=email, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def summary_of_sub_account_s_futures_account_for_master_account(
         self,
@@ -1566,9 +1661,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.summary_of_sub_account_s_futures_account_for_master_account(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.summary_of_sub_account_s_futures_account_for_master_account(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def summary_of_sub_account_s_futures_account_v2_for_master_account(
         self,
@@ -1598,15 +1695,17 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.summary_of_sub_account_s_futures_account_v2_for_master_account(
-            futures_type,
-            timestamp,
-            signature,
-            page=page,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.summary_of_sub_account_s_futures_account_v2_for_master_account(
+                futures_type,
+                timestamp,
+                signature,
+                page=page,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def summary_of_sub_account_s_margin_account_for_master_account(
         self,
@@ -1630,9 +1729,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.summary_of_sub_account_s_margin_account_for_master_account(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.summary_of_sub_account_s_margin_account_for_master_account(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def transfer_for_sub_account_for_master_account(
         self,
@@ -1667,9 +1768,18 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.transfer_for_sub_account_for_master_account(
-            email, asset, amount, type_, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.transfer_for_sub_account_for_master_account(
+                email,
+                asset,
+                amount,
+                type_,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def transfer_to_master_for_sub_account(
         self,
@@ -1697,9 +1807,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.transfer_to_master_for_sub_account(
-            asset, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.transfer_to_master_for_sub_account(
+                asset, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def transfer_to_sub_account_of_same_master_for_sub_account(
         self,
@@ -1729,9 +1841,11 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.transfer_to_sub_account_of_same_master_for_sub_account(
-            to_email, asset, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.transfer_to_sub_account_of_same_master_for_sub_account(
+                to_email, asset, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def universal_transfer_for_master_account(
         self,
@@ -1779,20 +1893,22 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.universal_transfer_for_master_account(
-            from_account_type,
-            to_account_type,
-            asset,
-            amount,
-            timestamp,
-            signature,
-            from_email=from_email,
-            to_email=to_email,
-            client_tran_id=client_tran_id,
-            symbol=symbol,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.universal_transfer_for_master_account(
+                from_account_type,
+                to_account_type,
+                asset,
+                amount,
+                timestamp,
+                signature,
+                from_email=from_email,
+                to_email=to_email,
+                client_tran_id=client_tran_id,
+                symbol=symbol,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def universal_transfer_history_for_master_account(
         self,
@@ -1835,19 +1951,21 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.universal_transfer_history_for_master_account(
-            timestamp,
-            signature,
-            from_email=from_email,
-            to_email=to_email,
-            client_tran_id=client_tran_id,
-            start_time=start_time,
-            end_time=end_time,
-            page=page,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.universal_transfer_history_for_master_account(
+                timestamp,
+                signature,
+                from_email=from_email,
+                to_email=to_email,
+                client_tran_id=client_tran_id,
+                start_time=start_time,
+                end_time=end_time,
+                page=page,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def update_ip_restriction_for_sub_account_api_key_for_master_account(
         self,
@@ -1882,16 +2000,18 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.update_ip_restriction_for_sub_account_api_key_for_master_account(
-            email,
-            sub_account_api_key,
-            status,
-            timestamp,
-            signature,
-            third_party_name=third_party_name,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_ip_restriction_for_sub_account_api_key_for_master_account(
+                email,
+                sub_account_api_key,
+                status,
+                timestamp,
+                signature,
+                third_party_name=third_party_name,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def withdrawl_assets_from_the_managed_sub_account_for_investor_master_account(
         self,
@@ -1924,16 +2044,18 @@ class SubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.withdrawl_assets_from_the_managed_sub_account_for_investor_master_account(
-            from_email,
-            asset,
-            amount,
-            timestamp,
-            signature,
-            transfer_date=transfer_date,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.withdrawl_assets_from_the_managed_sub_account_for_investor_master_account(
+                from_email,
+                asset,
+                amount,
+                timestamp,
+                signature,
+                transfer_date=transfer_date,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> SubAccountApiWithRawResponse:
@@ -1972,11 +2094,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_a_virtual_sub_account_for_master_account(
                 sub_account_string, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_ip_list_for_a_sub_account_api_key_for_master_account(
         self,
@@ -2008,7 +2130,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_ip_list_for_a_sub_account_api_key_for_master_account(
                 email,
                 sub_account_api_key,
@@ -2018,8 +2140,8 @@ class AsyncSubAccountApi:
                 third_party_name=third_party_name,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def deposit_assets_into_the_managed_sub_account_for_investor_master_account(
         self,
@@ -2049,11 +2171,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.deposit_assets_into_the_managed_sub_account_for_investor_master_account(
                 to_email, asset, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def detail_on_sub_account_s_futures_account_for_master_account(
         self,
@@ -2079,11 +2201,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.detail_on_sub_account_s_futures_account_for_master_account(
                 email, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def detail_on_sub_account_s_futures_account_v2_for_master_account(
         self,
@@ -2111,11 +2233,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.detail_on_sub_account_s_futures_account_v2_for_master_account(
                 email, futures_type, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def detail_on_sub_account_s_margin_account_for_master_account(
         self,
@@ -2141,11 +2263,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.detail_on_sub_account_s_margin_account_for_master_account(
                 email, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def enable_futures_for_sub_account_for_master_account(
         self,
@@ -2171,11 +2293,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.enable_futures_for_sub_account_for_master_account(
                 email, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def enable_leverage_token_for_sub_account_for_master_account(
         self,
@@ -2203,11 +2325,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.enable_leverage_token_for_sub_account_for_master_account(
                 email, enable_blvt, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def enable_margin_for_sub_account_for_master_account(
         self,
@@ -2233,11 +2355,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.enable_margin_for_sub_account_for_master_account(
                 email, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def enable_options_for_sub_account_for_master_account_user_data(
         self,
@@ -2265,11 +2387,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.enable_options_for_sub_account_for_master_account_user_data(
                 email, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def futures_position_risk_of_sub_account_for_master_account(
         self,
@@ -2295,11 +2417,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.futures_position_risk_of_sub_account_for_master_account(
                 email, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def futures_position_risk_of_sub_account_v2_for_master_account(
         self,
@@ -2327,11 +2449,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.futures_position_risk_of_sub_account_v2_for_master_account(
                 email, futures_type, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_ip_restriction_for_a_sub_account_api_key_for_master_account(
         self,
@@ -2359,7 +2481,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_ip_restriction_for_a_sub_account_api_key_for_master_account(
                 email,
                 sub_account_api_key,
@@ -2367,8 +2489,8 @@ class AsyncSubAccountApi:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_managed_sub_account_deposit_address_for_investor_master_account(
         self,
@@ -2400,7 +2522,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_managed_sub_account_deposit_address_for_investor_master_account(
                 email,
                 coin,
@@ -2409,8 +2531,8 @@ class AsyncSubAccountApi:
                 network=network,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def managed_sub_account_asset_details_for_investor_master_account(
         self,
@@ -2436,11 +2558,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.managed_sub_account_asset_details_for_investor_master_account(
                 email, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def managed_sub_account_snapshot_for_investor_master_account(
         self,
@@ -2478,7 +2600,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.managed_sub_account_snapshot_for_investor_master_account(
                 email,
                 type_,
@@ -2489,8 +2611,8 @@ class AsyncSubAccountApi:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def margin_transfer_for_sub_account_for_master_account(
         self,
@@ -2523,7 +2645,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.margin_transfer_for_sub_account_for_master_account(
                 email,
                 asset,
@@ -2533,8 +2655,8 @@ class AsyncSubAccountApi:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_managed_sub_account_transfer_log_for_investor_master_account(
         self,
@@ -2577,7 +2699,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_managed_sub_account_transfer_log_for_investor_master_account(
                 email,
                 timestamp,
@@ -2590,8 +2712,8 @@ class AsyncSubAccountApi:
                 transfer_function_account_type=transfer_function_account_type,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_managed_sub_account_transfer_log_for_trading_team_master_account(
         self,
@@ -2634,7 +2756,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_managed_sub_account_transfer_log_for_trading_team_master_account(
                 email,
                 timestamp,
@@ -2647,8 +2769,8 @@ class AsyncSubAccountApi:
                 transfer_function_account_type=transfer_function_account_type,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_managed_sub_account_transfer_log_for_trading_team_sub_account_user_data(
         self,
@@ -2686,7 +2808,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_managed_sub_account_transfer_log_for_trading_team_sub_account_user_data(
                 transfers,
                 transfer_function_account_type,
@@ -2698,8 +2820,8 @@ class AsyncSubAccountApi:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_managed_sub_account_futures_asset_details_for_investor_master_account(
         self,
@@ -2725,11 +2847,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_managed_sub_account_futures_asset_details_for_investor_master_account(
                 email, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_managed_sub_account_list_for_investor(
         self,
@@ -2761,7 +2883,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_managed_sub_account_list_for_investor(
                 email,
                 timestamp,
@@ -2770,8 +2892,8 @@ class AsyncSubAccountApi:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_managed_sub_account_margin_asset_details_for_investor_master_account(
         self,
@@ -2797,11 +2919,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_managed_sub_account_margin_asset_details_for_investor_master_account(
                 email, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_sub_account_assets_for_master_account(
         self,
@@ -2829,11 +2951,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_sub_account_assets_for_master_account(
                 email, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_sub_account_list_for_master_account(
         self,
@@ -2865,7 +2987,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_sub_account_list_for_master_account(
                 timestamp,
                 signature,
@@ -2875,8 +2997,8 @@ class AsyncSubAccountApi:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_sub_account_transaction_statistics_for_master_account(
         self,
@@ -2904,11 +3026,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_sub_account_transaction_statistics_for_master_account(
                 email, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def sub_account_assets_for_master_account(
         self,
@@ -2936,11 +3058,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.sub_account_assets_for_master_account(
                 email, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def sub_account_deposit_history_for_master_account(
         self,
@@ -2980,7 +3102,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.sub_account_deposit_history_for_master_account(
                 email,
                 timestamp,
@@ -2993,8 +3115,8 @@ class AsyncSubAccountApi:
                 offset=offset,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def sub_account_futures_asset_transfer_for_master_account(
         self,
@@ -3030,7 +3152,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.sub_account_futures_asset_transfer_for_master_account(
                 from_email,
                 to_email,
@@ -3041,8 +3163,8 @@ class AsyncSubAccountApi:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def sub_account_futures_asset_transfer_history_for_master_account(
         self,
@@ -3078,7 +3200,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.sub_account_futures_asset_transfer_history_for_master_account(
                 email,
                 futures_type,
@@ -3090,8 +3212,8 @@ class AsyncSubAccountApi:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def sub_account_spot_asset_transfer_history_for_master_account(
         self,
@@ -3130,7 +3252,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.sub_account_spot_asset_transfer_history_for_master_account(
                 timestamp,
                 signature,
@@ -3142,8 +3264,8 @@ class AsyncSubAccountApi:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def sub_account_spot_assets_summary_for_master_account(
         self,
@@ -3175,7 +3297,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.sub_account_spot_assets_summary_for_master_account(
                 timestamp,
                 signature,
@@ -3184,8 +3306,8 @@ class AsyncSubAccountApi:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def sub_account_spot_assets_summary_for_master_account_2(
         self,
@@ -3217,7 +3339,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.sub_account_spot_assets_summary_for_master_account_2(
                 email,
                 coin,
@@ -3226,8 +3348,8 @@ class AsyncSubAccountApi:
                 network=network,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def sub_account_transfer_history_for_sub_account(
         self,
@@ -3264,7 +3386,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.sub_account_transfer_history_for_sub_account(
                 timestamp,
                 signature,
@@ -3275,8 +3397,8 @@ class AsyncSubAccountApi:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def sub_account_s_status_on_margin_futures_for_master_account(
         self,
@@ -3304,11 +3426,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.sub_account_s_status_on_margin_futures_for_master_account(
                 timestamp, signature, email=email, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def summary_of_sub_account_s_futures_account_for_master_account(
         self,
@@ -3332,11 +3454,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.summary_of_sub_account_s_futures_account_for_master_account(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def summary_of_sub_account_s_futures_account_v2_for_master_account(
         self,
@@ -3366,7 +3488,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.summary_of_sub_account_s_futures_account_v2_for_master_account(
                 futures_type,
                 timestamp,
@@ -3375,8 +3497,8 @@ class AsyncSubAccountApi:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def summary_of_sub_account_s_margin_account_for_master_account(
         self,
@@ -3400,11 +3522,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.summary_of_sub_account_s_margin_account_for_master_account(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def transfer_for_sub_account_for_master_account(
         self,
@@ -3439,7 +3561,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.transfer_for_sub_account_for_master_account(
                 email,
                 asset,
@@ -3449,8 +3571,8 @@ class AsyncSubAccountApi:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def transfer_to_master_for_sub_account(
         self,
@@ -3478,11 +3600,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.transfer_to_master_for_sub_account(
                 asset, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def transfer_to_sub_account_of_same_master_for_sub_account(
         self,
@@ -3512,11 +3634,11 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.transfer_to_sub_account_of_same_master_for_sub_account(
                 to_email, asset, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def universal_transfer_for_master_account(
         self,
@@ -3564,7 +3686,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.universal_transfer_for_master_account(
                 from_account_type,
                 to_account_type,
@@ -3578,8 +3700,8 @@ class AsyncSubAccountApi:
                 symbol=symbol,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def universal_transfer_history_for_master_account(
         self,
@@ -3622,7 +3744,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.universal_transfer_history_for_master_account(
                 timestamp,
                 signature,
@@ -3635,8 +3757,8 @@ class AsyncSubAccountApi:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_ip_restriction_for_sub_account_api_key_for_master_account(
         self,
@@ -3671,7 +3793,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_ip_restriction_for_sub_account_api_key_for_master_account(
                 email,
                 sub_account_api_key,
@@ -3681,8 +3803,8 @@ class AsyncSubAccountApi:
                 third_party_name=third_party_name,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def withdrawl_assets_from_the_managed_sub_account_for_investor_master_account(
         self,
@@ -3715,7 +3837,7 @@ class AsyncSubAccountApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.withdrawl_assets_from_the_managed_sub_account_for_investor_master_account(
                 from_email,
                 asset,
@@ -3725,8 +3847,8 @@ class AsyncSubAccountApi:
                 transfer_date=transfer_date,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncSubAccountApiWithRawResponse:

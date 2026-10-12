@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.blvt_info_market_data_error import BlvtInfoMarketDataErrorBody, blvt_info_market_data_error_mapper
 from ..errors.blvt_user_limit_info_user_data_error import (
@@ -59,9 +60,9 @@ class Blvt:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.blvt_info_market_data(
-            token_name=token_name, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.blvt_info_market_data(token_name=token_name, request_options=request_options)
+        )
 
     def blvt_user_limit_info_user_data(
         self,
@@ -87,9 +88,11 @@ class Blvt:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.blvt_user_limit_info_user_data(
-            timestamp, signature, token_name=token_name, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.blvt_user_limit_info_user_data(
+                timestamp, signature, token_name=token_name, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_subscription_record_user_data(
         self,
@@ -125,17 +128,19 @@ class Blvt:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_subscription_record_user_data(
-            timestamp,
-            signature,
-            token_name=token_name,
-            id_=id_,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_subscription_record_user_data(
+                timestamp,
+                signature,
+                token_name=token_name,
+                id_=id_,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def redeem_blvt_user_data(
         self,
@@ -163,9 +168,11 @@ class Blvt:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.redeem_blvt_user_data(
-            token_name, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.redeem_blvt_user_data(
+                token_name, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def redemption_record_user_data(
         self,
@@ -201,17 +208,19 @@ class Blvt:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.redemption_record_user_data(
-            timestamp,
-            signature,
-            token_name=token_name,
-            id_=id_,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.redemption_record_user_data(
+                timestamp,
+                signature,
+                token_name=token_name,
+                id_=id_,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def subscribe_blvt_user_data(
         self,
@@ -239,9 +248,11 @@ class Blvt:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.subscribe_blvt_user_data(
-            token_name, cost, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.subscribe_blvt_user_data(
+                token_name, cost, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> BlvtWithRawResponse:
@@ -267,9 +278,9 @@ class AsyncBlvt:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.blvt_info_market_data(token_name=token_name, request_options=request_options)
-        ).unwrap()
+        )
 
     async def blvt_user_limit_info_user_data(
         self,
@@ -295,11 +306,11 @@ class AsyncBlvt:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.blvt_user_limit_info_user_data(
                 timestamp, signature, token_name=token_name, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_subscription_record_user_data(
         self,
@@ -335,7 +346,7 @@ class AsyncBlvt:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_subscription_record_user_data(
                 timestamp,
                 signature,
@@ -346,8 +357,8 @@ class AsyncBlvt:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def redeem_blvt_user_data(
         self,
@@ -375,11 +386,11 @@ class AsyncBlvt:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.redeem_blvt_user_data(
                 token_name, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def redemption_record_user_data(
         self,
@@ -415,7 +426,7 @@ class AsyncBlvt:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.redemption_record_user_data(
                 timestamp,
                 signature,
@@ -426,8 +437,8 @@ class AsyncBlvt:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def subscribe_blvt_user_data(
         self,
@@ -455,11 +466,11 @@ class AsyncBlvt:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.subscribe_blvt_user_data(
                 token_name, cost, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncBlvtWithRawResponse:

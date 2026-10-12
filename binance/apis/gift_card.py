@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.buy_a_binance_code_trade_error import BuyABinanceCodeTradeErrorBody, buy_a_binance_code_trade_error_mapper
 from ..errors.create_a_binance_code_user_data_error import (
@@ -92,15 +93,17 @@ class GiftCard:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.buy_a_binance_code_trade(
-            base_token,
-            face_token,
-            base_token_amount,
-            timestamp,
-            signature,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.buy_a_binance_code_trade(
+                base_token,
+                face_token,
+                base_token_amount,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def create_a_binance_code_user_data(
         self,
@@ -137,9 +140,11 @@ class GiftCard:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.create_a_binance_code_user_data(
-            token, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_a_binance_code_user_data(
+                token, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def fetch_rsa_public_key_user_data(
         self,
@@ -166,9 +171,11 @@ class GiftCard:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.fetch_rsa_public_key_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_rsa_public_key_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def fetch_token_limit_user_data(
         self,
@@ -197,9 +204,11 @@ class GiftCard:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.fetch_token_limit_user_data(
-            base_token, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_token_limit_user_data(
+                base_token, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def redeem_a_binance_code_user_data(
         self,
@@ -239,14 +248,16 @@ class GiftCard:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.redeem_a_binance_code_user_data(
-            code,
-            timestamp,
-            signature,
-            external_uid=external_uid,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.redeem_a_binance_code_user_data(
+                code,
+                timestamp,
+                signature,
+                external_uid=external_uid,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def verify_a_binance_code_user_data(
         self,
@@ -278,9 +289,11 @@ class GiftCard:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.verify_a_binance_code_user_data(
-            reference_no, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.verify_a_binance_code_user_data(
+                reference_no, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> GiftCardWithRawResponse:
@@ -334,7 +347,7 @@ class AsyncGiftCard:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.buy_a_binance_code_trade(
                 base_token,
                 face_token,
@@ -343,8 +356,8 @@ class AsyncGiftCard:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def create_a_binance_code_user_data(
         self,
@@ -381,11 +394,11 @@ class AsyncGiftCard:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_a_binance_code_user_data(
                 token, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_rsa_public_key_user_data(
         self,
@@ -412,11 +425,11 @@ class AsyncGiftCard:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_rsa_public_key_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_token_limit_user_data(
         self,
@@ -445,11 +458,11 @@ class AsyncGiftCard:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_token_limit_user_data(
                 base_token, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def redeem_a_binance_code_user_data(
         self,
@@ -489,7 +502,7 @@ class AsyncGiftCard:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.redeem_a_binance_code_user_data(
                 code,
                 timestamp,
@@ -497,8 +510,8 @@ class AsyncGiftCard:
                 external_uid=external_uid,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def verify_a_binance_code_user_data(
         self,
@@ -530,11 +543,11 @@ class AsyncGiftCard:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.verify_a_binance_code_user_data(
                 reference_no, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncGiftCardWithRawResponse:

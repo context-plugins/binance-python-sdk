@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.cancel_algo_order_trade_error import CancelAlgoOrderTradeErrorBody, cancel_algo_order_trade_error_mapper
 from ..errors.query_current_algo_open_orders_user_data_error import (
@@ -78,9 +79,11 @@ class FuturesAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.cancel_algo_order_trade(
-            algo_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.cancel_algo_order_trade(
+                algo_id, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_current_algo_open_orders_user_data(
         self,
@@ -107,9 +110,11 @@ class FuturesAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_current_algo_open_orders_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_current_algo_open_orders_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_historical_algo_orders_user_data(
         self,
@@ -148,18 +153,20 @@ class FuturesAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_historical_algo_orders_user_data(
-            timestamp,
-            signature,
-            symbol=symbol,
-            side=side,
-            start_time=start_time,
-            end_time=end_time,
-            page=page,
-            page_size=page_size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_historical_algo_orders_user_data(
+                timestamp,
+                signature,
+                symbol=symbol,
+                side=side,
+                start_time=start_time,
+                end_time=end_time,
+                page=page,
+                page_size=page_size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_sub_orders_user_data(
         self,
@@ -192,15 +199,17 @@ class FuturesAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_sub_orders_user_data(
-            algo_id,
-            timestamp,
-            signature,
-            page=page,
-            page_size=page_size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_sub_orders_user_data(
+                algo_id,
+                timestamp,
+                signature,
+                page=page,
+                page_size=page_size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def time_weighted_average_price_twap_new_order_trade(
         self,
@@ -261,20 +270,22 @@ class FuturesAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.time_weighted_average_price_twap_new_order_trade(
-            symbol,
-            side,
-            quantity,
-            duration,
-            timestamp,
-            signature,
-            position_side=position_side,
-            client_algo_id=client_algo_id,
-            reduce_only=reduce_only,
-            limit_price=limit_price,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.time_weighted_average_price_twap_new_order_trade(
+                symbol,
+                side,
+                quantity,
+                duration,
+                timestamp,
+                signature,
+                position_side=position_side,
+                client_algo_id=client_algo_id,
+                reduce_only=reduce_only,
+                limit_price=limit_price,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def volume_participation_vp_new_order_trade(
         self,
@@ -331,20 +342,22 @@ class FuturesAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.volume_participation_vp_new_order_trade(
-            symbol,
-            side,
-            quantity,
-            urgency,
-            timestamp,
-            signature,
-            position_side=position_side,
-            client_algo_id=client_algo_id,
-            reduce_only=reduce_only,
-            limit_price=limit_price,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.volume_participation_vp_new_order_trade(
+                symbol,
+                side,
+                quantity,
+                urgency,
+                timestamp,
+                signature,
+                position_side=position_side,
+                client_algo_id=client_algo_id,
+                reduce_only=reduce_only,
+                limit_price=limit_price,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> FuturesAlgoWithRawResponse:
@@ -383,11 +396,11 @@ class AsyncFuturesAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.cancel_algo_order_trade(
                 algo_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_current_algo_open_orders_user_data(
         self,
@@ -414,11 +427,11 @@ class AsyncFuturesAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_current_algo_open_orders_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_historical_algo_orders_user_data(
         self,
@@ -457,7 +470,7 @@ class AsyncFuturesAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_historical_algo_orders_user_data(
                 timestamp,
                 signature,
@@ -469,8 +482,8 @@ class AsyncFuturesAlgo:
                 page_size=page_size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_sub_orders_user_data(
         self,
@@ -503,7 +516,7 @@ class AsyncFuturesAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_sub_orders_user_data(
                 algo_id,
                 timestamp,
@@ -512,8 +525,8 @@ class AsyncFuturesAlgo:
                 page_size=page_size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def time_weighted_average_price_twap_new_order_trade(
         self,
@@ -574,7 +587,7 @@ class AsyncFuturesAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.time_weighted_average_price_twap_new_order_trade(
                 symbol,
                 side,
@@ -588,8 +601,8 @@ class AsyncFuturesAlgo:
                 limit_price=limit_price,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def volume_participation_vp_new_order_trade(
         self,
@@ -646,7 +659,7 @@ class AsyncFuturesAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.volume_participation_vp_new_order_trade(
                 symbol,
                 side,
@@ -660,8 +673,8 @@ class AsyncFuturesAlgo:
                 limit_price=limit_price,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncFuturesAlgoWithRawResponse:

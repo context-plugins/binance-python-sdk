@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.adjust_ltv_flexible_loan_adjust_ltv_trade_error import (
     AdjustLtvFlexibleLoanAdjustLtvTradeErrorBody,
@@ -158,16 +159,18 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.adjust_ltv_flexible_loan_adjust_ltv_trade(
-            adjustment_amount,
-            direction,
-            timestamp,
-            signature,
-            loan_coin=loan_coin,
-            collateral_coin=collateral_coin,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.adjust_ltv_flexible_loan_adjust_ltv_trade(
+                adjustment_amount,
+                direction,
+                timestamp,
+                signature,
+                loan_coin=loan_coin,
+                collateral_coin=collateral_coin,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def adjust_ltv_get_flexible_loan_ltv_adjustment_history_user_data(
         self,
@@ -206,18 +209,20 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.adjust_ltv_get_flexible_loan_ltv_adjustment_history_user_data(
-            timestamp,
-            signature,
-            loan_coin=loan_coin,
-            collateral_coin=collateral_coin,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.adjust_ltv_get_flexible_loan_ltv_adjustment_history_user_data(
+                timestamp,
+                signature,
+                loan_coin=loan_coin,
+                collateral_coin=collateral_coin,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def borrow_flexible_loan_borrow_trade(
         self,
@@ -251,16 +256,18 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.borrow_flexible_loan_borrow_trade(
-            timestamp,
-            signature,
-            loan_coin=loan_coin,
-            loan_amount=loan_amount,
-            collateral_coin=collateral_coin,
-            collateral_amount=collateral_amount,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.borrow_flexible_loan_borrow_trade(
+                timestamp,
+                signature,
+                loan_coin=loan_coin,
+                loan_amount=loan_amount,
+                collateral_coin=collateral_coin,
+                collateral_amount=collateral_amount,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def borrow_get_flexible_loan_borrow_history_user_data(
         self,
@@ -299,18 +306,20 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.borrow_get_flexible_loan_borrow_history_user_data(
-            timestamp,
-            signature,
-            loan_coin=loan_coin,
-            collateral_coin=collateral_coin,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.borrow_get_flexible_loan_borrow_history_user_data(
+                timestamp,
+                signature,
+                loan_coin=loan_coin,
+                collateral_coin=collateral_coin,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def borrow_get_flexible_loan_ongoing_orders_user_data(
         self,
@@ -342,16 +351,18 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.borrow_get_flexible_loan_ongoing_orders_user_data(
-            timestamp,
-            signature,
-            loan_coin=loan_coin,
-            collateral_coin=collateral_coin,
-            current=current,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.borrow_get_flexible_loan_ongoing_orders_user_data(
+                timestamp,
+                signature,
+                loan_coin=loan_coin,
+                collateral_coin=collateral_coin,
+                current=current,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def check_collateral_repay_rate_user_data(
         self,
@@ -384,15 +395,17 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.check_collateral_repay_rate_user_data(
-            loan_coin,
-            collateral_coin,
-            repay_amount,
-            timestamp,
-            signature,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.check_collateral_repay_rate_user_data(
+                loan_coin,
+                collateral_coin,
+                repay_amount,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def crypto_loan_adjust_ltv_trade(
         self,
@@ -422,9 +435,17 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.crypto_loan_adjust_ltv_trade(
-            order_id, amount, direction, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.crypto_loan_adjust_ltv_trade(
+                order_id,
+                amount,
+                direction,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def crypto_loan_borrow_trade(
         self,
@@ -458,17 +479,19 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.crypto_loan_borrow_trade(
-            loan_coin,
-            collateral_coin,
-            loan_term,
-            timestamp,
-            signature,
-            loan_amount=loan_amount,
-            collateral_amount=collateral_amount,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.crypto_loan_borrow_trade(
+                loan_coin,
+                collateral_coin,
+                loan_term,
+                timestamp,
+                signature,
+                loan_amount=loan_amount,
+                collateral_amount=collateral_amount,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def crypto_loan_customize_margin_call_trade(
         self,
@@ -501,15 +524,17 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.crypto_loan_customize_margin_call_trade(
-            margin_call,
-            timestamp,
-            signature,
-            order_id=order_id,
-            collateral_coin=collateral_coin,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.crypto_loan_customize_margin_call_trade(
+                margin_call,
+                timestamp,
+                signature,
+                order_id=order_id,
+                collateral_coin=collateral_coin,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def crypto_loan_repay_trade(
         self,
@@ -542,16 +567,18 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.crypto_loan_repay_trade(
-            order_id,
-            amount,
-            timestamp,
-            signature,
-            type_=type_,
-            collateral_return=collateral_return,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.crypto_loan_repay_trade(
+                order_id,
+                amount,
+                timestamp,
+                signature,
+                type_=type_,
+                collateral_return=collateral_return,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_collateral_assets_data_user_data(
         self,
@@ -581,14 +608,16 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_collateral_assets_data_user_data(
-            timestamp,
-            signature,
-            collateral_coin=collateral_coin,
-            vip_level=vip_level,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_collateral_assets_data_user_data(
+                timestamp,
+                signature,
+                collateral_coin=collateral_coin,
+                vip_level=vip_level,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_crypto_loans_borrow_history_user_data(
         self,
@@ -629,19 +658,21 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_crypto_loans_borrow_history_user_data(
-            timestamp,
-            signature,
-            order_id=order_id,
-            loan_coin=loan_coin,
-            collateral_coin=collateral_coin,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_crypto_loans_borrow_history_user_data(
+                timestamp,
+                signature,
+                order_id=order_id,
+                loan_coin=loan_coin,
+                collateral_coin=collateral_coin,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_crypto_loans_income_history_user_data(
         self,
@@ -680,17 +711,19 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_crypto_loans_income_history_user_data(
-            timestamp,
-            signature,
-            asset=asset,
-            type_=type_,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_crypto_loans_income_history_user_data(
+                timestamp,
+                signature,
+                asset=asset,
+                type_=type_,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_flexible_loan_assets_data_user_data(
         self,
@@ -718,9 +751,11 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_flexible_loan_assets_data_user_data(
-            timestamp, signature, loan_coin=loan_coin, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_flexible_loan_assets_data_user_data(
+                timestamp, signature, loan_coin=loan_coin, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_flexible_loan_collateral_assets_data_user_data(
         self,
@@ -749,13 +784,15 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_flexible_loan_collateral_assets_data_user_data(
-            timestamp,
-            signature,
-            collateral_coin=collateral_coin,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_flexible_loan_collateral_assets_data_user_data(
+                timestamp,
+                signature,
+                collateral_coin=collateral_coin,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_loan_ltv_adjustment_history_user_data(
         self,
@@ -796,19 +833,21 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_loan_ltv_adjustment_history_user_data(
-            timestamp,
-            signature,
-            order_id=order_id,
-            loan_coin=loan_coin,
-            collateral_coin=collateral_coin,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_loan_ltv_adjustment_history_user_data(
+                timestamp,
+                signature,
+                order_id=order_id,
+                loan_coin=loan_coin,
+                collateral_coin=collateral_coin,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_loan_ongoing_orders_user_data(
         self,
@@ -842,17 +881,19 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_loan_ongoing_orders_user_data(
-            timestamp,
-            signature,
-            order_id=order_id,
-            loan_coin=loan_coin,
-            collateral_coin=collateral_coin,
-            current=current,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_loan_ongoing_orders_user_data(
+                timestamp,
+                signature,
+                order_id=order_id,
+                loan_coin=loan_coin,
+                collateral_coin=collateral_coin,
+                current=current,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_loan_repayment_history_user_data(
         self,
@@ -893,19 +934,21 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_loan_repayment_history_user_data(
-            timestamp,
-            signature,
-            order_id=order_id,
-            loan_coin=loan_coin,
-            collateral_coin=collateral_coin,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_loan_repayment_history_user_data(
+                timestamp,
+                signature,
+                order_id=order_id,
+                loan_coin=loan_coin,
+                collateral_coin=collateral_coin,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_loanable_assets_data_user_data(
         self,
@@ -935,14 +978,16 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_loanable_assets_data_user_data(
-            timestamp,
-            signature,
-            loan_coin=loan_coin,
-            vip_level=vip_level,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_loanable_assets_data_user_data(
+                timestamp,
+                signature,
+                loan_coin=loan_coin,
+                vip_level=vip_level,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def repay_flexible_loan_repay_trade(
         self,
@@ -979,17 +1024,19 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.repay_flexible_loan_repay_trade(
-            repay_amount,
-            timestamp,
-            signature,
-            loan_coin=loan_coin,
-            collateral_coin=collateral_coin,
-            collateral_return=collateral_return,
-            full_repayment=full_repayment,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.repay_flexible_loan_repay_trade(
+                repay_amount,
+                timestamp,
+                signature,
+                loan_coin=loan_coin,
+                collateral_coin=collateral_coin,
+                collateral_return=collateral_return,
+                full_repayment=full_repayment,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def repay_get_flexible_loan_repayment_history_user_data(
         self,
@@ -1028,18 +1075,20 @@ class CryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.repay_get_flexible_loan_repayment_history_user_data(
-            timestamp,
-            signature,
-            loan_coin=loan_coin,
-            collateral_coin=collateral_coin,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.repay_get_flexible_loan_repayment_history_user_data(
+                timestamp,
+                signature,
+                loan_coin=loan_coin,
+                collateral_coin=collateral_coin,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> CryptoLoansWithRawResponse:
@@ -1082,7 +1131,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.adjust_ltv_flexible_loan_adjust_ltv_trade(
                 adjustment_amount,
                 direction,
@@ -1092,8 +1141,8 @@ class AsyncCryptoLoans:
                 collateral_coin=collateral_coin,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def adjust_ltv_get_flexible_loan_ltv_adjustment_history_user_data(
         self,
@@ -1132,7 +1181,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.adjust_ltv_get_flexible_loan_ltv_adjustment_history_user_data(
                 timestamp,
                 signature,
@@ -1144,8 +1193,8 @@ class AsyncCryptoLoans:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def borrow_flexible_loan_borrow_trade(
         self,
@@ -1179,7 +1228,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.borrow_flexible_loan_borrow_trade(
                 timestamp,
                 signature,
@@ -1189,8 +1238,8 @@ class AsyncCryptoLoans:
                 collateral_amount=collateral_amount,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def borrow_get_flexible_loan_borrow_history_user_data(
         self,
@@ -1229,7 +1278,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.borrow_get_flexible_loan_borrow_history_user_data(
                 timestamp,
                 signature,
@@ -1241,8 +1290,8 @@ class AsyncCryptoLoans:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def borrow_get_flexible_loan_ongoing_orders_user_data(
         self,
@@ -1274,7 +1323,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.borrow_get_flexible_loan_ongoing_orders_user_data(
                 timestamp,
                 signature,
@@ -1284,8 +1333,8 @@ class AsyncCryptoLoans:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def check_collateral_repay_rate_user_data(
         self,
@@ -1318,7 +1367,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.check_collateral_repay_rate_user_data(
                 loan_coin,
                 collateral_coin,
@@ -1327,8 +1376,8 @@ class AsyncCryptoLoans:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def crypto_loan_adjust_ltv_trade(
         self,
@@ -1358,7 +1407,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.crypto_loan_adjust_ltv_trade(
                 order_id,
                 amount,
@@ -1367,8 +1416,8 @@ class AsyncCryptoLoans:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def crypto_loan_borrow_trade(
         self,
@@ -1402,7 +1451,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.crypto_loan_borrow_trade(
                 loan_coin,
                 collateral_coin,
@@ -1413,8 +1462,8 @@ class AsyncCryptoLoans:
                 collateral_amount=collateral_amount,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def crypto_loan_customize_margin_call_trade(
         self,
@@ -1447,7 +1496,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.crypto_loan_customize_margin_call_trade(
                 margin_call,
                 timestamp,
@@ -1456,8 +1505,8 @@ class AsyncCryptoLoans:
                 collateral_coin=collateral_coin,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def crypto_loan_repay_trade(
         self,
@@ -1490,7 +1539,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.crypto_loan_repay_trade(
                 order_id,
                 amount,
@@ -1500,8 +1549,8 @@ class AsyncCryptoLoans:
                 collateral_return=collateral_return,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_collateral_assets_data_user_data(
         self,
@@ -1531,7 +1580,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_collateral_assets_data_user_data(
                 timestamp,
                 signature,
@@ -1539,8 +1588,8 @@ class AsyncCryptoLoans:
                 vip_level=vip_level,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_crypto_loans_borrow_history_user_data(
         self,
@@ -1581,7 +1630,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_crypto_loans_borrow_history_user_data(
                 timestamp,
                 signature,
@@ -1594,8 +1643,8 @@ class AsyncCryptoLoans:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_crypto_loans_income_history_user_data(
         self,
@@ -1634,7 +1683,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_crypto_loans_income_history_user_data(
                 timestamp,
                 signature,
@@ -1645,8 +1694,8 @@ class AsyncCryptoLoans:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_flexible_loan_assets_data_user_data(
         self,
@@ -1674,11 +1723,11 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_flexible_loan_assets_data_user_data(
                 timestamp, signature, loan_coin=loan_coin, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_flexible_loan_collateral_assets_data_user_data(
         self,
@@ -1707,15 +1756,15 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_flexible_loan_collateral_assets_data_user_data(
                 timestamp,
                 signature,
                 collateral_coin=collateral_coin,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_loan_ltv_adjustment_history_user_data(
         self,
@@ -1756,7 +1805,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_loan_ltv_adjustment_history_user_data(
                 timestamp,
                 signature,
@@ -1769,8 +1818,8 @@ class AsyncCryptoLoans:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_loan_ongoing_orders_user_data(
         self,
@@ -1804,7 +1853,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_loan_ongoing_orders_user_data(
                 timestamp,
                 signature,
@@ -1815,8 +1864,8 @@ class AsyncCryptoLoans:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_loan_repayment_history_user_data(
         self,
@@ -1857,7 +1906,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_loan_repayment_history_user_data(
                 timestamp,
                 signature,
@@ -1870,8 +1919,8 @@ class AsyncCryptoLoans:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_loanable_assets_data_user_data(
         self,
@@ -1901,7 +1950,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_loanable_assets_data_user_data(
                 timestamp,
                 signature,
@@ -1909,8 +1958,8 @@ class AsyncCryptoLoans:
                 vip_level=vip_level,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def repay_flexible_loan_repay_trade(
         self,
@@ -1947,7 +1996,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.repay_flexible_loan_repay_trade(
                 repay_amount,
                 timestamp,
@@ -1958,8 +2007,8 @@ class AsyncCryptoLoans:
                 full_repayment=full_repayment,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def repay_get_flexible_loan_repayment_history_user_data(
         self,
@@ -1998,7 +2047,7 @@ class AsyncCryptoLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.repay_get_flexible_loan_repayment_history_user_data(
                 timestamp,
                 signature,
@@ -2010,8 +2059,8 @@ class AsyncCryptoLoans:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncCryptoLoansWithRawResponse:

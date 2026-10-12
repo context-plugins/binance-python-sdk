@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.accept_quote_trade_error import AcceptQuoteTradeErrorBody, accept_quote_trade_error_mapper
 from ..errors.cancel_limit_order_user_data_error import (
@@ -85,9 +86,11 @@ class Convert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.accept_quote_trade(
-            quote_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.accept_quote_trade(
+                quote_id, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def cancel_limit_order_user_data(
         self,
@@ -115,9 +118,11 @@ class Convert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.cancel_limit_order_user_data(
-            order_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.cancel_limit_order_user_data(
+                order_id, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_convert_trade_history_user_data(
         self,
@@ -149,15 +154,17 @@ class Convert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_convert_trade_history_user_data(
-            start_time,
-            end_time,
-            timestamp,
-            signature,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_convert_trade_history_user_data(
+                start_time,
+                end_time,
+                timestamp,
+                signature,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def list_all_convert_pairs(
         self,
@@ -181,9 +188,11 @@ class Convert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.list_all_convert_pairs(
-            from_asset=from_asset, to_asset=to_asset, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_all_convert_pairs(
+                from_asset=from_asset, to_asset=to_asset, request_options=request_options
+            ),
+        )
 
     def order_status_user_data(
         self,
@@ -213,14 +222,16 @@ class Convert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.order_status_user_data(
-            timestamp,
-            signature,
-            order_id=order_id,
-            quote_id=quote_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.order_status_user_data(
+                timestamp,
+                signature,
+                order_id=order_id,
+                quote_id=quote_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def place_limit_order_user_data(
         self,
@@ -266,20 +277,22 @@ class Convert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.place_limit_order_user_data(
-            base_asset,
-            quote_asset,
-            limit_price,
-            side,
-            timestamp,
-            signature,
-            base_amount=base_amount,
-            quote_amount=quote_amount,
-            wallet_type=wallet_type,
-            expired_type=expired_type,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.place_limit_order_user_data(
+                base_asset,
+                quote_asset,
+                limit_price,
+                side,
+                timestamp,
+                signature,
+                base_amount=base_amount,
+                quote_amount=quote_amount,
+                wallet_type=wallet_type,
+                expired_type=expired_type,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_limit_open_orders_user_data(
         self,
@@ -305,9 +318,11 @@ class Convert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_limit_open_orders_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_limit_open_orders_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_order_quantity_precision_per_asset_user_data(
         self,
@@ -333,9 +348,11 @@ class Convert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_order_quantity_precision_per_asset_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_order_quantity_precision_per_asset_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def send_quote_request_user_data(
         self,
@@ -373,18 +390,20 @@ class Convert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.send_quote_request_user_data(
-            from_asset,
-            to_asset,
-            timestamp,
-            signature,
-            from_amount=from_amount,
-            to_amount=to_amount,
-            valid_time=valid_time,
-            wallet_type=wallet_type,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.send_quote_request_user_data(
+                from_asset,
+                to_asset,
+                timestamp,
+                signature,
+                from_amount=from_amount,
+                to_amount=to_amount,
+                valid_time=valid_time,
+                wallet_type=wallet_type,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ConvertWithRawResponse:
@@ -421,11 +440,11 @@ class AsyncConvert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.accept_quote_trade(
                 quote_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def cancel_limit_order_user_data(
         self,
@@ -453,11 +472,11 @@ class AsyncConvert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.cancel_limit_order_user_data(
                 order_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_convert_trade_history_user_data(
         self,
@@ -489,7 +508,7 @@ class AsyncConvert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_convert_trade_history_user_data(
                 start_time,
                 end_time,
@@ -498,8 +517,8 @@ class AsyncConvert:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_all_convert_pairs(
         self,
@@ -523,11 +542,11 @@ class AsyncConvert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_all_convert_pairs(
                 from_asset=from_asset, to_asset=to_asset, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def order_status_user_data(
         self,
@@ -557,7 +576,7 @@ class AsyncConvert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.order_status_user_data(
                 timestamp,
                 signature,
@@ -565,8 +584,8 @@ class AsyncConvert:
                 quote_id=quote_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def place_limit_order_user_data(
         self,
@@ -612,7 +631,7 @@ class AsyncConvert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.place_limit_order_user_data(
                 base_asset,
                 quote_asset,
@@ -626,8 +645,8 @@ class AsyncConvert:
                 expired_type=expired_type,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_limit_open_orders_user_data(
         self,
@@ -653,11 +672,11 @@ class AsyncConvert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_limit_open_orders_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_order_quantity_precision_per_asset_user_data(
         self,
@@ -683,11 +702,11 @@ class AsyncConvert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_order_quantity_precision_per_asset_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def send_quote_request_user_data(
         self,
@@ -725,7 +744,7 @@ class AsyncConvert:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.send_quote_request_user_data(
                 from_asset,
                 to_asset,
@@ -737,8 +756,8 @@ class AsyncConvert:
                 wallet_type=wallet_type,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncConvertWithRawResponse:

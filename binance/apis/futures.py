@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.get_future_account_transaction_history_list_user_data_error import (
     GetFutureAccountTransactionHistoryListUserDataErrorBody,
@@ -68,17 +69,19 @@ class Futures:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_future_account_transaction_history_list_user_data(
-            asset,
-            start_time,
-            timestamp,
-            signature,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_future_account_transaction_history_list_user_data(
+                asset,
+                start_time,
+                timestamp,
+                signature,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_future_tick_level_orderbook_historical_data_download_link_user_data(
         self,
@@ -110,16 +113,18 @@ class Futures:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_future_tick_level_orderbook_historical_data_download_link_user_data(
-            symbol,
-            data_type,
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_future_tick_level_orderbook_historical_data_download_link_user_data(
+                symbol,
+                data_type,
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def new_future_account_transfer_user_data(
         self,
@@ -153,9 +158,11 @@ class Futures:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.new_future_account_transfer_user_data(
-            asset, amount, type_, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.new_future_account_transfer_user_data(
+                asset, amount, type_, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> FuturesWithRawResponse:
@@ -198,7 +205,7 @@ class AsyncFutures:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_future_account_transaction_history_list_user_data(
                 asset,
                 start_time,
@@ -209,8 +216,8 @@ class AsyncFutures:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_future_tick_level_orderbook_historical_data_download_link_user_data(
         self,
@@ -242,7 +249,7 @@ class AsyncFutures:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_future_tick_level_orderbook_historical_data_download_link_user_data(
                 symbol,
                 data_type,
@@ -252,8 +259,8 @@ class AsyncFutures:
                 end_time=end_time,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def new_future_account_transfer_user_data(
         self,
@@ -287,11 +294,11 @@ class AsyncFutures:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.new_future_account_transfer_user_data(
                 asset, amount, type_, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncFuturesWithRawResponse:

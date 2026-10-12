@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.adjust_cross_margin_max_leverage_user_data_error import (
     AdjustCrossMarginMaxLeverageUserDataErrorBody,
@@ -310,9 +311,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.adjust_cross_margin_max_leverage_user_data(
-            max_leverage, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.adjust_cross_margin_max_leverage_user_data(
+                max_leverage, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def cross_margin_collateral_ratio_market_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -328,9 +331,9 @@ class Margin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.cross_margin_collateral_ratio_market_data(
-            request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.cross_margin_collateral_ratio_market_data(request_options=request_options)
+        )
 
     def disable_isolated_margin_account_trade(
         self,
@@ -359,9 +362,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.disable_isolated_margin_account_trade(
-            symbol, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.disable_isolated_margin_account_trade(
+                symbol, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def enable_isolated_margin_account_trade(
         self,
@@ -389,9 +394,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.enable_isolated_margin_account_trade(
-            symbol, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.enable_isolated_margin_account_trade(
+                symbol, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_all_cross_margin_pairs_market_data(
         self, symbol: str, *, request_options: RequestOptionsOrDict | None = None
@@ -408,9 +415,9 @@ class Margin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_all_cross_margin_pairs_market_data(
-            symbol, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_all_cross_margin_pairs_market_data(symbol, request_options=request_options)
+        )
 
     def get_all_isolated_margin_symbol_user_data(
         self,
@@ -436,9 +443,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_all_isolated_margin_symbol_user_data(
-            symbol, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_all_isolated_margin_symbol_user_data(
+                symbol, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_all_margin_assets_market_data(
         self, asset: str, *, request_options: RequestOptionsOrDict | None = None
@@ -455,9 +464,7 @@ class Margin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_all_margin_assets_market_data(
-            asset, request_options=request_options
-        ).unwrap()
+        return unwrap(self._with_raw_response.get_all_margin_assets_market_data(asset, request_options=request_options))
 
     def get_bnb_burn_status_user_data(
         self,
@@ -481,9 +488,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_bnb_burn_status_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_bnb_burn_status_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_cross_margin_transfer_history_user_data(
         self,
@@ -525,19 +534,21 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_cross_margin_transfer_history_user_data(
-            timestamp,
-            signature,
-            asset=asset,
-            type_=type_,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            isolated_symbol=isolated_symbol,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_cross_margin_transfer_history_user_data(
+                timestamp,
+                signature,
+                asset=asset,
+                type_=type_,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                isolated_symbol=isolated_symbol,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_force_liquidation_record_user_data(
         self,
@@ -573,17 +584,19 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_force_liquidation_record_user_data(
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            isolated_symbol=isolated_symbol,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_force_liquidation_record_user_data(
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                isolated_symbol=isolated_symbol,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_interest_history_user_data(
         self,
@@ -630,19 +643,21 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_interest_history_user_data(
-            timestamp,
-            signature,
-            asset=asset,
-            isolated_symbol=isolated_symbol,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            archived=archived,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_interest_history_user_data(
+                timestamp,
+                signature,
+                asset=asset,
+                isolated_symbol=isolated_symbol,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                archived=archived,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_small_liability_exchange_coin_list_user_data(
         self,
@@ -668,9 +683,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_small_liability_exchange_coin_list_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_small_liability_exchange_coin_list_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_small_liability_exchange_history_user_data(
         self,
@@ -704,16 +721,18 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_small_liability_exchange_history_user_data(
-            timestamp,
-            signature,
-            current=current,
-            size=size,
-            start_time=start_time,
-            end_time=end_time,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_small_liability_exchange_history_user_data(
+                timestamp,
+                signature,
+                current=current,
+                size=size,
+                start_time=start_time,
+                end_time=end_time,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_summary_of_margin_account_user_data(
         self,
@@ -741,9 +760,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_summary_of_margin_account_user_data(
-            email, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_summary_of_margin_account_user_data(
+                email, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_a_future_hourly_interest_rate_user_data(
         self,
@@ -773,14 +794,16 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_a_future_hourly_interest_rate_user_data(
-            timestamp,
-            signature,
-            assets=assets,
-            is_isolated=is_isolated,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_a_future_hourly_interest_rate_user_data(
+                timestamp,
+                signature,
+                assets=assets,
+                is_isolated=is_isolated,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_cross_or_isolated_margin_capital_flow_user_data(
         self,
@@ -821,19 +844,21 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_cross_or_isolated_margin_capital_flow_user_data(
-            timestamp,
-            signature,
-            asset=asset,
-            symbol=symbol,
-            type_=type_,
-            start_time=start_time,
-            end_time=end_time,
-            from_id=from_id,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_cross_or_isolated_margin_capital_flow_user_data(
+                timestamp,
+                signature,
+                asset=asset,
+                symbol=symbol,
+                type_=type_,
+                start_time=start_time,
+                end_time=end_time,
+                from_id=from_id,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_tokens_or_symbols_delist_schedule_for_cross_margin_and_isolated_margin_market_data(
         self,
@@ -859,9 +884,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_tokens_or_symbols_delist_schedule_for_cross_margin_and_isolated_margin_market_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_tokens_or_symbols_delist_schedule_for_cross_margin_and_isolated_margin_market_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def margin_account_cancel_oco_trade(
         self,
@@ -900,17 +927,19 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.margin_account_cancel_oco_trade(
-            symbol,
-            timestamp,
-            signature,
-            is_isolated=is_isolated,
-            order_list_id=order_list_id,
-            list_client_order_id=list_client_order_id,
-            new_client_order_id=new_client_order_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.margin_account_cancel_oco_trade(
+                symbol,
+                timestamp,
+                signature,
+                is_isolated=is_isolated,
+                order_list_id=order_list_id,
+                list_client_order_id=list_client_order_id,
+                new_client_order_id=new_client_order_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def margin_account_cancel_order_trade(
         self,
@@ -948,17 +977,19 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.margin_account_cancel_order_trade(
-            symbol,
-            timestamp,
-            signature,
-            is_isolated=is_isolated,
-            order_id=order_id,
-            orig_client_order_id=orig_client_order_id,
-            new_client_order_id=new_client_order_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.margin_account_cancel_order_trade(
+                symbol,
+                timestamp,
+                signature,
+                is_isolated=is_isolated,
+                order_id=order_id,
+                orig_client_order_id=orig_client_order_id,
+                new_client_order_id=new_client_order_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def margin_account_cancel_all_open_orders_on_a_symbol_trade(
         self,
@@ -989,14 +1020,16 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.margin_account_cancel_all_open_orders_on_a_symbol_trade(
-            symbol,
-            timestamp,
-            signature,
-            is_isolated=is_isolated,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.margin_account_cancel_all_open_orders_on_a_symbol_trade(
+                symbol,
+                timestamp,
+                signature,
+                is_isolated=is_isolated,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def margin_account_new_oco_trade(
         self,
@@ -1064,28 +1097,30 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.margin_account_new_oco_trade(
-            symbol,
-            side,
-            quantity,
-            price,
-            stop_price,
-            timestamp,
-            signature,
-            is_isolated=is_isolated,
-            list_client_order_id=list_client_order_id,
-            limit_client_order_id=limit_client_order_id,
-            limit_iceberg_qty=limit_iceberg_qty,
-            stop_client_order_id=stop_client_order_id,
-            stop_limit_price=stop_limit_price,
-            stop_iceberg_qty=stop_iceberg_qty,
-            stop_limit_time_in_force=stop_limit_time_in_force,
-            new_order_resp_type=new_order_resp_type,
-            side_effect_type=side_effect_type,
-            self_trade_prevention_mode=self_trade_prevention_mode,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.margin_account_new_oco_trade(
+                symbol,
+                side,
+                quantity,
+                price,
+                stop_price,
+                timestamp,
+                signature,
+                is_isolated=is_isolated,
+                list_client_order_id=list_client_order_id,
+                limit_client_order_id=limit_client_order_id,
+                limit_iceberg_qty=limit_iceberg_qty,
+                stop_client_order_id=stop_client_order_id,
+                stop_limit_price=stop_limit_price,
+                stop_iceberg_qty=stop_iceberg_qty,
+                stop_limit_time_in_force=stop_limit_time_in_force,
+                new_order_resp_type=new_order_resp_type,
+                side_effect_type=side_effect_type,
+                self_trade_prevention_mode=self_trade_prevention_mode,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def margin_account_new_oto_trade(
         self,
@@ -1175,34 +1210,36 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.margin_account_new_oto_trade(
-            symbol,
-            working_type,
-            working_side,
-            working_price,
-            working_quantity,
-            working_iceberg_qty,
-            pending_type,
-            pending_side,
-            pending_quantity,
-            timestamp,
-            signature,
-            is_isolated=is_isolated,
-            list_client_order_id=list_client_order_id,
-            new_order_resp_type=new_order_resp_type,
-            side_effect_type=side_effect_type,
-            self_trade_prevention_mode=self_trade_prevention_mode,
-            auto_repay_at_cancel=auto_repay_at_cancel,
-            working_client_order_id=working_client_order_id,
-            working_time_in_force=working_time_in_force,
-            pending_client_order_id=pending_client_order_id,
-            pending_price=pending_price,
-            pending_stop_price=pending_stop_price,
-            pending_trailing_delta=pending_trailing_delta,
-            pending_iceberg_qty=pending_iceberg_qty,
-            pending_time_in_force=pending_time_in_force,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.margin_account_new_oto_trade(
+                symbol,
+                working_type,
+                working_side,
+                working_price,
+                working_quantity,
+                working_iceberg_qty,
+                pending_type,
+                pending_side,
+                pending_quantity,
+                timestamp,
+                signature,
+                is_isolated=is_isolated,
+                list_client_order_id=list_client_order_id,
+                new_order_resp_type=new_order_resp_type,
+                side_effect_type=side_effect_type,
+                self_trade_prevention_mode=self_trade_prevention_mode,
+                auto_repay_at_cancel=auto_repay_at_cancel,
+                working_client_order_id=working_client_order_id,
+                working_time_in_force=working_time_in_force,
+                pending_client_order_id=pending_client_order_id,
+                pending_price=pending_price,
+                pending_stop_price=pending_stop_price,
+                pending_trailing_delta=pending_trailing_delta,
+                pending_iceberg_qty=pending_iceberg_qty,
+                pending_time_in_force=pending_time_in_force,
+                request_options=request_options,
+            ),
+        )
 
     def margin_account_new_otoco_trade(
         self,
@@ -1303,41 +1340,43 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.margin_account_new_otoco_trade(
-            symbol,
-            working_type,
-            working_side,
-            working_price,
-            working_quantity,
-            working_iceberg_qty,
-            pending_side,
-            pending_quantity,
-            pending_above_type,
-            timestamp,
-            signature,
-            is_isolated=is_isolated,
-            side_effect_type=side_effect_type,
-            auto_repay_at_cancel=auto_repay_at_cancel,
-            list_client_order_id=list_client_order_id,
-            new_order_resp_type=new_order_resp_type,
-            self_trade_prevention_mode=self_trade_prevention_mode,
-            working_client_order_id=working_client_order_id,
-            working_time_in_force=working_time_in_force,
-            pending_above_client_order_id=pending_above_client_order_id,
-            pending_above_price=pending_above_price,
-            pending_above_stop_price=pending_above_stop_price,
-            pending_above_trailing_delta=pending_above_trailing_delta,
-            pending_above_iceberg_qty=pending_above_iceberg_qty,
-            pending_above_time_in_force=pending_above_time_in_force,
-            pending_below_type=pending_below_type,
-            pending_below_client_order_id=pending_below_client_order_id,
-            pending_below_price=pending_below_price,
-            pending_below_stop_price=pending_below_stop_price,
-            pending_below_trailing_delta=pending_below_trailing_delta,
-            pending_below_iceberg_qty=pending_below_iceberg_qty,
-            pending_below_time_in_force=pending_below_time_in_force,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.margin_account_new_otoco_trade(
+                symbol,
+                working_type,
+                working_side,
+                working_price,
+                working_quantity,
+                working_iceberg_qty,
+                pending_side,
+                pending_quantity,
+                pending_above_type,
+                timestamp,
+                signature,
+                is_isolated=is_isolated,
+                side_effect_type=side_effect_type,
+                auto_repay_at_cancel=auto_repay_at_cancel,
+                list_client_order_id=list_client_order_id,
+                new_order_resp_type=new_order_resp_type,
+                self_trade_prevention_mode=self_trade_prevention_mode,
+                working_client_order_id=working_client_order_id,
+                working_time_in_force=working_time_in_force,
+                pending_above_client_order_id=pending_above_client_order_id,
+                pending_above_price=pending_above_price,
+                pending_above_stop_price=pending_above_stop_price,
+                pending_above_trailing_delta=pending_above_trailing_delta,
+                pending_above_iceberg_qty=pending_above_iceberg_qty,
+                pending_above_time_in_force=pending_above_time_in_force,
+                pending_below_type=pending_below_type,
+                pending_below_client_order_id=pending_below_client_order_id,
+                pending_below_price=pending_below_price,
+                pending_below_stop_price=pending_below_stop_price,
+                pending_below_trailing_delta=pending_below_trailing_delta,
+                pending_below_iceberg_qty=pending_below_iceberg_qty,
+                pending_below_time_in_force=pending_below_time_in_force,
+                request_options=request_options,
+            ),
+        )
 
     def margin_account_new_order_trade(
         self,
@@ -1394,27 +1433,29 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.margin_account_new_order_trade(
-            symbol,
-            side,
-            type_,
-            quantity,
-            auto_repay_at_cancel,
-            timestamp,
-            signature,
-            is_isolated=is_isolated,
-            quote_order_qty=quote_order_qty,
-            price=price,
-            stop_price=stop_price,
-            new_client_order_id=new_client_order_id,
-            iceberg_qty=iceberg_qty,
-            new_order_resp_type=new_order_resp_type,
-            side_effect_type=side_effect_type,
-            time_in_force=time_in_force,
-            self_trade_prevention_mode=self_trade_prevention_mode,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.margin_account_new_order_trade(
+                symbol,
+                side,
+                type_,
+                quantity,
+                auto_repay_at_cancel,
+                timestamp,
+                signature,
+                is_isolated=is_isolated,
+                quote_order_qty=quote_order_qty,
+                price=price,
+                stop_price=stop_price,
+                new_client_order_id=new_client_order_id,
+                iceberg_qty=iceberg_qty,
+                new_order_resp_type=new_order_resp_type,
+                side_effect_type=side_effect_type,
+                time_in_force=time_in_force,
+                self_trade_prevention_mode=self_trade_prevention_mode,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def margin_interest_rate_history_user_data(
         self,
@@ -1448,16 +1489,18 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.margin_interest_rate_history_user_data(
-            asset,
-            timestamp,
-            signature,
-            vip_level=vip_level,
-            start_time=start_time,
-            end_time=end_time,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.margin_interest_rate_history_user_data(
+                asset,
+                timestamp,
+                signature,
+                vip_level=vip_level,
+                start_time=start_time,
+                end_time=end_time,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def margin_account_borrow_repay_margin(
         self,
@@ -1493,17 +1536,19 @@ class Margin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.margin_account_borrow_repay_margin(
-            asset,
-            is_isolated,
-            symbol,
-            amount,
-            type_,
-            timestamp,
-            signature,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.margin_account_borrow_repay_margin(
+                asset,
+                is_isolated,
+                symbol,
+                amount,
+                type_,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def margin_manual_liquidation_margin(
         self,
@@ -1531,9 +1576,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.margin_manual_liquidation_margin(
-            type_, timestamp, signature, symbol=symbol, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.margin_manual_liquidation_margin(
+                type_, timestamp, signature, symbol=symbol, request_options=request_options
+            ),
+        )
 
     def query_cross_margin_account_details_user_data(
         self,
@@ -1557,9 +1604,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_cross_margin_account_details_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_cross_margin_account_details_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_cross_margin_fee_data_user_data(
         self,
@@ -1590,14 +1639,16 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_cross_margin_fee_data_user_data(
-            timestamp,
-            signature,
-            vip_level=vip_level,
-            coin=coin,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_cross_margin_fee_data_user_data(
+                timestamp,
+                signature,
+                vip_level=vip_level,
+                coin=coin,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_current_margin_order_count_usage_trade(
         self,
@@ -1627,14 +1678,16 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_current_margin_order_count_usage_trade(
-            timestamp,
-            signature,
-            is_isolated=is_isolated,
-            symbol=symbol,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_current_margin_order_count_usage_trade(
+                timestamp,
+                signature,
+                is_isolated=is_isolated,
+                symbol=symbol,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_enabled_isolated_margin_account_limit_user_data(
         self,
@@ -1660,9 +1713,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_enabled_isolated_margin_account_limit_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_enabled_isolated_margin_account_limit_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_isolated_margin_account_info_user_data(
         self,
@@ -1691,9 +1746,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_isolated_margin_account_info_user_data(
-            timestamp, signature, symbols=symbols, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_isolated_margin_account_info_user_data(
+                timestamp, signature, symbols=symbols, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_isolated_margin_fee_data_user_data(
         self,
@@ -1724,14 +1781,16 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_isolated_margin_fee_data_user_data(
-            timestamp,
-            signature,
-            vip_level=vip_level,
-            symbol=symbol,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_isolated_margin_fee_data_user_data(
+                timestamp,
+                signature,
+                vip_level=vip_level,
+                symbol=symbol,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_isolated_margin_tier_data_user_data(
         self,
@@ -1761,9 +1820,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_isolated_margin_tier_data_user_data(
-            symbol, timestamp, signature, tier=tier, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_isolated_margin_tier_data_user_data(
+                symbol, timestamp, signature, tier=tier, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_liability_coin_leverage_bracket_in_cross_margin_pro_mode_market_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -1781,9 +1842,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_liability_coin_leverage_bracket_in_cross_margin_pro_mode_market_data(
-            request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_liability_coin_leverage_bracket_in_cross_margin_pro_mode_market_data(
+                request_options=request_options
+            ),
+        )
 
     def query_margin_account_s_all_orders_user_data(
         self,
@@ -1825,18 +1888,20 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_margin_account_s_all_orders_user_data(
-            symbol,
-            timestamp,
-            signature,
-            is_isolated=is_isolated,
-            order_id=order_id,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_margin_account_s_all_orders_user_data(
+                symbol,
+                timestamp,
+                signature,
+                is_isolated=is_isolated,
+                order_id=order_id,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_margin_account_s_oco_user_data(
         self,
@@ -1872,16 +1937,18 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_margin_account_s_oco_user_data(
-            timestamp,
-            signature,
-            is_isolated=is_isolated,
-            symbol=symbol,
-            order_list_id=order_list_id,
-            orig_client_order_id=orig_client_order_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_margin_account_s_oco_user_data(
+                timestamp,
+                signature,
+                is_isolated=is_isolated,
+                symbol=symbol,
+                order_list_id=order_list_id,
+                orig_client_order_id=orig_client_order_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_margin_account_s_open_oco_user_data(
         self,
@@ -1909,14 +1976,16 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_margin_account_s_open_oco_user_data(
-            timestamp,
-            signature,
-            is_isolated=is_isolated,
-            symbol=symbol,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_margin_account_s_open_oco_user_data(
+                timestamp,
+                signature,
+                is_isolated=is_isolated,
+                symbol=symbol,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_margin_account_s_open_orders_user_data(
         self,
@@ -1949,14 +2018,16 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_margin_account_s_open_orders_user_data(
-            timestamp,
-            signature,
-            symbol=symbol,
-            is_isolated=is_isolated,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_margin_account_s_open_orders_user_data(
+                timestamp,
+                signature,
+                symbol=symbol,
+                is_isolated=is_isolated,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_margin_account_s_order_user_data(
         self,
@@ -1992,16 +2063,18 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_margin_account_s_order_user_data(
-            symbol,
-            timestamp,
-            signature,
-            is_isolated=is_isolated,
-            order_id=order_id,
-            orig_client_order_id=orig_client_order_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_margin_account_s_order_user_data(
+                symbol,
+                timestamp,
+                signature,
+                is_isolated=is_isolated,
+                order_id=order_id,
+                orig_client_order_id=orig_client_order_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_margin_account_s_trade_list_user_data(
         self,
@@ -2039,18 +2112,20 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_margin_account_s_trade_list_user_data(
-            symbol,
-            timestamp,
-            signature,
-            is_isolated=is_isolated,
-            start_time=start_time,
-            end_time=end_time,
-            from_id=from_id,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_margin_account_s_trade_list_user_data(
+                symbol,
+                timestamp,
+                signature,
+                is_isolated=is_isolated,
+                start_time=start_time,
+                end_time=end_time,
+                from_id=from_id,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_margin_account_s_all_oco_user_data(
         self,
@@ -2088,18 +2163,20 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_margin_account_s_all_oco_user_data(
-            timestamp,
-            signature,
-            is_isolated=is_isolated,
-            symbol=symbol,
-            from_id=from_id,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_margin_account_s_all_oco_user_data(
+                timestamp,
+                signature,
+                is_isolated=is_isolated,
+                symbol=symbol,
+                from_id=from_id,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_margin_available_inventory_user_data(
         self, type_: Type4OrStr, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None
@@ -2120,9 +2197,11 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_margin_available_inventory_user_data(
-            type_, timestamp, signature, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_margin_available_inventory_user_data(
+                type_, timestamp, signature, request_options=request_options
+            ),
+        )
 
     def query_margin_price_index_market_data(
         self, symbol: str, *, request_options: RequestOptionsOrDict | None = None
@@ -2139,9 +2218,9 @@ class Margin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_margin_price_index_market_data(
-            symbol, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_margin_price_index_market_data(symbol, request_options=request_options)
+        )
 
     def query_max_borrow_user_data(
         self,
@@ -2172,14 +2251,16 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_max_borrow_user_data(
-            asset,
-            timestamp,
-            signature,
-            isolated_symbol=isolated_symbol,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_max_borrow_user_data(
+                asset,
+                timestamp,
+                signature,
+                isolated_symbol=isolated_symbol,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_max_transfer_out_amount_user_data(
         self,
@@ -2209,14 +2290,16 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_max_transfer_out_amount_user_data(
-            asset,
-            timestamp,
-            signature,
-            isolated_symbol=isolated_symbol,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_max_transfer_out_amount_user_data(
+                asset,
+                timestamp,
+                signature,
+                isolated_symbol=isolated_symbol,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_borrow_repay_records_in_margin_account_user_data(
         self,
@@ -2264,20 +2347,22 @@ class Margin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_borrow_repay_records_in_margin_account_user_data(
-            asset,
-            type_,
-            timestamp,
-            signature,
-            isolated_symbol=isolated_symbol,
-            tx_id=tx_id,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_borrow_repay_records_in_margin_account_user_data(
+                asset,
+                type_,
+                timestamp,
+                signature,
+                isolated_symbol=isolated_symbol,
+                tx_id=tx_id,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data(
         self,
@@ -2307,14 +2392,16 @@ class Margin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data(
-            timestamp,
-            signature,
-            spot_bnb_burn=spot_bnb_burn,
-            interest_bnb_burn=interest_bnb_burn,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data(
+                timestamp,
+                signature,
+                spot_bnb_burn=spot_bnb_burn,
+                interest_bnb_burn=interest_bnb_burn,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> MarginWithRawResponse:
@@ -2351,11 +2438,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.adjust_cross_margin_max_leverage_user_data(
                 max_leverage, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def cross_margin_collateral_ratio_market_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -2371,9 +2458,9 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.cross_margin_collateral_ratio_market_data(request_options=request_options)
-        ).unwrap()
+        )
 
     async def disable_isolated_margin_account_trade(
         self,
@@ -2402,11 +2489,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.disable_isolated_margin_account_trade(
                 symbol, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def enable_isolated_margin_account_trade(
         self,
@@ -2434,11 +2521,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.enable_isolated_margin_account_trade(
                 symbol, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_all_cross_margin_pairs_market_data(
         self, symbol: str, *, request_options: RequestOptionsOrDict | None = None
@@ -2455,11 +2542,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_all_cross_margin_pairs_market_data(
                 symbol, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_all_isolated_margin_symbol_user_data(
         self,
@@ -2485,11 +2572,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_all_isolated_margin_symbol_user_data(
                 symbol, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_all_margin_assets_market_data(
         self, asset: str, *, request_options: RequestOptionsOrDict | None = None
@@ -2506,9 +2593,9 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_all_margin_assets_market_data(asset, request_options=request_options)
-        ).unwrap()
+        )
 
     async def get_bnb_burn_status_user_data(
         self,
@@ -2532,11 +2619,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_bnb_burn_status_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_cross_margin_transfer_history_user_data(
         self,
@@ -2578,7 +2665,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_cross_margin_transfer_history_user_data(
                 timestamp,
                 signature,
@@ -2591,8 +2678,8 @@ class AsyncMargin:
                 isolated_symbol=isolated_symbol,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_force_liquidation_record_user_data(
         self,
@@ -2628,7 +2715,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_force_liquidation_record_user_data(
                 timestamp,
                 signature,
@@ -2639,8 +2726,8 @@ class AsyncMargin:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_interest_history_user_data(
         self,
@@ -2687,7 +2774,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_interest_history_user_data(
                 timestamp,
                 signature,
@@ -2700,8 +2787,8 @@ class AsyncMargin:
                 archived=archived,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_small_liability_exchange_coin_list_user_data(
         self,
@@ -2727,11 +2814,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_small_liability_exchange_coin_list_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_small_liability_exchange_history_user_data(
         self,
@@ -2765,7 +2852,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_small_liability_exchange_history_user_data(
                 timestamp,
                 signature,
@@ -2775,8 +2862,8 @@ class AsyncMargin:
                 end_time=end_time,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_summary_of_margin_account_user_data(
         self,
@@ -2804,11 +2891,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_summary_of_margin_account_user_data(
                 email, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_a_future_hourly_interest_rate_user_data(
         self,
@@ -2838,7 +2925,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_a_future_hourly_interest_rate_user_data(
                 timestamp,
                 signature,
@@ -2846,8 +2933,8 @@ class AsyncMargin:
                 is_isolated=is_isolated,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_cross_or_isolated_margin_capital_flow_user_data(
         self,
@@ -2888,7 +2975,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_cross_or_isolated_margin_capital_flow_user_data(
                 timestamp,
                 signature,
@@ -2901,8 +2988,8 @@ class AsyncMargin:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_tokens_or_symbols_delist_schedule_for_cross_margin_and_isolated_margin_market_data(
         self,
@@ -2928,11 +3015,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_tokens_or_symbols_delist_schedule_for_cross_margin_and_isolated_margin_market_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def margin_account_cancel_oco_trade(
         self,
@@ -2971,7 +3058,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.margin_account_cancel_oco_trade(
                 symbol,
                 timestamp,
@@ -2982,8 +3069,8 @@ class AsyncMargin:
                 new_client_order_id=new_client_order_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def margin_account_cancel_order_trade(
         self,
@@ -3021,7 +3108,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.margin_account_cancel_order_trade(
                 symbol,
                 timestamp,
@@ -3032,8 +3119,8 @@ class AsyncMargin:
                 new_client_order_id=new_client_order_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def margin_account_cancel_all_open_orders_on_a_symbol_trade(
         self,
@@ -3064,7 +3151,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.margin_account_cancel_all_open_orders_on_a_symbol_trade(
                 symbol,
                 timestamp,
@@ -3072,8 +3159,8 @@ class AsyncMargin:
                 is_isolated=is_isolated,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def margin_account_new_oco_trade(
         self,
@@ -3141,7 +3228,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.margin_account_new_oco_trade(
                 symbol,
                 side,
@@ -3163,8 +3250,8 @@ class AsyncMargin:
                 self_trade_prevention_mode=self_trade_prevention_mode,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def margin_account_new_oto_trade(
         self,
@@ -3254,7 +3341,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.margin_account_new_oto_trade(
                 symbol,
                 working_type,
@@ -3282,8 +3369,8 @@ class AsyncMargin:
                 pending_iceberg_qty=pending_iceberg_qty,
                 pending_time_in_force=pending_time_in_force,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def margin_account_new_otoco_trade(
         self,
@@ -3384,7 +3471,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.margin_account_new_otoco_trade(
                 symbol,
                 working_type,
@@ -3419,8 +3506,8 @@ class AsyncMargin:
                 pending_below_iceberg_qty=pending_below_iceberg_qty,
                 pending_below_time_in_force=pending_below_time_in_force,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def margin_account_new_order_trade(
         self,
@@ -3477,7 +3564,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.margin_account_new_order_trade(
                 symbol,
                 side,
@@ -3498,8 +3585,8 @@ class AsyncMargin:
                 self_trade_prevention_mode=self_trade_prevention_mode,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def margin_interest_rate_history_user_data(
         self,
@@ -3533,7 +3620,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.margin_interest_rate_history_user_data(
                 asset,
                 timestamp,
@@ -3543,8 +3630,8 @@ class AsyncMargin:
                 end_time=end_time,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def margin_account_borrow_repay_margin(
         self,
@@ -3580,7 +3667,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.margin_account_borrow_repay_margin(
                 asset,
                 is_isolated,
@@ -3591,8 +3678,8 @@ class AsyncMargin:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def margin_manual_liquidation_margin(
         self,
@@ -3620,11 +3707,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.margin_manual_liquidation_margin(
                 type_, timestamp, signature, symbol=symbol, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_cross_margin_account_details_user_data(
         self,
@@ -3648,11 +3735,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_cross_margin_account_details_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_cross_margin_fee_data_user_data(
         self,
@@ -3683,7 +3770,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_cross_margin_fee_data_user_data(
                 timestamp,
                 signature,
@@ -3691,8 +3778,8 @@ class AsyncMargin:
                 coin=coin,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_current_margin_order_count_usage_trade(
         self,
@@ -3722,7 +3809,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_current_margin_order_count_usage_trade(
                 timestamp,
                 signature,
@@ -3730,8 +3817,8 @@ class AsyncMargin:
                 symbol=symbol,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_enabled_isolated_margin_account_limit_user_data(
         self,
@@ -3757,11 +3844,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_enabled_isolated_margin_account_limit_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_isolated_margin_account_info_user_data(
         self,
@@ -3790,11 +3877,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_isolated_margin_account_info_user_data(
                 timestamp, signature, symbols=symbols, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_isolated_margin_fee_data_user_data(
         self,
@@ -3825,7 +3912,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_isolated_margin_fee_data_user_data(
                 timestamp,
                 signature,
@@ -3833,8 +3920,8 @@ class AsyncMargin:
                 symbol=symbol,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_isolated_margin_tier_data_user_data(
         self,
@@ -3864,11 +3951,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_isolated_margin_tier_data_user_data(
                 symbol, timestamp, signature, tier=tier, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_liability_coin_leverage_bracket_in_cross_margin_pro_mode_market_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -3886,11 +3973,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_liability_coin_leverage_bracket_in_cross_margin_pro_mode_market_data(
                 request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_margin_account_s_all_orders_user_data(
         self,
@@ -3932,7 +4019,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_margin_account_s_all_orders_user_data(
                 symbol,
                 timestamp,
@@ -3944,8 +4031,8 @@ class AsyncMargin:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_margin_account_s_oco_user_data(
         self,
@@ -3981,7 +4068,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_margin_account_s_oco_user_data(
                 timestamp,
                 signature,
@@ -3991,8 +4078,8 @@ class AsyncMargin:
                 orig_client_order_id=orig_client_order_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_margin_account_s_open_oco_user_data(
         self,
@@ -4020,7 +4107,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_margin_account_s_open_oco_user_data(
                 timestamp,
                 signature,
@@ -4028,8 +4115,8 @@ class AsyncMargin:
                 symbol=symbol,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_margin_account_s_open_orders_user_data(
         self,
@@ -4062,7 +4149,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_margin_account_s_open_orders_user_data(
                 timestamp,
                 signature,
@@ -4070,8 +4157,8 @@ class AsyncMargin:
                 is_isolated=is_isolated,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_margin_account_s_order_user_data(
         self,
@@ -4107,7 +4194,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_margin_account_s_order_user_data(
                 symbol,
                 timestamp,
@@ -4117,8 +4204,8 @@ class AsyncMargin:
                 orig_client_order_id=orig_client_order_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_margin_account_s_trade_list_user_data(
         self,
@@ -4156,7 +4243,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_margin_account_s_trade_list_user_data(
                 symbol,
                 timestamp,
@@ -4168,8 +4255,8 @@ class AsyncMargin:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_margin_account_s_all_oco_user_data(
         self,
@@ -4207,7 +4294,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_margin_account_s_all_oco_user_data(
                 timestamp,
                 signature,
@@ -4219,8 +4306,8 @@ class AsyncMargin:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_margin_available_inventory_user_data(
         self, type_: Type4OrStr, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None
@@ -4241,11 +4328,11 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_margin_available_inventory_user_data(
                 type_, timestamp, signature, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_margin_price_index_market_data(
         self, symbol: str, *, request_options: RequestOptionsOrDict | None = None
@@ -4262,9 +4349,9 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_margin_price_index_market_data(symbol, request_options=request_options)
-        ).unwrap()
+        )
 
     async def query_max_borrow_user_data(
         self,
@@ -4295,7 +4382,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_max_borrow_user_data(
                 asset,
                 timestamp,
@@ -4303,8 +4390,8 @@ class AsyncMargin:
                 isolated_symbol=isolated_symbol,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_max_transfer_out_amount_user_data(
         self,
@@ -4334,7 +4421,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_max_transfer_out_amount_user_data(
                 asset,
                 timestamp,
@@ -4342,8 +4429,8 @@ class AsyncMargin:
                 isolated_symbol=isolated_symbol,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_borrow_repay_records_in_margin_account_user_data(
         self,
@@ -4391,7 +4478,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_borrow_repay_records_in_margin_account_user_data(
                 asset,
                 type_,
@@ -4405,8 +4492,8 @@ class AsyncMargin:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data(
         self,
@@ -4436,7 +4523,7 @@ class AsyncMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data(
                 timestamp,
                 signature,
@@ -4444,8 +4531,8 @@ class AsyncMargin:
                 interest_bnb_burn=interest_bnb_burn,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncMarginWithRawResponse:

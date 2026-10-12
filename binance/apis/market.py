@@ -13,6 +13,7 @@ from ..core import (
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..errors.compressed_aggregate_trades_list_error import (
     CompressedAggregateTradesListErrorBody,
@@ -88,9 +89,11 @@ class Market:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.hr_ticker_price_change_statistics24(
-            symbol=symbol, symbols=symbols, type_=type_, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.hr_ticker_price_change_statistics24(
+                symbol=symbol, symbols=symbols, type_=type_, request_options=request_options
+            ),
+        )
 
     def check_server_time(self, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3TimeResponse:
         """Test connectivity to the Rest API and get the current server time.
@@ -106,7 +109,7 @@ class Market:
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.check_server_time(request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.check_server_time(request_options=request_options))
 
     def compressed_aggregate_trades_list(
         self,
@@ -147,14 +150,16 @@ class Market:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.compressed_aggregate_trades_list(
-            symbol,
-            from_id=from_id,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.compressed_aggregate_trades_list(
+                symbol,
+                from_id=from_id,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                request_options=request_options,
+            ),
+        )
 
     def current_average_price(
         self, symbol: str, *, request_options: RequestOptionsOrDict | None = None
@@ -173,7 +178,7 @@ class Market:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.current_average_price(symbol, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.current_average_price(symbol, request_options=request_options))
 
     def exchange_information(
         self,
@@ -212,9 +217,11 @@ class Market:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.exchange_information(
-            symbol=symbol, symbols=symbols, permissions=permissions, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.exchange_information(
+                symbol=symbol, symbols=symbols, permissions=permissions, request_options=request_options
+            ),
+        )
 
     def kline_candlestick_data(
         self,
@@ -248,15 +255,17 @@ class Market:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.kline_candlestick_data(
-            symbol,
-            interval,
-            start_time=start_time,
-            end_time=end_time,
-            time_zone=time_zone,
-            limit=limit,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.kline_candlestick_data(
+                symbol,
+                interval,
+                start_time=start_time,
+                end_time=end_time,
+                time_zone=time_zone,
+                limit=limit,
+                request_options=request_options,
+            ),
+        )
 
     def old_trade_lookup(
         self,
@@ -282,9 +291,11 @@ class Market:
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.old_trade_lookup(
-            symbol, limit=limit, from_id=from_id, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.old_trade_lookup(
+                symbol, limit=limit, from_id=from_id, request_options=request_options
+            ),
+        )
 
     def order_book(
         self, symbol: str, *, limit: int | None = 100, request_options: RequestOptionsOrDict | None = None
@@ -307,7 +318,7 @@ class Market:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.order_book(symbol, limit=limit, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.order_book(symbol, limit=limit, request_options=request_options))
 
     def recent_trades_list(
         self, symbol: str, *, limit: int | None = None, request_options: RequestOptionsOrDict | None = None
@@ -327,7 +338,7 @@ class Market:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.recent_trades_list(symbol, limit=limit, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.recent_trades_list(symbol, limit=limit, request_options=request_options))
 
     def rolling_window_price_change_statistics(
         self,
@@ -364,9 +375,11 @@ class Market:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.rolling_window_price_change_statistics(
-            symbol=symbol, symbols=symbols, window_size=window_size, type_=type_, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.rolling_window_price_change_statistics(
+                symbol=symbol, symbols=symbols, window_size=window_size, type_=type_, request_options=request_options
+            ),
+        )
 
     def symbol_order_book_ticker(
         self,
@@ -394,9 +407,11 @@ class Market:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.symbol_order_book_ticker(
-            symbol=symbol, symbols=symbols, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.symbol_order_book_ticker(
+                symbol=symbol, symbols=symbols, request_options=request_options
+            ),
+        )
 
     def symbol_price_ticker(
         self,
@@ -424,9 +439,9 @@ class Market:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.symbol_price_ticker(
-            symbol=symbol, symbols=symbols, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.symbol_price_ticker(symbol=symbol, symbols=symbols, request_options=request_options)
+        )
 
     def test_connectivity(self, *, request_options: RequestOptionsOrDict | None = None) -> Any:
         """Test connectivity to the Rest API.
@@ -442,7 +457,7 @@ class Market:
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.test_connectivity(request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.test_connectivity(request_options=request_options))
 
     def trading_day_ticker(
         self,
@@ -477,9 +492,11 @@ class Market:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.trading_day_ticker(
-            symbol=symbol, symbols=symbols, time_zone=time_zone, type_=type_, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.trading_day_ticker(
+                symbol=symbol, symbols=symbols, time_zone=time_zone, type_=type_, request_options=request_options
+            ),
+        )
 
     def ui_klines(
         self,
@@ -513,15 +530,17 @@ class Market:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.ui_klines(
-            symbol,
-            interval,
-            start_time=start_time,
-            end_time=end_time,
-            time_zone=time_zone,
-            limit=limit,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.ui_klines(
+                symbol,
+                interval,
+                start_time=start_time,
+                end_time=end_time,
+                time_zone=time_zone,
+                limit=limit,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> MarketWithRawResponse:
@@ -560,11 +579,11 @@ class AsyncMarket:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.hr_ticker_price_change_statistics24(
                 symbol=symbol, symbols=symbols, type_=type_, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def check_server_time(self, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3TimeResponse:
         """Test connectivity to the Rest API and get the current server time.
@@ -580,7 +599,7 @@ class AsyncMarket:
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.check_server_time(request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.check_server_time(request_options=request_options))
 
     async def compressed_aggregate_trades_list(
         self,
@@ -621,7 +640,7 @@ class AsyncMarket:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.compressed_aggregate_trades_list(
                 symbol,
                 from_id=from_id,
@@ -629,8 +648,8 @@ class AsyncMarket:
                 end_time=end_time,
                 limit=limit,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def current_average_price(
         self, symbol: str, *, request_options: RequestOptionsOrDict | None = None
@@ -649,7 +668,7 @@ class AsyncMarket:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (await self._with_raw_response.current_average_price(symbol, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.current_average_price(symbol, request_options=request_options))
 
     async def exchange_information(
         self,
@@ -688,11 +707,11 @@ class AsyncMarket:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.exchange_information(
                 symbol=symbol, symbols=symbols, permissions=permissions, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def kline_candlestick_data(
         self,
@@ -726,7 +745,7 @@ class AsyncMarket:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.kline_candlestick_data(
                 symbol,
                 interval,
@@ -735,8 +754,8 @@ class AsyncMarket:
                 time_zone=time_zone,
                 limit=limit,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def old_trade_lookup(
         self,
@@ -762,11 +781,11 @@ class AsyncMarket:
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.old_trade_lookup(
                 symbol, limit=limit, from_id=from_id, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def order_book(
         self, symbol: str, *, limit: int | None = 100, request_options: RequestOptionsOrDict | None = None
@@ -789,7 +808,7 @@ class AsyncMarket:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (await self._with_raw_response.order_book(symbol, limit=limit, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.order_book(symbol, limit=limit, request_options=request_options))
 
     async def recent_trades_list(
         self, symbol: str, *, limit: int | None = None, request_options: RequestOptionsOrDict | None = None
@@ -809,9 +828,9 @@ class AsyncMarket:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.recent_trades_list(symbol, limit=limit, request_options=request_options)
-        ).unwrap()
+        )
 
     async def rolling_window_price_change_statistics(
         self,
@@ -848,11 +867,11 @@ class AsyncMarket:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.rolling_window_price_change_statistics(
                 symbol=symbol, symbols=symbols, window_size=window_size, type_=type_, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def symbol_order_book_ticker(
         self,
@@ -880,11 +899,11 @@ class AsyncMarket:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.symbol_order_book_ticker(
                 symbol=symbol, symbols=symbols, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def symbol_price_ticker(
         self,
@@ -912,11 +931,11 @@ class AsyncMarket:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.symbol_price_ticker(
                 symbol=symbol, symbols=symbols, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def test_connectivity(self, *, request_options: RequestOptionsOrDict | None = None) -> Any:
         """Test connectivity to the Rest API.
@@ -932,7 +951,7 @@ class AsyncMarket:
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.test_connectivity(request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.test_connectivity(request_options=request_options))
 
     async def trading_day_ticker(
         self,
@@ -967,11 +986,11 @@ class AsyncMarket:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.trading_day_ticker(
                 symbol=symbol, symbols=symbols, time_zone=time_zone, type_=type_, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def ui_klines(
         self,
@@ -1005,7 +1024,7 @@ class AsyncMarket:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.ui_klines(
                 symbol,
                 interval,
@@ -1014,8 +1033,8 @@ class AsyncMarket:
                 time_zone=time_zone,
                 limit=limit,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncMarketWithRawResponse:

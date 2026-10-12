@@ -10,6 +10,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.get_futures_lead_trader_status_trade_error import (
     GetFuturesLeadTraderStatusTradeErrorBody,
@@ -52,9 +53,11 @@ class CopyTrading:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_futures_lead_trader_status_trade(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_futures_lead_trader_status_trade(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_futures_lead_trading_symbol_whitelist_user_data(
         self,
@@ -80,9 +83,11 @@ class CopyTrading:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_futures_lead_trading_symbol_whitelist_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_futures_lead_trading_symbol_whitelist_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> CopyTradingWithRawResponse:
@@ -117,11 +122,11 @@ class AsyncCopyTrading:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_futures_lead_trader_status_trade(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_futures_lead_trading_symbol_whitelist_user_data(
         self,
@@ -147,11 +152,11 @@ class AsyncCopyTrading:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_futures_lead_trading_symbol_whitelist_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncCopyTradingWithRawResponse:

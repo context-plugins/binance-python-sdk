@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.change_fixed_activity_position_to_daily_position_user_data_error import (
     ChangeFixedActivityPositionToDailyPositionUserDataErrorBody,
@@ -73,15 +74,17 @@ class Savings:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.change_fixed_activity_position_to_daily_position_user_data(
-            project_id,
-            lot,
-            timestamp,
-            signature,
-            position_id=position_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.change_fixed_activity_position_to_daily_position_user_data(
+                project_id,
+                lot,
+                timestamp,
+                signature,
+                position_id=position_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_fixed_activity_project_list_user_data(
         self,
@@ -119,19 +122,21 @@ class Savings:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_fixed_activity_project_list_user_data(
-            type_,
-            timestamp,
-            signature,
-            asset=asset,
-            status=status,
-            is_sort_asc=is_sort_asc,
-            sort_by=sort_by,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_fixed_activity_project_list_user_data(
+                type_,
+                timestamp,
+                signature,
+                asset=asset,
+                status=status,
+                is_sort_asc=is_sort_asc,
+                sort_by=sort_by,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_fixed_activity_project_position_user_data(
         self,
@@ -161,15 +166,17 @@ class Savings:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_fixed_activity_project_position_user_data(
-            asset,
-            timestamp,
-            signature,
-            project_id=project_id,
-            status=status,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_fixed_activity_project_position_user_data(
+                asset,
+                timestamp,
+                signature,
+                project_id=project_id,
+                status=status,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def purchase_fixed_activity_project_user_data(
         self,
@@ -197,9 +204,11 @@ class Savings:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.purchase_fixed_activity_project_user_data(
-            project_id, lot, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.purchase_fixed_activity_project_user_data(
+                project_id, lot, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> SavingsWithRawResponse:
@@ -240,7 +249,7 @@ class AsyncSavings:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.change_fixed_activity_position_to_daily_position_user_data(
                 project_id,
                 lot,
@@ -249,8 +258,8 @@ class AsyncSavings:
                 position_id=position_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_fixed_activity_project_list_user_data(
         self,
@@ -288,7 +297,7 @@ class AsyncSavings:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_fixed_activity_project_list_user_data(
                 type_,
                 timestamp,
@@ -301,8 +310,8 @@ class AsyncSavings:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_fixed_activity_project_position_user_data(
         self,
@@ -332,7 +341,7 @@ class AsyncSavings:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_fixed_activity_project_position_user_data(
                 asset,
                 timestamp,
@@ -341,8 +350,8 @@ class AsyncSavings:
                 status=status,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def purchase_fixed_activity_project_user_data(
         self,
@@ -370,11 +379,11 @@ class AsyncSavings:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.purchase_fixed_activity_project_user_data(
                 project_id, lot, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncSavingsWithRawResponse:

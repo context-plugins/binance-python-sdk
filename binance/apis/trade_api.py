@@ -13,6 +13,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.account_information_user_data_error import (
     AccountInformationUserDataErrorBody,
@@ -138,9 +139,11 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.account_information_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.account_information_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def account_trade_list_user_data(
         self,
@@ -197,18 +200,20 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.account_trade_list_user_data(
-            symbol,
-            timestamp,
-            signature,
-            order_id=order_id,
-            start_time=start_time,
-            end_time=end_time,
-            from_id=from_id,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.account_trade_list_user_data(
+                symbol,
+                timestamp,
+                signature,
+                order_id=order_id,
+                start_time=start_time,
+                end_time=end_time,
+                from_id=from_id,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def all_orders_user_data(
         self,
@@ -249,17 +254,19 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.all_orders_user_data(
-            symbol,
-            timestamp,
-            signature,
-            order_id=order_id,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.all_orders_user_data(
+                symbol,
+                timestamp,
+                signature,
+                order_id=order_id,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def cancel_oco_trade(
         self,
@@ -295,16 +302,18 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.cancel_oco_trade(
-            symbol,
-            timestamp,
-            signature,
-            order_list_id=order_list_id,
-            list_client_order_id=list_client_order_id,
-            new_client_order_id=new_client_order_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.cancel_oco_trade(
+                symbol,
+                timestamp,
+                signature,
+                order_list_id=order_list_id,
+                list_client_order_id=list_client_order_id,
+                new_client_order_id=new_client_order_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def cancel_order_trade(
         self,
@@ -342,17 +351,19 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.cancel_order_trade(
-            symbol,
-            timestamp,
-            signature,
-            order_id=order_id,
-            orig_client_order_id=orig_client_order_id,
-            new_client_order_id=new_client_order_id,
-            cancel_restrictions=cancel_restrictions,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.cancel_order_trade(
+                symbol,
+                timestamp,
+                signature,
+                order_id=order_id,
+                orig_client_order_id=orig_client_order_id,
+                new_client_order_id=new_client_order_id,
+                cancel_restrictions=cancel_restrictions,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def cancel_all_open_orders_on_a_symbol_trade(
         self,
@@ -380,9 +391,11 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.cancel_all_open_orders_on_a_symbol_trade(
-            symbol, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.cancel_all_open_orders_on_a_symbol_trade(
+                symbol, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def cancel_an_existing_order_and_send_a_new_order_trade(
         self,
@@ -458,32 +471,34 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.cancel_an_existing_order_and_send_a_new_order_trade(
-            symbol,
-            side,
-            type_,
-            cancel_replace_mode,
-            timestamp,
-            signature,
-            cancel_restrictions=cancel_restrictions,
-            time_in_force=time_in_force,
-            quantity=quantity,
-            quote_order_qty=quote_order_qty,
-            price=price,
-            cancel_new_client_order_id=cancel_new_client_order_id,
-            cancel_orig_client_order_id=cancel_orig_client_order_id,
-            cancel_order_id=cancel_order_id,
-            new_client_order_id=new_client_order_id,
-            strategy_id=strategy_id,
-            strategy_type=strategy_type,
-            stop_price=stop_price,
-            trailing_delta=trailing_delta,
-            iceberg_qty=iceberg_qty,
-            new_order_resp_type=new_order_resp_type,
-            self_trade_prevention_mode=self_trade_prevention_mode,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.cancel_an_existing_order_and_send_a_new_order_trade(
+                symbol,
+                side,
+                type_,
+                cancel_replace_mode,
+                timestamp,
+                signature,
+                cancel_restrictions=cancel_restrictions,
+                time_in_force=time_in_force,
+                quantity=quantity,
+                quote_order_qty=quote_order_qty,
+                price=price,
+                cancel_new_client_order_id=cancel_new_client_order_id,
+                cancel_orig_client_order_id=cancel_orig_client_order_id,
+                cancel_order_id=cancel_order_id,
+                new_client_order_id=new_client_order_id,
+                strategy_id=strategy_id,
+                strategy_type=strategy_type,
+                stop_price=stop_price,
+                trailing_delta=trailing_delta,
+                iceberg_qty=iceberg_qty,
+                new_order_resp_type=new_order_resp_type,
+                self_trade_prevention_mode=self_trade_prevention_mode,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def current_open_orders_user_data(
         self,
@@ -513,9 +528,11 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.current_open_orders_user_data(
-            timestamp, signature, symbol=symbol, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.current_open_orders_user_data(
+                timestamp, signature, symbol=symbol, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def new_order_trade(
         self,
@@ -593,27 +610,29 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.new_order_trade(
-            symbol,
-            side,
-            type_,
-            timestamp,
-            signature,
-            time_in_force=time_in_force,
-            quantity=quantity,
-            quote_order_qty=quote_order_qty,
-            price=price,
-            new_client_order_id=new_client_order_id,
-            strategy_id=strategy_id,
-            strategy_type=strategy_type,
-            stop_price=stop_price,
-            trailing_delta=trailing_delta,
-            iceberg_qty=iceberg_qty,
-            new_order_resp_type=new_order_resp_type,
-            self_trade_prevention_mode=self_trade_prevention_mode,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.new_order_trade(
+                symbol,
+                side,
+                type_,
+                timestamp,
+                signature,
+                time_in_force=time_in_force,
+                quantity=quantity,
+                quote_order_qty=quote_order_qty,
+                price=price,
+                new_client_order_id=new_client_order_id,
+                strategy_id=strategy_id,
+                strategy_type=strategy_type,
+                stop_price=stop_price,
+                trailing_delta=trailing_delta,
+                iceberg_qty=iceberg_qty,
+                new_order_resp_type=new_order_resp_type,
+                self_trade_prevention_mode=self_trade_prevention_mode,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def new_order_list_oto_trade(
         self,
@@ -706,35 +725,37 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.new_order_list_oto_trade(
-            symbol,
-            working_type,
-            working_side,
-            working_price,
-            working_quantity,
-            working_iceberg_qty,
-            pending_type,
-            pending_side,
-            pending_quantity,
-            timestamp,
-            signature,
-            list_client_order_id=list_client_order_id,
-            new_order_resp_type=new_order_resp_type,
-            self_trade_prevention_mode=self_trade_prevention_mode,
-            working_client_order_id=working_client_order_id,
-            working_time_in_force=working_time_in_force,
-            working_strategy_id=working_strategy_id,
-            working_strategy_type=working_strategy_type,
-            pending_client_order_id=pending_client_order_id,
-            pending_price=pending_price,
-            pending_stop_price=pending_stop_price,
-            pending_trailing_delta=pending_trailing_delta,
-            pending_iceberg_qty=pending_iceberg_qty,
-            pending_time_in_force=pending_time_in_force,
-            pending_strategy_id=pending_strategy_id,
-            pending_strategy_type=pending_strategy_type,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.new_order_list_oto_trade(
+                symbol,
+                working_type,
+                working_side,
+                working_price,
+                working_quantity,
+                working_iceberg_qty,
+                pending_type,
+                pending_side,
+                pending_quantity,
+                timestamp,
+                signature,
+                list_client_order_id=list_client_order_id,
+                new_order_resp_type=new_order_resp_type,
+                self_trade_prevention_mode=self_trade_prevention_mode,
+                working_client_order_id=working_client_order_id,
+                working_time_in_force=working_time_in_force,
+                working_strategy_id=working_strategy_id,
+                working_strategy_type=working_strategy_type,
+                pending_client_order_id=pending_client_order_id,
+                pending_price=pending_price,
+                pending_stop_price=pending_stop_price,
+                pending_trailing_delta=pending_trailing_delta,
+                pending_iceberg_qty=pending_iceberg_qty,
+                pending_time_in_force=pending_time_in_force,
+                pending_strategy_id=pending_strategy_id,
+                pending_strategy_type=pending_strategy_type,
+                request_options=request_options,
+            ),
+        )
 
     def new_order_list_otoco_trade(
         self,
@@ -847,45 +868,47 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.new_order_list_otoco_trade(
-            symbol,
-            working_type,
-            working_side,
-            working_price,
-            working_quantity,
-            working_iceberg_qty,
-            pending_side,
-            pending_quantity,
-            pending_above_type,
-            timestamp,
-            signature,
-            list_client_order_id=list_client_order_id,
-            new_order_resp_type=new_order_resp_type,
-            self_trade_prevention_mode=self_trade_prevention_mode,
-            working_client_order_id=working_client_order_id,
-            working_time_in_force=working_time_in_force,
-            working_strategy_id=working_strategy_id,
-            working_strategy_type=working_strategy_type,
-            pending_above_client_order_id=pending_above_client_order_id,
-            pending_above_price=pending_above_price,
-            pending_above_stop_price=pending_above_stop_price,
-            pending_above_trailing_delta=pending_above_trailing_delta,
-            pending_above_iceberg_qty=pending_above_iceberg_qty,
-            pending_above_time_in_force=pending_above_time_in_force,
-            pending_above_strategy_id=pending_above_strategy_id,
-            pending_above_strategy_type=pending_above_strategy_type,
-            pending_below_type=pending_below_type,
-            pending_below_client_order_id=pending_below_client_order_id,
-            pending_below_price=pending_below_price,
-            pending_below_stop_price=pending_below_stop_price,
-            pending_below_trailing_delta=pending_below_trailing_delta,
-            pending_below_iceberg_qty=pending_below_iceberg_qty,
-            pending_below_time_in_force=pending_below_time_in_force,
-            pending_below_strategy_id=pending_below_strategy_id,
-            pending_below_strategy_type=pending_below_strategy_type,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.new_order_list_otoco_trade(
+                symbol,
+                working_type,
+                working_side,
+                working_price,
+                working_quantity,
+                working_iceberg_qty,
+                pending_side,
+                pending_quantity,
+                pending_above_type,
+                timestamp,
+                signature,
+                list_client_order_id=list_client_order_id,
+                new_order_resp_type=new_order_resp_type,
+                self_trade_prevention_mode=self_trade_prevention_mode,
+                working_client_order_id=working_client_order_id,
+                working_time_in_force=working_time_in_force,
+                working_strategy_id=working_strategy_id,
+                working_strategy_type=working_strategy_type,
+                pending_above_client_order_id=pending_above_client_order_id,
+                pending_above_price=pending_above_price,
+                pending_above_stop_price=pending_above_stop_price,
+                pending_above_trailing_delta=pending_above_trailing_delta,
+                pending_above_iceberg_qty=pending_above_iceberg_qty,
+                pending_above_time_in_force=pending_above_time_in_force,
+                pending_above_strategy_id=pending_above_strategy_id,
+                pending_above_strategy_type=pending_above_strategy_type,
+                pending_below_type=pending_below_type,
+                pending_below_client_order_id=pending_below_client_order_id,
+                pending_below_price=pending_below_price,
+                pending_below_stop_price=pending_below_stop_price,
+                pending_below_trailing_delta=pending_below_trailing_delta,
+                pending_below_iceberg_qty=pending_below_iceberg_qty,
+                pending_below_time_in_force=pending_below_time_in_force,
+                pending_below_strategy_id=pending_below_strategy_id,
+                pending_below_strategy_type=pending_below_strategy_type,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def new_order_list_oco_trade(
         self,
@@ -980,36 +1003,38 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.new_order_list_oco_trade(
-            symbol,
-            side,
-            quantity,
-            above_type,
-            below_type,
-            timestamp,
-            signature,
-            list_client_order_id=list_client_order_id,
-            above_client_order_id=above_client_order_id,
-            above_iceberg_qty=above_iceberg_qty,
-            above_price=above_price,
-            above_stop_price=above_stop_price,
-            above_trailing_delta=above_trailing_delta,
-            above_time_in_force=above_time_in_force,
-            above_strategy_id=above_strategy_id,
-            above_strategy_type=above_strategy_type,
-            below_client_order_id=below_client_order_id,
-            below_iceberg_qty=below_iceberg_qty,
-            below_price=below_price,
-            below_stop_price=below_stop_price,
-            below_trailing_delta=below_trailing_delta,
-            below_time_in_force=below_time_in_force,
-            below_strategy_id=below_strategy_id,
-            below_strategy_type=below_strategy_type,
-            new_order_resp_type=new_order_resp_type,
-            self_trade_prevention_mode=self_trade_prevention_mode,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.new_order_list_oco_trade(
+                symbol,
+                side,
+                quantity,
+                above_type,
+                below_type,
+                timestamp,
+                signature,
+                list_client_order_id=list_client_order_id,
+                above_client_order_id=above_client_order_id,
+                above_iceberg_qty=above_iceberg_qty,
+                above_price=above_price,
+                above_stop_price=above_stop_price,
+                above_trailing_delta=above_trailing_delta,
+                above_time_in_force=above_time_in_force,
+                above_strategy_id=above_strategy_id,
+                above_strategy_type=above_strategy_type,
+                below_client_order_id=below_client_order_id,
+                below_iceberg_qty=below_iceberg_qty,
+                below_price=below_price,
+                below_stop_price=below_stop_price,
+                below_trailing_delta=below_trailing_delta,
+                below_time_in_force=below_time_in_force,
+                below_strategy_id=below_strategy_id,
+                below_strategy_type=below_strategy_type,
+                new_order_resp_type=new_order_resp_type,
+                self_trade_prevention_mode=self_trade_prevention_mode,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def new_order_using_sor_trade(
         self,
@@ -1059,24 +1084,26 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.new_order_using_sor_trade(
-            symbol,
-            side,
-            type_,
-            quantity,
-            timestamp,
-            signature,
-            time_in_force=time_in_force,
-            price=price,
-            new_client_order_id=new_client_order_id,
-            strategy_id=strategy_id,
-            strategy_type=strategy_type,
-            iceberg_qty=iceberg_qty,
-            new_order_resp_type=new_order_resp_type,
-            self_trade_prevention_mode=self_trade_prevention_mode,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.new_order_using_sor_trade(
+                symbol,
+                side,
+                type_,
+                quantity,
+                timestamp,
+                signature,
+                time_in_force=time_in_force,
+                price=price,
+                new_client_order_id=new_client_order_id,
+                strategy_id=strategy_id,
+                strategy_type=strategy_type,
+                iceberg_qty=iceberg_qty,
+                new_order_resp_type=new_order_resp_type,
+                self_trade_prevention_mode=self_trade_prevention_mode,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_allocations_user_data(
         self,
@@ -1122,18 +1149,20 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_allocations_user_data(
-            symbol,
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            from_allocation_id=from_allocation_id,
-            limit=limit,
-            order_id=order_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_allocations_user_data(
+                symbol,
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                from_allocation_id=from_allocation_id,
+                limit=limit,
+                order_id=order_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_commission_rates_user_data(
         self, symbol: str, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None
@@ -1154,9 +1183,11 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_commission_rates_user_data(
-            symbol, timestamp, signature, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_commission_rates_user_data(
+                symbol, timestamp, signature, request_options=request_options
+            ),
+        )
 
     def query_current_order_count_usage_trade(
         self,
@@ -1182,9 +1213,11 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_current_order_count_usage_trade(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_current_order_count_usage_trade(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_oco_user_data(
         self,
@@ -1214,14 +1247,16 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_oco_user_data(
-            timestamp,
-            signature,
-            order_list_id=order_list_id,
-            orig_client_order_id=orig_client_order_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_oco_user_data(
+                timestamp,
+                signature,
+                order_list_id=order_list_id,
+                orig_client_order_id=orig_client_order_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_open_oco_user_data(
         self,
@@ -1245,9 +1280,11 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_open_oco_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_open_oco_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_order_user_data(
         self,
@@ -1283,15 +1320,17 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_order_user_data(
-            symbol,
-            timestamp,
-            signature,
-            order_id=order_id,
-            orig_client_order_id=orig_client_order_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_order_user_data(
+                symbol,
+                timestamp,
+                signature,
+                order_id=order_id,
+                orig_client_order_id=orig_client_order_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_prevented_matches(
         self,
@@ -1339,17 +1378,19 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_prevented_matches(
-            symbol,
-            timestamp,
-            signature,
-            prevented_match_id=prevented_match_id,
-            order_id=order_id,
-            from_prevented_match_id=from_prevented_match_id,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_prevented_matches(
+                symbol,
+                timestamp,
+                signature,
+                prevented_match_id=prevented_match_id,
+                order_id=order_id,
+                from_prevented_match_id=from_prevented_match_id,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_all_oco_user_data(
         self,
@@ -1383,16 +1424,18 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_all_oco_user_data(
-            timestamp,
-            signature,
-            from_id=from_id,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_all_oco_user_data(
+                timestamp,
+                signature,
+                from_id=from_id,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def test_new_order_trade(
         self,
@@ -1452,27 +1495,29 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.test_new_order_trade(
-            symbol,
-            side,
-            type_,
-            timestamp,
-            signature,
-            time_in_force=time_in_force,
-            quantity=quantity,
-            quote_order_qty=quote_order_qty,
-            price=price,
-            new_client_order_id=new_client_order_id,
-            strategy_id=strategy_id,
-            strategy_type=strategy_type,
-            stop_price=stop_price,
-            trailing_delta=trailing_delta,
-            iceberg_qty=iceberg_qty,
-            new_order_resp_type=new_order_resp_type,
-            recv_window=recv_window,
-            compute_commission_rates=compute_commission_rates,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.test_new_order_trade(
+                symbol,
+                side,
+                type_,
+                timestamp,
+                signature,
+                time_in_force=time_in_force,
+                quantity=quantity,
+                quote_order_qty=quote_order_qty,
+                price=price,
+                new_client_order_id=new_client_order_id,
+                strategy_id=strategy_id,
+                strategy_type=strategy_type,
+                stop_price=stop_price,
+                trailing_delta=trailing_delta,
+                iceberg_qty=iceberg_qty,
+                new_order_resp_type=new_order_resp_type,
+                recv_window=recv_window,
+                compute_commission_rates=compute_commission_rates,
+                request_options=request_options,
+            ),
+        )
 
     def test_new_order_using_sor_trade(
         self,
@@ -1529,25 +1574,27 @@ class TradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.test_new_order_using_sor_trade(
-            symbol,
-            side,
-            type_,
-            quantity,
-            timestamp,
-            signature,
-            time_in_force=time_in_force,
-            price=price,
-            new_client_order_id=new_client_order_id,
-            strategy_id=strategy_id,
-            strategy_type=strategy_type,
-            iceberg_qty=iceberg_qty,
-            new_order_resp_type=new_order_resp_type,
-            self_trade_prevention_mode=self_trade_prevention_mode,
-            compute_commission_rates=compute_commission_rates,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.test_new_order_using_sor_trade(
+                symbol,
+                side,
+                type_,
+                quantity,
+                timestamp,
+                signature,
+                time_in_force=time_in_force,
+                price=price,
+                new_client_order_id=new_client_order_id,
+                strategy_id=strategy_id,
+                strategy_type=strategy_type,
+                iceberg_qty=iceberg_qty,
+                new_order_resp_type=new_order_resp_type,
+                self_trade_prevention_mode=self_trade_prevention_mode,
+                compute_commission_rates=compute_commission_rates,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TradeApiWithRawResponse:
@@ -1582,11 +1629,11 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.account_information_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def account_trade_list_user_data(
         self,
@@ -1643,7 +1690,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.account_trade_list_user_data(
                 symbol,
                 timestamp,
@@ -1655,8 +1702,8 @@ class AsyncTradeApi:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def all_orders_user_data(
         self,
@@ -1697,7 +1744,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.all_orders_user_data(
                 symbol,
                 timestamp,
@@ -1708,8 +1755,8 @@ class AsyncTradeApi:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def cancel_oco_trade(
         self,
@@ -1745,7 +1792,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.cancel_oco_trade(
                 symbol,
                 timestamp,
@@ -1755,8 +1802,8 @@ class AsyncTradeApi:
                 new_client_order_id=new_client_order_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def cancel_order_trade(
         self,
@@ -1794,7 +1841,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.cancel_order_trade(
                 symbol,
                 timestamp,
@@ -1805,8 +1852,8 @@ class AsyncTradeApi:
                 cancel_restrictions=cancel_restrictions,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def cancel_all_open_orders_on_a_symbol_trade(
         self,
@@ -1834,11 +1881,11 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.cancel_all_open_orders_on_a_symbol_trade(
                 symbol, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def cancel_an_existing_order_and_send_a_new_order_trade(
         self,
@@ -1914,7 +1961,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.cancel_an_existing_order_and_send_a_new_order_trade(
                 symbol,
                 side,
@@ -1940,8 +1987,8 @@ class AsyncTradeApi:
                 self_trade_prevention_mode=self_trade_prevention_mode,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def current_open_orders_user_data(
         self,
@@ -1971,11 +2018,11 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.current_open_orders_user_data(
                 timestamp, signature, symbol=symbol, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def new_order_trade(
         self,
@@ -2053,7 +2100,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.new_order_trade(
                 symbol,
                 side,
@@ -2074,8 +2121,8 @@ class AsyncTradeApi:
                 self_trade_prevention_mode=self_trade_prevention_mode,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def new_order_list_oto_trade(
         self,
@@ -2168,7 +2215,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.new_order_list_oto_trade(
                 symbol,
                 working_type,
@@ -2197,8 +2244,8 @@ class AsyncTradeApi:
                 pending_strategy_id=pending_strategy_id,
                 pending_strategy_type=pending_strategy_type,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def new_order_list_otoco_trade(
         self,
@@ -2311,7 +2358,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.new_order_list_otoco_trade(
                 symbol,
                 working_type,
@@ -2350,8 +2397,8 @@ class AsyncTradeApi:
                 pending_below_strategy_type=pending_below_strategy_type,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def new_order_list_oco_trade(
         self,
@@ -2446,7 +2493,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.new_order_list_oco_trade(
                 symbol,
                 side,
@@ -2476,8 +2523,8 @@ class AsyncTradeApi:
                 self_trade_prevention_mode=self_trade_prevention_mode,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def new_order_using_sor_trade(
         self,
@@ -2527,7 +2574,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.new_order_using_sor_trade(
                 symbol,
                 side,
@@ -2545,8 +2592,8 @@ class AsyncTradeApi:
                 self_trade_prevention_mode=self_trade_prevention_mode,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_allocations_user_data(
         self,
@@ -2592,7 +2639,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_allocations_user_data(
                 symbol,
                 timestamp,
@@ -2604,8 +2651,8 @@ class AsyncTradeApi:
                 order_id=order_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_commission_rates_user_data(
         self, symbol: str, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None
@@ -2626,11 +2673,11 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_commission_rates_user_data(
                 symbol, timestamp, signature, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_current_order_count_usage_trade(
         self,
@@ -2656,11 +2703,11 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_current_order_count_usage_trade(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_oco_user_data(
         self,
@@ -2690,7 +2737,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_oco_user_data(
                 timestamp,
                 signature,
@@ -2698,8 +2745,8 @@ class AsyncTradeApi:
                 orig_client_order_id=orig_client_order_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_open_oco_user_data(
         self,
@@ -2723,11 +2770,11 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_open_oco_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_order_user_data(
         self,
@@ -2763,7 +2810,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_order_user_data(
                 symbol,
                 timestamp,
@@ -2772,8 +2819,8 @@ class AsyncTradeApi:
                 orig_client_order_id=orig_client_order_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_prevented_matches(
         self,
@@ -2821,7 +2868,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_prevented_matches(
                 symbol,
                 timestamp,
@@ -2832,8 +2879,8 @@ class AsyncTradeApi:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_all_oco_user_data(
         self,
@@ -2867,7 +2914,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_all_oco_user_data(
                 timestamp,
                 signature,
@@ -2877,8 +2924,8 @@ class AsyncTradeApi:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def test_new_order_trade(
         self,
@@ -2938,7 +2985,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.test_new_order_trade(
                 symbol,
                 side,
@@ -2959,8 +3006,8 @@ class AsyncTradeApi:
                 recv_window=recv_window,
                 compute_commission_rates=compute_commission_rates,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def test_new_order_using_sor_trade(
         self,
@@ -3017,7 +3064,7 @@ class AsyncTradeApi:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.test_new_order_using_sor_trade(
                 symbol,
                 side,
@@ -3036,8 +3083,8 @@ class AsyncTradeApi:
                 compute_commission_rates=compute_commission_rates,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTradeApiWithRawResponse:

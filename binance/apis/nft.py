@@ -10,6 +10,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.get_nft_asset_user_data_error import GetNftAssetUserDataErrorBody, get_nft_asset_user_data_error_mapper
 from ..errors.get_nft_deposit_history_user_data_error import (
@@ -61,9 +62,11 @@ class Nft:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_nft_asset_user_data(
-            timestamp, signature, limit=limit, page=page, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_nft_asset_user_data(
+                timestamp, signature, limit=limit, page=page, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_nft_deposit_history_user_data(
         self,
@@ -98,16 +101,18 @@ class Nft:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_nft_deposit_history_user_data(
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            page=page,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_nft_deposit_history_user_data(
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                page=page,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_nft_transaction_history_user_data(
         self,
@@ -144,17 +149,19 @@ class Nft:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_nft_transaction_history_user_data(
-            order_type,
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            page=page,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_nft_transaction_history_user_data(
+                order_type,
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                page=page,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_nft_withdraw_history_user_data(
         self,
@@ -189,16 +196,18 @@ class Nft:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_nft_withdraw_history_user_data(
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            limit=limit,
-            page=page,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_nft_withdraw_history_user_data(
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                limit=limit,
+                page=page,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NftWithRawResponse:
@@ -235,11 +244,11 @@ class AsyncNft:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_nft_asset_user_data(
                 timestamp, signature, limit=limit, page=page, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_nft_deposit_history_user_data(
         self,
@@ -274,7 +283,7 @@ class AsyncNft:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_nft_deposit_history_user_data(
                 timestamp,
                 signature,
@@ -284,8 +293,8 @@ class AsyncNft:
                 page=page,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_nft_transaction_history_user_data(
         self,
@@ -322,7 +331,7 @@ class AsyncNft:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_nft_transaction_history_user_data(
                 order_type,
                 timestamp,
@@ -333,8 +342,8 @@ class AsyncNft:
                 page=page,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_nft_withdraw_history_user_data(
         self,
@@ -369,7 +378,7 @@ class AsyncNft:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_nft_withdraw_history_user_data(
                 timestamp,
                 signature,
@@ -379,8 +388,8 @@ class AsyncNft:
                 page=page,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNftWithRawResponse:

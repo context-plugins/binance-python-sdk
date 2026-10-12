@@ -10,6 +10,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.get_spot_rebate_history_records_user_data_error import (
     GetSpotRebateHistoryRecordsUserDataErrorBody,
@@ -55,15 +56,17 @@ class Rebate:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_spot_rebate_history_records_user_data(
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            page=page,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_spot_rebate_history_records_user_data(
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                page=page,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> RebateWithRawResponse:
@@ -106,7 +109,7 @@ class AsyncRebate:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_spot_rebate_history_records_user_data(
                 timestamp,
                 signature,
@@ -115,8 +118,8 @@ class AsyncRebate:
                 page=page,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncRebateWithRawResponse:

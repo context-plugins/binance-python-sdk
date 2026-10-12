@@ -10,6 +10,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.fiat_deposit_withdraw_history_user_data_error import (
     FiatDepositWithdrawHistoryUserDataErrorBody,
@@ -62,17 +63,19 @@ class Fiat:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.fiat_deposit_withdraw_history_user_data(
-            transaction_type,
-            timestamp,
-            signature,
-            begin_time=begin_time,
-            end_time=end_time,
-            page=page,
-            rows=rows,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fiat_deposit_withdraw_history_user_data(
+                transaction_type,
+                timestamp,
+                signature,
+                begin_time=begin_time,
+                end_time=end_time,
+                page=page,
+                rows=rows,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def fiat_payments_history_user_data(
         self,
@@ -108,17 +111,19 @@ class Fiat:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.fiat_payments_history_user_data(
-            transaction_type,
-            timestamp,
-            signature,
-            begin_time=begin_time,
-            end_time=end_time,
-            page=page,
-            rows=rows,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fiat_payments_history_user_data(
+                transaction_type,
+                timestamp,
+                signature,
+                begin_time=begin_time,
+                end_time=end_time,
+                page=page,
+                rows=rows,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> FiatWithRawResponse:
@@ -163,7 +168,7 @@ class AsyncFiat:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fiat_deposit_withdraw_history_user_data(
                 transaction_type,
                 timestamp,
@@ -174,8 +179,8 @@ class AsyncFiat:
                 rows=rows,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fiat_payments_history_user_data(
         self,
@@ -211,7 +216,7 @@ class AsyncFiat:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fiat_payments_history_user_data(
                 transaction_type,
                 timestamp,
@@ -222,8 +227,8 @@ class AsyncFiat:
                 rows=rows,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncFiatWithRawResponse:

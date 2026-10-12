@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.check_locked_value_of_vip_collateral_account_user_data_error import (
     CheckLockedValueOfVipCollateralAccountUserDataErrorBody,
@@ -90,14 +91,16 @@ class VipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.check_locked_value_of_vip_collateral_account_user_data(
-            timestamp,
-            signature,
-            order_id=order_id,
-            collateral_account_id=collateral_account_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.check_locked_value_of_vip_collateral_account_user_data(
+                timestamp,
+                signature,
+                order_id=order_id,
+                collateral_account_id=collateral_account_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_borrow_interest_rate_user_data(
         self,
@@ -125,9 +128,11 @@ class VipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_borrow_interest_rate_user_data(
-            timestamp, signature, loan_coin=loan_coin, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_borrow_interest_rate_user_data(
+                timestamp, signature, loan_coin=loan_coin, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_collateral_asset_data_user_data(
         self,
@@ -155,13 +160,15 @@ class VipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_collateral_asset_data_user_data(
-            timestamp,
-            signature,
-            collateral_coin=collateral_coin,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_collateral_asset_data_user_data(
+                timestamp,
+                signature,
+                collateral_coin=collateral_coin,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_loanable_assets_data(
         self,
@@ -191,14 +198,16 @@ class VipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_loanable_assets_data(
-            timestamp,
-            signature,
-            loan_coin=loan_coin,
-            vip_level=vip_level,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_loanable_assets_data(
+                timestamp,
+                signature,
+                loan_coin=loan_coin,
+                vip_level=vip_level,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_vip_loan_ongoing_orders_user_data(
         self,
@@ -236,18 +245,20 @@ class VipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_vip_loan_ongoing_orders_user_data(
-            timestamp,
-            signature,
-            order_id=order_id,
-            collateral_account_id=collateral_account_id,
-            loan_coin=loan_coin,
-            collateral_coin=collateral_coin,
-            current=current,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_vip_loan_ongoing_orders_user_data(
+                timestamp,
+                signature,
+                order_id=order_id,
+                collateral_account_id=collateral_account_id,
+                loan_coin=loan_coin,
+                collateral_coin=collateral_coin,
+                current=current,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_vip_loan_repayment_history_user_data(
         self,
@@ -285,18 +296,20 @@ class VipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_vip_loan_repayment_history_user_data(
-            timestamp,
-            signature,
-            order_id=order_id,
-            loan_coin=loan_coin,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            limit=limit,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_vip_loan_repayment_history_user_data(
+                timestamp,
+                signature,
+                order_id=order_id,
+                loan_coin=loan_coin,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_application_status_user_data(
         self,
@@ -326,9 +339,16 @@ class VipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_application_status_user_data(
-            timestamp, signature, current=current, limit=limit, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_application_status_user_data(
+                timestamp,
+                signature,
+                current=current,
+                limit=limit,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def vip_loan_borrow(
         self,
@@ -368,19 +388,21 @@ class VipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.vip_loan_borrow(
-            loan_account_id,
-            loan_amount,
-            collateral_account_id,
-            collateral_coin,
-            is_flexible_rate,
-            timestamp,
-            signature,
-            loan_coin=loan_coin,
-            loan_term=loan_term,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.vip_loan_borrow(
+                loan_account_id,
+                loan_amount,
+                collateral_account_id,
+                collateral_coin,
+                is_flexible_rate,
+                timestamp,
+                signature,
+                loan_coin=loan_coin,
+                loan_term=loan_term,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def vip_loan_renew(
         self,
@@ -410,14 +432,16 @@ class VipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.vip_loan_renew(
-            timestamp,
-            signature,
-            order_id=order_id,
-            loan_term=loan_term,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.vip_loan_renew(
+                timestamp,
+                signature,
+                order_id=order_id,
+                loan_term=loan_term,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def vip_loan_repay_trade(
         self,
@@ -447,9 +471,16 @@ class VipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.vip_loan_repay_trade(
-            amount, timestamp, signature, order_id=order_id, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.vip_loan_repay_trade(
+                amount,
+                timestamp,
+                signature,
+                order_id=order_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> VipLoansWithRawResponse:
@@ -488,7 +519,7 @@ class AsyncVipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.check_locked_value_of_vip_collateral_account_user_data(
                 timestamp,
                 signature,
@@ -496,8 +527,8 @@ class AsyncVipLoans:
                 collateral_account_id=collateral_account_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_borrow_interest_rate_user_data(
         self,
@@ -525,11 +556,11 @@ class AsyncVipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_borrow_interest_rate_user_data(
                 timestamp, signature, loan_coin=loan_coin, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_collateral_asset_data_user_data(
         self,
@@ -557,15 +588,15 @@ class AsyncVipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_collateral_asset_data_user_data(
                 timestamp,
                 signature,
                 collateral_coin=collateral_coin,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_loanable_assets_data(
         self,
@@ -595,7 +626,7 @@ class AsyncVipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_loanable_assets_data(
                 timestamp,
                 signature,
@@ -603,8 +634,8 @@ class AsyncVipLoans:
                 vip_level=vip_level,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_vip_loan_ongoing_orders_user_data(
         self,
@@ -642,7 +673,7 @@ class AsyncVipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_vip_loan_ongoing_orders_user_data(
                 timestamp,
                 signature,
@@ -654,8 +685,8 @@ class AsyncVipLoans:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_vip_loan_repayment_history_user_data(
         self,
@@ -693,7 +724,7 @@ class AsyncVipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_vip_loan_repayment_history_user_data(
                 timestamp,
                 signature,
@@ -705,8 +736,8 @@ class AsyncVipLoans:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_application_status_user_data(
         self,
@@ -736,7 +767,7 @@ class AsyncVipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_application_status_user_data(
                 timestamp,
                 signature,
@@ -744,8 +775,8 @@ class AsyncVipLoans:
                 limit=limit,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def vip_loan_borrow(
         self,
@@ -785,7 +816,7 @@ class AsyncVipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.vip_loan_borrow(
                 loan_account_id,
                 loan_amount,
@@ -798,8 +829,8 @@ class AsyncVipLoans:
                 loan_term=loan_term,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def vip_loan_renew(
         self,
@@ -829,7 +860,7 @@ class AsyncVipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.vip_loan_renew(
                 timestamp,
                 signature,
@@ -837,8 +868,8 @@ class AsyncVipLoans:
                 loan_term=loan_term,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def vip_loan_repay_trade(
         self,
@@ -868,7 +899,7 @@ class AsyncVipLoans:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.vip_loan_repay_trade(
                 amount,
                 timestamp,
@@ -876,8 +907,8 @@ class AsyncVipLoans:
                 order_id=order_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncVipLoansWithRawResponse:

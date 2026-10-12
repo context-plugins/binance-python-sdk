@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.change_auto_compound_status_user_data_error import (
     ChangeAutoCompoundStatusUserDataErrorBody,
@@ -82,14 +83,16 @@ class DualInvestment:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.change_auto_compound_status_user_data(
-            position_id,
-            auto_compound_plan,
-            timestamp,
-            signature,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.change_auto_compound_status_user_data(
+                position_id,
+                auto_compound_plan,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def check_dual_investment_accounts_user_data(
         self,
@@ -115,9 +118,11 @@ class DualInvestment:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.check_dual_investment_accounts_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.check_dual_investment_accounts_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_dual_investment_positions_user_data(
         self,
@@ -152,15 +157,17 @@ class DualInvestment:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_dual_investment_positions_user_data(
-            timestamp,
-            signature,
-            status=status,
-            page_size=page_size,
-            page_index=page_index,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_dual_investment_positions_user_data(
+                timestamp,
+                signature,
+                status=status,
+                page_size=page_size,
+                page_index=page_index,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_dual_investment_product_list_user_data(
         self,
@@ -200,17 +207,19 @@ class DualInvestment:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_dual_investment_product_list_user_data(
-            option_type,
-            exercised_coin,
-            invest_coin,
-            timestamp,
-            signature,
-            page_size=page_size,
-            page_index=page_index,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_dual_investment_product_list_user_data(
+                option_type,
+                exercised_coin,
+                invest_coin,
+                timestamp,
+                signature,
+                page_size=page_size,
+                page_index=page_index,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def subscribe_dual_investment_products_user_data(
         self,
@@ -247,16 +256,18 @@ class DualInvestment:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.subscribe_dual_investment_products_user_data(
-            id_,
-            order_id,
-            deposit_amount,
-            auto_compound_plan,
-            timestamp,
-            signature,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.subscribe_dual_investment_products_user_data(
+                id_,
+                order_id,
+                deposit_amount,
+                auto_compound_plan,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> DualInvestmentWithRawResponse:
@@ -299,7 +310,7 @@ class AsyncDualInvestment:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.change_auto_compound_status_user_data(
                 position_id,
                 auto_compound_plan,
@@ -307,8 +318,8 @@ class AsyncDualInvestment:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def check_dual_investment_accounts_user_data(
         self,
@@ -334,11 +345,11 @@ class AsyncDualInvestment:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.check_dual_investment_accounts_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_dual_investment_positions_user_data(
         self,
@@ -373,7 +384,7 @@ class AsyncDualInvestment:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_dual_investment_positions_user_data(
                 timestamp,
                 signature,
@@ -382,8 +393,8 @@ class AsyncDualInvestment:
                 page_index=page_index,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_dual_investment_product_list_user_data(
         self,
@@ -423,7 +434,7 @@ class AsyncDualInvestment:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_dual_investment_product_list_user_data(
                 option_type,
                 exercised_coin,
@@ -434,8 +445,8 @@ class AsyncDualInvestment:
                 page_index=page_index,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def subscribe_dual_investment_products_user_data(
         self,
@@ -472,7 +483,7 @@ class AsyncDualInvestment:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.subscribe_dual_investment_products_user_data(
                 id_,
                 order_id,
@@ -482,8 +493,8 @@ class AsyncDualInvestment:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncDualInvestmentWithRawResponse:

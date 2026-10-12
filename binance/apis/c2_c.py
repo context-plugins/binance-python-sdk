@@ -10,6 +10,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.get_c2_c_trade_history_user_data_error import (
     GetC2CTradeHistoryUserDataErrorBody,
@@ -61,17 +62,19 @@ class C2C:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_c2_c_trade_history_user_data(
-            trade_type,
-            timestamp,
-            signature,
-            start_timestamp=start_timestamp,
-            end_timestamp=end_timestamp,
-            page=page,
-            rows=rows,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_c2_c_trade_history_user_data(
+                trade_type,
+                timestamp,
+                signature,
+                start_timestamp=start_timestamp,
+                end_timestamp=end_timestamp,
+                page=page,
+                rows=rows,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> C2CWithRawResponse:
@@ -117,7 +120,7 @@ class AsyncC2C:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_c2_c_trade_history_user_data(
                 trade_type,
                 timestamp,
@@ -128,8 +131,8 @@ class AsyncC2C:
                 rows=rows,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncC2CWithRawResponse:

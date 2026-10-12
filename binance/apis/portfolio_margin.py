@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.bnb_transfer_user_data_error import BnbTransferUserDataErrorBody, bnb_transfer_user_data_error_mapper
 from ..errors.change_auto_repay_futures_status_user_data_error import (
@@ -118,9 +119,11 @@ class PortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.bnb_transfer_user_data(
-            transfer_side, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.bnb_transfer_user_data(
+                transfer_side, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def change_auto_repay_futures_status_user_data(
         self,
@@ -148,9 +151,11 @@ class PortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.change_auto_repay_futures_status_user_data(
-            auto_repay, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.change_auto_repay_futures_status_user_data(
+                auto_repay, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def fund_auto_collection_user_data(
         self,
@@ -176,9 +181,11 @@ class PortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.fund_auto_collection_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fund_auto_collection_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def fund_collection_by_asset_user_data(
         self,
@@ -206,9 +213,11 @@ class PortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.fund_collection_by_asset_user_data(
-            asset, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fund_collection_by_asset_user_data(
+                asset, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_auto_repay_futures_status_user_data(
         self,
@@ -234,9 +243,11 @@ class PortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_auto_repay_futures_status_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_auto_repay_futures_status_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_portfolio_margin_asset_leverage_user_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -252,9 +263,9 @@ class PortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_portfolio_margin_asset_leverage_user_data(
-            request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_portfolio_margin_asset_leverage_user_data(request_options=request_options)
+        )
 
     def portfolio_margin_account_user_data(
         self,
@@ -280,9 +291,11 @@ class PortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.portfolio_margin_account_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.portfolio_margin_account_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def portfolio_margin_bankruptcy_loan_amount_user_data(
         self,
@@ -308,9 +321,11 @@ class PortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.portfolio_margin_bankruptcy_loan_amount_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.portfolio_margin_bankruptcy_loan_amount_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def portfolio_margin_bankruptcy_loan_repay_user_data(
         self,
@@ -338,9 +353,11 @@ class PortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.portfolio_margin_bankruptcy_loan_repay_user_data(
-            timestamp, signature, from_=from_, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.portfolio_margin_bankruptcy_loan_repay_user_data(
+                timestamp, signature, from_=from_, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def portfolio_margin_collateral_rate_market_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -358,9 +375,9 @@ class PortfolioMargin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.portfolio_margin_collateral_rate_market_data(
-            request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.portfolio_margin_collateral_rate_market_data(request_options=request_options)
+        )
 
     def portfolio_margin_pro_tiered_collateral_rate_user_data(
         self,
@@ -386,9 +403,11 @@ class PortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.portfolio_margin_pro_tiered_collateral_rate_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.portfolio_margin_pro_tiered_collateral_rate_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_classic_portfolio_margin_negative_balance_interest_history_user_data(
         self,
@@ -422,16 +441,18 @@ class PortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_classic_portfolio_margin_negative_balance_interest_history_user_data(
-            asset,
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_classic_portfolio_margin_negative_balance_interest_history_user_data(
+                asset,
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_portfolio_margin_asset_index_price_market_data(
         self, *, asset: str | None = None, request_options: RequestOptionsOrDict | None = None
@@ -452,9 +473,11 @@ class PortfolioMargin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_portfolio_margin_asset_index_price_market_data(
-            asset=asset, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_portfolio_margin_asset_index_price_market_data(
+                asset=asset, request_options=request_options
+            ),
+        )
 
     def repay_futures_negative_balance_user_data(
         self,
@@ -480,9 +503,11 @@ class PortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.repay_futures_negative_balance_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.repay_futures_negative_balance_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> PortfolioMarginWithRawResponse:
@@ -521,11 +546,11 @@ class AsyncPortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.bnb_transfer_user_data(
                 transfer_side, amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def change_auto_repay_futures_status_user_data(
         self,
@@ -553,11 +578,11 @@ class AsyncPortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.change_auto_repay_futures_status_user_data(
                 auto_repay, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fund_auto_collection_user_data(
         self,
@@ -583,11 +608,11 @@ class AsyncPortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fund_auto_collection_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fund_collection_by_asset_user_data(
         self,
@@ -615,11 +640,11 @@ class AsyncPortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fund_collection_by_asset_user_data(
                 asset, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_auto_repay_futures_status_user_data(
         self,
@@ -645,11 +670,11 @@ class AsyncPortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_auto_repay_futures_status_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_portfolio_margin_asset_leverage_user_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -665,9 +690,9 @@ class AsyncPortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_portfolio_margin_asset_leverage_user_data(request_options=request_options)
-        ).unwrap()
+        )
 
     async def portfolio_margin_account_user_data(
         self,
@@ -693,11 +718,11 @@ class AsyncPortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.portfolio_margin_account_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def portfolio_margin_bankruptcy_loan_amount_user_data(
         self,
@@ -723,11 +748,11 @@ class AsyncPortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.portfolio_margin_bankruptcy_loan_amount_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def portfolio_margin_bankruptcy_loan_repay_user_data(
         self,
@@ -755,11 +780,11 @@ class AsyncPortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.portfolio_margin_bankruptcy_loan_repay_user_data(
                 timestamp, signature, from_=from_, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def portfolio_margin_collateral_rate_market_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -777,9 +802,9 @@ class AsyncPortfolioMargin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.portfolio_margin_collateral_rate_market_data(request_options=request_options)
-        ).unwrap()
+        )
 
     async def portfolio_margin_pro_tiered_collateral_rate_user_data(
         self,
@@ -805,11 +830,11 @@ class AsyncPortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.portfolio_margin_pro_tiered_collateral_rate_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_classic_portfolio_margin_negative_balance_interest_history_user_data(
         self,
@@ -843,7 +868,7 @@ class AsyncPortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_classic_portfolio_margin_negative_balance_interest_history_user_data(
                 asset,
                 timestamp,
@@ -853,8 +878,8 @@ class AsyncPortfolioMargin:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_portfolio_margin_asset_index_price_market_data(
         self, *, asset: str | None = None, request_options: RequestOptionsOrDict | None = None
@@ -875,11 +900,11 @@ class AsyncPortfolioMargin:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_portfolio_margin_asset_index_price_market_data(
                 asset=asset, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def repay_futures_negative_balance_user_data(
         self,
@@ -905,11 +930,11 @@ class AsyncPortfolioMargin:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.repay_futures_negative_balance_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncPortfolioMarginWithRawResponse:

@@ -15,6 +15,7 @@ from ..core import (
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..errors.close_a_listen_key_user_stream3_error import (
     CloseAListenKeyUserStream3ErrorBody,
@@ -49,9 +50,11 @@ class IsolatedMarginStream:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.close_a_listen_key_user_stream_3(
-            listen_key=listen_key, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.close_a_listen_key_user_stream_3(
+                listen_key=listen_key, request_options=request_options
+            ),
+        )
 
     def generate_a_listen_key_user_stream(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -71,7 +74,7 @@ class IsolatedMarginStream:
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.generate_a_listen_key_user_stream(request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.generate_a_listen_key_user_stream(request_options=request_options))
 
     def ping_keep_alive_a_listen_key_user_stream(
         self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
@@ -91,9 +94,11 @@ class IsolatedMarginStream:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.ping_keep_alive_a_listen_key_user_stream(
-            listen_key=listen_key, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.ping_keep_alive_a_listen_key_user_stream(
+                listen_key=listen_key, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> IsolatedMarginStreamWithRawResponse:
@@ -121,11 +126,11 @@ class AsyncIsolatedMarginStream:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.close_a_listen_key_user_stream_3(
                 listen_key=listen_key, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def generate_a_listen_key_user_stream(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -145,9 +150,7 @@ class AsyncIsolatedMarginStream:
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.generate_a_listen_key_user_stream(request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.generate_a_listen_key_user_stream(request_options=request_options))
 
     async def ping_keep_alive_a_listen_key_user_stream(
         self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
@@ -167,11 +170,11 @@ class AsyncIsolatedMarginStream:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.ping_keep_alive_a_listen_key_user_stream(
                 listen_key=listen_key, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncIsolatedMarginStreamWithRawResponse:

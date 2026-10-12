@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.cancel_algo_order_error import CancelAlgoOrderErrorBody, cancel_algo_order_error_mapper
 from ..errors.query_current_algo_open_orders_error import (
@@ -66,9 +67,11 @@ class SpotAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.cancel_algo_order(
-            algo_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.cancel_algo_order(
+                algo_id, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_current_algo_open_orders(
         self,
@@ -94,9 +97,11 @@ class SpotAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_current_algo_open_orders(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_current_algo_open_orders(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_historical_algo_orders(
         self,
@@ -134,18 +139,20 @@ class SpotAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_historical_algo_orders(
-            symbol,
-            side,
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            page=page,
-            page_size=page_size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_historical_algo_orders(
+                symbol,
+                side,
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                page=page,
+                page_size=page_size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_sub_orders(
         self,
@@ -177,15 +184,17 @@ class SpotAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_sub_orders(
-            algo_id,
-            timestamp,
-            signature,
-            page=page,
-            page_size=page_size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_sub_orders(
+                algo_id,
+                timestamp,
+                signature,
+                page=page,
+                page_size=page_size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def time_weighted_average_price_twap_new_order(
         self,
@@ -223,18 +232,20 @@ class SpotAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.time_weighted_average_price_twap_new_order(
-            symbol,
-            side,
-            quantity,
-            duration,
-            timestamp,
-            signature,
-            client_algo_id=client_algo_id,
-            limit_price=limit_price,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.time_weighted_average_price_twap_new_order(
+                symbol,
+                side,
+                quantity,
+                duration,
+                timestamp,
+                signature,
+                client_algo_id=client_algo_id,
+                limit_price=limit_price,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> SpotAlgoWithRawResponse:
@@ -271,11 +282,11 @@ class AsyncSpotAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.cancel_algo_order(
                 algo_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_current_algo_open_orders(
         self,
@@ -301,11 +312,11 @@ class AsyncSpotAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_current_algo_open_orders(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_historical_algo_orders(
         self,
@@ -343,7 +354,7 @@ class AsyncSpotAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_historical_algo_orders(
                 symbol,
                 side,
@@ -355,8 +366,8 @@ class AsyncSpotAlgo:
                 page_size=page_size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_sub_orders(
         self,
@@ -388,7 +399,7 @@ class AsyncSpotAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_sub_orders(
                 algo_id,
                 timestamp,
@@ -397,8 +408,8 @@ class AsyncSpotAlgo:
                 page_size=page_size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def time_weighted_average_price_twap_new_order(
         self,
@@ -436,7 +447,7 @@ class AsyncSpotAlgo:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.time_weighted_average_price_twap_new_order(
                 symbol,
                 side,
@@ -448,8 +459,8 @@ class AsyncSpotAlgo:
                 limit_price=limit_price,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncSpotAlgoWithRawResponse:

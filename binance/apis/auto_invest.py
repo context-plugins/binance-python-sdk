@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.change_plan_status_error import ChangePlanStatusErrorBody, change_plan_status_error_mapper
 from ..errors.get_list_of_plans_error import GetListOfPlansErrorBody, get_list_of_plans_error_mapper
@@ -145,9 +146,11 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.change_plan_status(
-            plan_id, status, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.change_plan_status(
+                plan_id, status, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_list_of_plans(
         self,
@@ -175,9 +178,11 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_list_of_plans(
-            plan_type, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_list_of_plans(
+                plan_type, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_target_asset_roi_data_user_data(
         self,
@@ -207,9 +212,16 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_target_asset_roi_data_user_data(
-            target_asset, his_roi_type, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_target_asset_roi_data_user_data(
+                target_asset,
+                his_roi_type,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_target_asset_list_user_data(
         self,
@@ -239,15 +251,17 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_target_asset_list_user_data(
-            timestamp,
-            signature,
-            target_asset=target_asset,
-            size=size,
-            current=current,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_target_asset_list_user_data(
+                timestamp,
+                signature,
+                target_asset=target_asset,
+                size=size,
+                current=current,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def index_linked_plan_rebalance_details_user_data(
         self,
@@ -284,16 +298,18 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.index_linked_plan_rebalance_details_user_data(
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.index_linked_plan_rebalance_details_user_data(
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def index_linked_plan_redemption_trade(
         self,
@@ -325,15 +341,17 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.index_linked_plan_redemption_trade(
-            index_id,
-            redemption_percentage,
-            timestamp,
-            signature,
-            request_id=request_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.index_linked_plan_redemption_trade(
+                index_id,
+                redemption_percentage,
+                timestamp,
+                signature,
+                request_id=request_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def index_linked_plan_redemption_history_user_data(
         self,
@@ -374,18 +392,20 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.index_linked_plan_redemption_history_user_data(
-            request_id,
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            asset=asset,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.index_linked_plan_redemption_history_user_data(
+                request_id,
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                asset=asset,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def investment_plan_adjustment(
         self,
@@ -429,21 +449,23 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.investment_plan_adjustment(
-            plan_id,
-            subscription_amount,
-            subscription_cycle,
-            subscription_start_time,
-            source_asset,
-            timestamp,
-            signature,
-            subscription_start_day=subscription_start_day,
-            subscription_start_weekday=subscription_start_weekday,
-            flexible_allowed_to_use=flexible_allowed_to_use,
-            details=details,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.investment_plan_adjustment(
+                plan_id,
+                subscription_amount,
+                subscription_cycle,
+                subscription_start_time,
+                source_asset,
+                timestamp,
+                signature,
+                subscription_start_day=subscription_start_day,
+                subscription_start_weekday=subscription_start_weekday,
+                flexible_allowed_to_use=flexible_allowed_to_use,
+                details=details,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def investment_plan_creation_user_data(
         self,
@@ -493,24 +515,26 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.investment_plan_creation_user_data(
-            source_type,
-            plan_type,
-            subscription_amount,
-            subscription_cycle,
-            subscription_start_time,
-            source_asset,
-            details,
-            timestamp,
-            signature,
-            request_id=request_id,
-            index_id=index_id,
-            subscription_start_day=subscription_start_day,
-            subscription_start_weekday=subscription_start_weekday,
-            flexible_allowed_to_use=flexible_allowed_to_use,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.investment_plan_creation_user_data(
+                source_type,
+                plan_type,
+                subscription_amount,
+                subscription_cycle,
+                subscription_start_time,
+                source_asset,
+                details,
+                timestamp,
+                signature,
+                request_id=request_id,
+                index_id=index_id,
+                subscription_start_day=subscription_start_day,
+                subscription_start_weekday=subscription_start_weekday,
+                flexible_allowed_to_use=flexible_allowed_to_use,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def one_time_transaction_trade(
         self,
@@ -552,20 +576,22 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.one_time_transaction_trade(
-            source_type,
-            subscription_amount,
-            source_asset,
-            timestamp,
-            signature,
-            request_id=request_id,
-            flexible_allowed_to_use=flexible_allowed_to_use,
-            plan_id=plan_id,
-            index_id=index_id,
-            details=details,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.one_time_transaction_trade(
+                source_type,
+                subscription_amount,
+                source_asset,
+                timestamp,
+                signature,
+                request_id=request_id,
+                flexible_allowed_to_use=flexible_allowed_to_use,
+                plan_id=plan_id,
+                index_id=index_id,
+                details=details,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_index_details_user_data(
         self,
@@ -593,9 +619,11 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_index_details_user_data(
-            index_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_index_details_user_data(
+                index_id, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_index_linked_plan_position_details_user_data(
         self,
@@ -623,9 +651,11 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_index_linked_plan_position_details_user_data(
-            index_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_index_linked_plan_position_details_user_data(
+                index_id, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_one_time_transaction_status_user_data(
         self,
@@ -655,14 +685,16 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_one_time_transaction_status_user_data(
-            transaction_id,
-            timestamp,
-            signature,
-            request_id=request_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_one_time_transaction_status_user_data(
+                transaction_id,
+                timestamp,
+                signature,
+                request_id=request_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_all_source_asset_and_target_asset_user_data(
         self,
@@ -688,9 +720,11 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_all_source_asset_and_target_asset_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_all_source_asset_and_target_asset_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def query_holding_details_of_the_plan(
         self,
@@ -720,14 +754,16 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_holding_details_of_the_plan(
-            timestamp,
-            signature,
-            plan_id=plan_id,
-            request_id=request_id,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_holding_details_of_the_plan(
+                timestamp,
+                signature,
+                plan_id=plan_id,
+                request_id=request_id,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_source_asset_list_user_data(
         self,
@@ -761,16 +797,18 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_source_asset_list_user_data(
-            usage_type,
-            timestamp,
-            signature,
-            target_asset=target_asset,
-            index_id=index_id,
-            flexible_allowed_to_use=flexible_allowed_to_use,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_source_asset_list_user_data(
+                usage_type,
+                timestamp,
+                signature,
+                target_asset=target_asset,
+                index_id=index_id,
+                flexible_allowed_to_use=flexible_allowed_to_use,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def query_subscription_transaction_history(
         self,
@@ -810,19 +848,21 @@ class AutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.query_subscription_transaction_history(
-            timestamp,
-            signature,
-            plan_id=plan_id,
-            start_time=start_time,
-            end_time=end_time,
-            target_asset=target_asset,
-            plan_type=plan_type,
-            size=size,
-            current=current,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.query_subscription_transaction_history(
+                timestamp,
+                signature,
+                plan_id=plan_id,
+                start_time=start_time,
+                end_time=end_time,
+                target_asset=target_asset,
+                plan_type=plan_type,
+                size=size,
+                current=current,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AutoInvestWithRawResponse:
@@ -861,11 +901,11 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.change_plan_status(
                 plan_id, status, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_list_of_plans(
         self,
@@ -893,11 +933,11 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_list_of_plans(
                 plan_type, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_target_asset_roi_data_user_data(
         self,
@@ -927,7 +967,7 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_target_asset_roi_data_user_data(
                 target_asset,
                 his_roi_type,
@@ -935,8 +975,8 @@ class AsyncAutoInvest:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_target_asset_list_user_data(
         self,
@@ -966,7 +1006,7 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_target_asset_list_user_data(
                 timestamp,
                 signature,
@@ -975,8 +1015,8 @@ class AsyncAutoInvest:
                 current=current,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def index_linked_plan_rebalance_details_user_data(
         self,
@@ -1013,7 +1053,7 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.index_linked_plan_rebalance_details_user_data(
                 timestamp,
                 signature,
@@ -1023,8 +1063,8 @@ class AsyncAutoInvest:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def index_linked_plan_redemption_trade(
         self,
@@ -1056,7 +1096,7 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.index_linked_plan_redemption_trade(
                 index_id,
                 redemption_percentage,
@@ -1065,8 +1105,8 @@ class AsyncAutoInvest:
                 request_id=request_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def index_linked_plan_redemption_history_user_data(
         self,
@@ -1107,7 +1147,7 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.index_linked_plan_redemption_history_user_data(
                 request_id,
                 timestamp,
@@ -1119,8 +1159,8 @@ class AsyncAutoInvest:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def investment_plan_adjustment(
         self,
@@ -1164,7 +1204,7 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.investment_plan_adjustment(
                 plan_id,
                 subscription_amount,
@@ -1179,8 +1219,8 @@ class AsyncAutoInvest:
                 details=details,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def investment_plan_creation_user_data(
         self,
@@ -1230,7 +1270,7 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.investment_plan_creation_user_data(
                 source_type,
                 plan_type,
@@ -1248,8 +1288,8 @@ class AsyncAutoInvest:
                 flexible_allowed_to_use=flexible_allowed_to_use,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def one_time_transaction_trade(
         self,
@@ -1291,7 +1331,7 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.one_time_transaction_trade(
                 source_type,
                 subscription_amount,
@@ -1305,8 +1345,8 @@ class AsyncAutoInvest:
                 details=details,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_index_details_user_data(
         self,
@@ -1334,11 +1374,11 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_index_details_user_data(
                 index_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_index_linked_plan_position_details_user_data(
         self,
@@ -1366,11 +1406,11 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_index_linked_plan_position_details_user_data(
                 index_id, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_one_time_transaction_status_user_data(
         self,
@@ -1400,7 +1440,7 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_one_time_transaction_status_user_data(
                 transaction_id,
                 timestamp,
@@ -1408,8 +1448,8 @@ class AsyncAutoInvest:
                 request_id=request_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_all_source_asset_and_target_asset_user_data(
         self,
@@ -1435,11 +1475,11 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_all_source_asset_and_target_asset_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_holding_details_of_the_plan(
         self,
@@ -1469,7 +1509,7 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_holding_details_of_the_plan(
                 timestamp,
                 signature,
@@ -1477,8 +1517,8 @@ class AsyncAutoInvest:
                 request_id=request_id,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_source_asset_list_user_data(
         self,
@@ -1512,7 +1552,7 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_source_asset_list_user_data(
                 usage_type,
                 timestamp,
@@ -1522,8 +1562,8 @@ class AsyncAutoInvest:
                 flexible_allowed_to_use=flexible_allowed_to_use,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def query_subscription_transaction_history(
         self,
@@ -1563,7 +1603,7 @@ class AsyncAutoInvest:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.query_subscription_transaction_history(
                 timestamp,
                 signature,
@@ -1576,8 +1616,8 @@ class AsyncAutoInvest:
                 current=current,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncAutoInvestWithRawResponse:

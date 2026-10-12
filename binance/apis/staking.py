@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.eth_staking_account_v2_user_data_error import (
     EthStakingAccountV2UserDataErrorBody,
@@ -108,9 +109,11 @@ class Staking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.eth_staking_account_v2_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.eth_staking_account_v2_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def get_beth_rewards_distribution_history_user_data(
         self,
@@ -148,16 +151,18 @@ class Staking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_beth_rewards_distribution_history_user_data(
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_beth_rewards_distribution_history_user_data(
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_eth_redemption_history_user_data(
         self,
@@ -195,16 +200,18 @@ class Staking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_eth_redemption_history_user_data(
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_eth_redemption_history_user_data(
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_eth_staking_history_user_data(
         self,
@@ -242,16 +249,18 @@ class Staking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_eth_staking_history_user_data(
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_eth_staking_history_user_data(
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_wbeth_rate_history_user_data(
         self,
@@ -289,16 +298,18 @@ class Staking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_wbeth_rate_history_user_data(
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_wbeth_rate_history_user_data(
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_wbeth_rewards_history_user_data(
         self,
@@ -336,16 +347,18 @@ class Staking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_wbeth_rewards_history_user_data(
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_wbeth_rewards_history_user_data(
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_wbeth_unwrap_history_user_data(
         self,
@@ -383,16 +396,18 @@ class Staking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_wbeth_unwrap_history_user_data(
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_wbeth_unwrap_history_user_data(
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_wbeth_wrap_history_user_data(
         self,
@@ -430,16 +445,18 @@ class Staking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_wbeth_wrap_history_user_data(
-            timestamp,
-            signature,
-            start_time=start_time,
-            end_time=end_time,
-            current=current,
-            size=size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_wbeth_wrap_history_user_data(
+                timestamp,
+                signature,
+                start_time=start_time,
+                end_time=end_time,
+                current=current,
+                size=size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def get_current_eth_staking_quota_user_data(
         self,
@@ -463,9 +480,11 @@ class Staking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.get_current_eth_staking_quota_user_data(
-            timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_current_eth_staking_quota_user_data(
+                timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def redeem_eth_trade(
         self,
@@ -497,9 +516,11 @@ class Staking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.redeem_eth_trade(
-            amount, timestamp, signature, asset=asset, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.redeem_eth_trade(
+                amount, timestamp, signature, asset=asset, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def subscribe_eth_staking_v2_trade(
         self,
@@ -529,9 +550,11 @@ class Staking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.subscribe_eth_staking_v2_trade(
-            amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.subscribe_eth_staking_v2_trade(
+                amount, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def wrap_beth_trade(
         self,
@@ -559,9 +582,11 @@ class Staking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.wrap_beth_trade(
-            amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.wrap_beth_trade(
+                amount, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> StakingWithRawResponse:
@@ -594,11 +619,11 @@ class AsyncStaking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.eth_staking_account_v2_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_beth_rewards_distribution_history_user_data(
         self,
@@ -636,7 +661,7 @@ class AsyncStaking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_beth_rewards_distribution_history_user_data(
                 timestamp,
                 signature,
@@ -646,8 +671,8 @@ class AsyncStaking:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_eth_redemption_history_user_data(
         self,
@@ -685,7 +710,7 @@ class AsyncStaking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_eth_redemption_history_user_data(
                 timestamp,
                 signature,
@@ -695,8 +720,8 @@ class AsyncStaking:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_eth_staking_history_user_data(
         self,
@@ -734,7 +759,7 @@ class AsyncStaking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_eth_staking_history_user_data(
                 timestamp,
                 signature,
@@ -744,8 +769,8 @@ class AsyncStaking:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_wbeth_rate_history_user_data(
         self,
@@ -783,7 +808,7 @@ class AsyncStaking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_wbeth_rate_history_user_data(
                 timestamp,
                 signature,
@@ -793,8 +818,8 @@ class AsyncStaking:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_wbeth_rewards_history_user_data(
         self,
@@ -832,7 +857,7 @@ class AsyncStaking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_wbeth_rewards_history_user_data(
                 timestamp,
                 signature,
@@ -842,8 +867,8 @@ class AsyncStaking:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_wbeth_unwrap_history_user_data(
         self,
@@ -881,7 +906,7 @@ class AsyncStaking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_wbeth_unwrap_history_user_data(
                 timestamp,
                 signature,
@@ -891,8 +916,8 @@ class AsyncStaking:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_wbeth_wrap_history_user_data(
         self,
@@ -930,7 +955,7 @@ class AsyncStaking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_wbeth_wrap_history_user_data(
                 timestamp,
                 signature,
@@ -940,8 +965,8 @@ class AsyncStaking:
                 size=size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_current_eth_staking_quota_user_data(
         self,
@@ -965,11 +990,11 @@ class AsyncStaking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_current_eth_staking_quota_user_data(
                 timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def redeem_eth_trade(
         self,
@@ -1001,11 +1026,11 @@ class AsyncStaking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.redeem_eth_trade(
                 amount, timestamp, signature, asset=asset, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def subscribe_eth_staking_v2_trade(
         self,
@@ -1035,11 +1060,11 @@ class AsyncStaking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.subscribe_eth_staking_v2_trade(
                 amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def wrap_beth_trade(
         self,
@@ -1067,11 +1092,11 @@ class AsyncStaking:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.wrap_beth_trade(
                 amount, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncStakingWithRawResponse:

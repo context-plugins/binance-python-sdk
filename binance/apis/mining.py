@@ -12,6 +12,7 @@ from ..core import (
     async_json_decoder,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.account_list_user_data_error import AccountListUserDataErrorBody, account_list_user_data_error_mapper
 from ..errors.acquiring_algorithm_market_data_error import (
@@ -107,9 +108,11 @@ class Mining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.account_list_user_data(
-            algo, user_name, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.account_list_user_data(
+                algo, user_name, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def acquiring_algorithm_market_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -125,7 +128,7 @@ class Mining:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.acquiring_algorithm_market_data(request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.acquiring_algorithm_market_data(request_options=request_options))
 
     def acquiring_coin_name_market_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -141,7 +144,7 @@ class Mining:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.acquiring_coin_name_market_data(request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.acquiring_coin_name_market_data(request_options=request_options))
 
     def cancel_hashrate_resale_configuration_user_data(
         self,
@@ -169,9 +172,11 @@ class Mining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.cancel_hashrate_resale_configuration_user_data(
-            config_id, user_name, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.cancel_hashrate_resale_configuration_user_data(
+                config_id, user_name, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     def earnings_list_user_data(
         self,
@@ -209,19 +214,21 @@ class Mining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.earnings_list_user_data(
-            algo,
-            user_name,
-            timestamp,
-            signature,
-            coin=coin,
-            start_date=start_date,
-            end_date=end_date,
-            page_index=page_index,
-            page_size=page_size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.earnings_list_user_data(
+                algo,
+                user_name,
+                timestamp,
+                signature,
+                coin=coin,
+                start_date=start_date,
+                end_date=end_date,
+                page_index=page_index,
+                page_size=page_size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def extra_bonus_list_user_data(
         self,
@@ -259,19 +266,21 @@ class Mining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.extra_bonus_list_user_data(
-            algo,
-            user_name,
-            timestamp,
-            signature,
-            coin=coin,
-            start_date=start_date,
-            end_date=end_date,
-            page_index=page_index,
-            page_size=page_size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.extra_bonus_list_user_data(
+                algo,
+                user_name,
+                timestamp,
+                signature,
+                coin=coin,
+                start_date=start_date,
+                end_date=end_date,
+                page_index=page_index,
+                page_size=page_size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def hashrate_resale_details_user_data(
         self,
@@ -303,16 +312,18 @@ class Mining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.hashrate_resale_details_user_data(
-            config_id,
-            user_name,
-            timestamp,
-            signature,
-            page_index=page_index,
-            page_size=page_size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.hashrate_resale_details_user_data(
+                config_id,
+                user_name,
+                timestamp,
+                signature,
+                page_index=page_index,
+                page_size=page_size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def hashrate_resale_list_user_data(
         self,
@@ -340,14 +351,16 @@ class Mining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.hashrate_resale_list_user_data(
-            timestamp,
-            signature,
-            page_index=page_index,
-            page_size=page_size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.hashrate_resale_list_user_data(
+                timestamp,
+                signature,
+                page_index=page_index,
+                page_size=page_size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def hashrate_resale_request_user_data(
         self,
@@ -384,18 +397,20 @@ class Mining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.hashrate_resale_request_user_data(
-            user_name,
-            algo,
-            to_pool_user,
-            hash_rate,
-            timestamp,
-            signature,
-            start_date=start_date,
-            end_date=end_date,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.hashrate_resale_request_user_data(
+                user_name,
+                algo,
+                to_pool_user,
+                hash_rate,
+                timestamp,
+                signature,
+                start_date=start_date,
+                end_date=end_date,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def mining_account_earning_user_data(
         self,
@@ -429,17 +444,19 @@ class Mining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.mining_account_earning_user_data(
-            algo,
-            timestamp,
-            signature,
-            start_date=start_date,
-            end_date=end_date,
-            page_index=page_index,
-            page_size=page_size,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.mining_account_earning_user_data(
+                algo,
+                timestamp,
+                signature,
+                start_date=start_date,
+                end_date=end_date,
+                page_index=page_index,
+                page_size=page_size,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def request_for_detail_miner_list_user_data(
         self,
@@ -469,9 +486,17 @@ class Mining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.request_for_detail_miner_list_user_data(
-            algo, user_name, worker_name, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.request_for_detail_miner_list_user_data(
+                algo,
+                user_name,
+                worker_name,
+                timestamp,
+                signature,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def request_for_miner_list_user_data(
         self,
@@ -508,18 +533,20 @@ class Mining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.request_for_miner_list_user_data(
-            algo,
-            user_name,
-            timestamp,
-            signature,
-            page_index=page_index,
-            sort=sort,
-            sort_column=sort_column,
-            worker_status=worker_status,
-            recv_window=recv_window,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.request_for_miner_list_user_data(
+                algo,
+                user_name,
+                timestamp,
+                signature,
+                page_index=page_index,
+                sort=sort,
+                sort_column=sort_column,
+                worker_status=worker_status,
+                recv_window=recv_window,
+                request_options=request_options,
+            ),
+        )
 
     def statistic_list_user_data(
         self,
@@ -547,9 +574,11 @@ class Mining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return self._with_raw_response.statistic_list_user_data(
-            algo, user_name, timestamp, signature, recv_window=recv_window, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.statistic_list_user_data(
+                algo, user_name, timestamp, signature, recv_window=recv_window, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> MiningWithRawResponse:
@@ -586,11 +615,11 @@ class AsyncMining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.account_list_user_data(
                 algo, user_name, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def acquiring_algorithm_market_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -606,7 +635,7 @@ class AsyncMining:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (await self._with_raw_response.acquiring_algorithm_market_data(request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.acquiring_algorithm_market_data(request_options=request_options))
 
     async def acquiring_coin_name_market_data(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -622,7 +651,7 @@ class AsyncMining:
 
         Raises:
             ApiError: Bad Request ``error`` is ``Error | RawError``."""
-        return (await self._with_raw_response.acquiring_coin_name_market_data(request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.acquiring_coin_name_market_data(request_options=request_options))
 
     async def cancel_hashrate_resale_configuration_user_data(
         self,
@@ -650,11 +679,11 @@ class AsyncMining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.cancel_hashrate_resale_configuration_user_data(
                 config_id, user_name, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def earnings_list_user_data(
         self,
@@ -692,7 +721,7 @@ class AsyncMining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.earnings_list_user_data(
                 algo,
                 user_name,
@@ -705,8 +734,8 @@ class AsyncMining:
                 page_size=page_size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def extra_bonus_list_user_data(
         self,
@@ -744,7 +773,7 @@ class AsyncMining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.extra_bonus_list_user_data(
                 algo,
                 user_name,
@@ -757,8 +786,8 @@ class AsyncMining:
                 page_size=page_size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def hashrate_resale_details_user_data(
         self,
@@ -790,7 +819,7 @@ class AsyncMining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.hashrate_resale_details_user_data(
                 config_id,
                 user_name,
@@ -800,8 +829,8 @@ class AsyncMining:
                 page_size=page_size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def hashrate_resale_list_user_data(
         self,
@@ -829,7 +858,7 @@ class AsyncMining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.hashrate_resale_list_user_data(
                 timestamp,
                 signature,
@@ -837,8 +866,8 @@ class AsyncMining:
                 page_size=page_size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def hashrate_resale_request_user_data(
         self,
@@ -875,7 +904,7 @@ class AsyncMining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.hashrate_resale_request_user_data(
                 user_name,
                 algo,
@@ -887,8 +916,8 @@ class AsyncMining:
                 end_date=end_date,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def mining_account_earning_user_data(
         self,
@@ -922,7 +951,7 @@ class AsyncMining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.mining_account_earning_user_data(
                 algo,
                 timestamp,
@@ -933,8 +962,8 @@ class AsyncMining:
                 page_size=page_size,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def request_for_detail_miner_list_user_data(
         self,
@@ -964,7 +993,7 @@ class AsyncMining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.request_for_detail_miner_list_user_data(
                 algo,
                 user_name,
@@ -973,8 +1002,8 @@ class AsyncMining:
                 signature,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def request_for_miner_list_user_data(
         self,
@@ -1011,7 +1040,7 @@ class AsyncMining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.request_for_miner_list_user_data(
                 algo,
                 user_name,
@@ -1023,8 +1052,8 @@ class AsyncMining:
                 worker_status=worker_status,
                 recv_window=recv_window,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def statistic_list_user_data(
         self,
@@ -1052,11 +1081,11 @@ class AsyncMining:
 
         Raises:
             ApiError: Bad Request Unauthorized Request ``error`` is ``Error | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.statistic_list_user_data(
                 algo, user_name, timestamp, signature, recv_window=recv_window, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncMiningWithRawResponse:
