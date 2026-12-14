@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -35,7 +36,7 @@ class IsolatedMarginStream:
 
     def close_a_listen_key_user_stream_3(
         self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Close out a user data stream.
 
         Weight: 1
@@ -78,7 +79,7 @@ class IsolatedMarginStream:
 
     def ping_keep_alive_a_listen_key_user_stream(
         self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Keepalive a user data stream to prevent a time out. User data streams will close after 60 minutes. It's
         recommended to send a ping about every 30 minutes.
 
@@ -110,8 +111,8 @@ class AsyncIsolatedMarginStream:
         self._with_raw_response = AsyncIsolatedMarginStreamWithRawResponse(client, server, auth)
 
     async def close_a_listen_key_user_stream_3(
-        self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+        self, *, listen_key: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Close out a user data stream.
 
         Weight: 1
@@ -133,7 +134,7 @@ class AsyncIsolatedMarginStream:
         )
 
     async def generate_a_listen_key_user_stream(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SapiV1UserDataStreamIsolatedResponse:
         """Start a new user data stream. The stream will close after 60 minutes unless a keepalive is sent. If the
         account has an active ``listenKey``, that ``listenKey`` will be returned and its validity will be extended for
@@ -153,8 +154,8 @@ class AsyncIsolatedMarginStream:
         return unwrap(await self._with_raw_response.generate_a_listen_key_user_stream(request_options=request_options))
 
     async def ping_keep_alive_a_listen_key_user_stream(
-        self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+        self, *, listen_key: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Keepalive a user data stream to prevent a time out. User data streams will close after 60 minutes. It's
         recommended to send a ping about every 30 minutes.
 
@@ -184,7 +185,7 @@ class AsyncIsolatedMarginStream:
 class IsolatedMarginStreamWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def close_a_listen_key_user_stream_3(
         self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, CloseAListenKeyUserStream3ErrorBody]:
+    ) -> ApiResult[dict[str, Any], CloseAListenKeyUserStream3ErrorBody]:
         """Close out a user data stream.
 
         Weight: 1
@@ -202,7 +203,7 @@ class IsolatedMarginStreamWithRawResponse(SecuredRawResponse[RawClient, Server, 
             query_params=[param[str | None]("listenKey", listen_key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=close_a_listen_key_user_stream3_error_mapper,
             request_options=request_options,
         )
@@ -234,7 +235,7 @@ class IsolatedMarginStreamWithRawResponse(SecuredRawResponse[RawClient, Server, 
 
     def ping_keep_alive_a_listen_key_user_stream(
         self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, PingKeepAliveAListenKeyUserStreamErrorBody]:
+    ) -> ApiResult[dict[str, Any], PingKeepAliveAListenKeyUserStreamErrorBody]:
         """Keepalive a user data stream to prevent a time out. User data streams will close after 60 minutes. It's
         recommended to send a ping about every 30 minutes.
 
@@ -253,7 +254,7 @@ class IsolatedMarginStreamWithRawResponse(SecuredRawResponse[RawClient, Server, 
             query_params=[param[str | None]("listenKey", listen_key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=ping_keep_alive_a_listen_key_user_stream_error_mapper,
             request_options=request_options,
         )
@@ -261,8 +262,8 @@ class IsolatedMarginStreamWithRawResponse(SecuredRawResponse[RawClient, Server, 
 
 class AsyncIsolatedMarginStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def close_a_listen_key_user_stream_3(
-        self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, CloseAListenKeyUserStream3ErrorBody]:
+        self, *, listen_key: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[dict[str, Any], CloseAListenKeyUserStream3ErrorBody]:
         """Close out a user data stream.
 
         Weight: 1
@@ -280,13 +281,13 @@ class AsyncIsolatedMarginStreamWithRawResponse(SecuredRawResponse[AsyncRawClient
             query_params=[param[str | None]("listenKey", listen_key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=close_a_listen_key_user_stream3_error_mapper,
             request_options=request_options,
         )
 
     async def generate_a_listen_key_user_stream(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SapiV1UserDataStreamIsolatedResponse, RawError]:
         """Start a new user data stream. The stream will close after 60 minutes unless a keepalive is sent. If the
         account has an active ``listenKey``, that ``listenKey`` will be returned and its validity will be extended for
@@ -311,8 +312,8 @@ class AsyncIsolatedMarginStreamWithRawResponse(SecuredRawResponse[AsyncRawClient
         )
 
     async def ping_keep_alive_a_listen_key_user_stream(
-        self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, PingKeepAliveAListenKeyUserStreamErrorBody]:
+        self, *, listen_key: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[dict[str, Any], PingKeepAliveAListenKeyUserStreamErrorBody]:
         """Keepalive a user data stream to prevent a time out. User data streams will close after 60 minutes. It's
         recommended to send a ping about every 30 minutes.
 
@@ -331,7 +332,7 @@ class AsyncIsolatedMarginStreamWithRawResponse(SecuredRawResponse[AsyncRawClient
             query_params=[param[str | None]("listenKey", listen_key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=ping_keep_alive_a_listen_key_user_stream_error_mapper,
             request_options=request_options,
         )

@@ -14,7 +14,7 @@ class ApiV3ExchangeInfoResponse(SdkBaseModel):
     timezone: str
     server_time: int = Field(alias="serverTime")
     rate_limits: list[RateLimit] = Field(alias="rateLimits")
-    exchange_filters: list[Any] = Field(alias="exchangeFilters")
+    exchange_filters: list[dict[str, Any]] = Field(alias="exchangeFilters")
     symbols: list[Symbol]
 
 
@@ -22,5 +22,5 @@ class ApiV3ExchangeInfoResponseDict(TypedDict):
     timezone: str
     server_time: int
     rate_limits: list[RateLimitDict]
-    exchange_filters: list[Any]
+    exchange_filters: list[dict[str, Any]]
     symbols: list[SymbolDict]

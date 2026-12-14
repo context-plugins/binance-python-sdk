@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -499,7 +500,7 @@ class AsyncVipLoans:
         order_id: int | None = None,
         collateral_account_id: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanVipCollateralAccountResponse:
         """VIP loan is available for VIP users only.
 
@@ -537,7 +538,7 @@ class AsyncVipLoans:
         *,
         loan_coin: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1LoanVipRequestInterestRateResponse]:
         """Get borrow interest rate.
 
@@ -569,7 +570,7 @@ class AsyncVipLoans:
         *,
         collateral_coin: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanVipCollateralDataResponse:
         """Get collateral asset data.
 
@@ -606,7 +607,7 @@ class AsyncVipLoans:
         loan_coin: str | None = None,
         vip_level: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanVipLoanableDataResponse:
         """Get interest rate and borrow limit of loanable assets. The borrow limit is shown in USD value.
 
@@ -649,7 +650,7 @@ class AsyncVipLoans:
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanVipOngoingOrdersResponse:
         """VIP loan is available for VIP users only.
 
@@ -700,7 +701,7 @@ class AsyncVipLoans:
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanVipRepayHistoryResponse:
         """VIP loan is available for VIP users only.
 
@@ -747,7 +748,7 @@ class AsyncVipLoans:
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanVipRequestDataResponse:
         """Get Application Status
 
@@ -791,7 +792,7 @@ class AsyncVipLoans:
         loan_coin: str | None = None,
         loan_term: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanVipBorrowResponse:
         """VIP loan is available for VIP users only.
 
@@ -840,7 +841,7 @@ class AsyncVipLoans:
         order_id: int | None = None,
         loan_term: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanVipRenewResponse:
         """VIP loan is available for VIP users only.
 
@@ -879,7 +880,7 @@ class AsyncVipLoans:
         *,
         order_id: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanVipRepayResponse:
         """VIP loan is available for VIP users only.
 
@@ -1372,7 +1373,7 @@ class AsyncVipLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         order_id: int | None = None,
         collateral_account_id: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanVipCollateralAccountResponse, CheckLockedValueOfVipCollateralAccountUserDataErrorBody]:
         """VIP loan is available for VIP users only.
 
@@ -1412,7 +1413,7 @@ class AsyncVipLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         *,
         loan_coin: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1LoanVipRequestInterestRateResponse], GetBorrowInterestRateUserDataErrorBody]:
         """Get borrow interest rate.
 
@@ -1450,7 +1451,7 @@ class AsyncVipLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         *,
         collateral_coin: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanVipCollateralDataResponse, GetCollateralAssetDataUserDataErrorBody]:
         """Get collateral asset data.
 
@@ -1489,7 +1490,7 @@ class AsyncVipLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         loan_coin: str | None = None,
         vip_level: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanVipLoanableDataResponse, GetLoanableAssetsDataErrorBody]:
         """Get interest rate and borrow limit of loanable assets. The borrow limit is shown in USD value.
 
@@ -1534,7 +1535,7 @@ class AsyncVipLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanVipOngoingOrdersResponse, GetVipLoanOngoingOrdersUserDataErrorBody]:
         """VIP loan is available for VIP users only.
 
@@ -1587,7 +1588,7 @@ class AsyncVipLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanVipRepayHistoryResponse, GetVipLoanRepaymentHistoryUserDataErrorBody]:
         """VIP loan is available for VIP users only.
 
@@ -1636,7 +1637,7 @@ class AsyncVipLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanVipRequestDataResponse, QueryApplicationStatusUserDataErrorBody]:
         """Get Application Status
 
@@ -1682,7 +1683,7 @@ class AsyncVipLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         loan_coin: str | None = None,
         loan_term: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanVipBorrowResponse, VipLoanBorrowErrorBody]:
         """VIP loan is available for VIP users only.
 
@@ -1734,7 +1735,7 @@ class AsyncVipLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         order_id: int | None = None,
         loan_term: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanVipRenewResponse, VipLoanRenewErrorBody]:
         """VIP loan is available for VIP users only.
 
@@ -1776,7 +1777,7 @@ class AsyncVipLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         *,
         order_id: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanVipRepayResponse, VipLoanRepayTradeErrorBody]:
         """VIP loan is available for VIP users only.
 

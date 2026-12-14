@@ -4,16 +4,16 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .snapshot_vo2 import SnapshotVo2, SnapshotVo2Dict
+from .snapshot_vo_snapshot_futures import SnapshotVoSnapshotFutures, SnapshotVoSnapshotFuturesDict
 
 
 class SnapshotFutures(SdkBaseModel):
     code: int
     msg: str
-    snapshot_vos: list[SnapshotVo2] = Field(alias="snapshotVos")
+    snapshot_vos: list[SnapshotVoSnapshotFutures] = Field(alias="snapshotVos")
 
 
 class SnapshotFuturesDict(TypedDict):
     code: int
     msg: str
-    snapshot_vos: list[SnapshotVo2Dict]
+    snapshot_vos: list[SnapshotVoSnapshotFuturesDict]

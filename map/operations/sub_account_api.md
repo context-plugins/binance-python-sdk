@@ -4,12 +4,13 @@
 
 Accessor: `client.sub_account_api` · Source: `binance/apis/sub_account_api.py` · 45 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.sub_account_api.create_a_virtual_sub_account_for_master_account
 
 - **Route**: `POST /sapi/v1/sub-account/virtualSubAccount`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def create_a_virtual_sub_account_for_master_account(sub_account_string: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `sub_account_string`, `timestamp`, `signature`
 - **Params**: `sub_account_string` — query `subAccountString` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -28,6 +29,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /sapi/v1/sub-account/subAccountApi/ipRestriction/ipList`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def delete_ip_list_for_a_sub_account_api_key_for_master_account(email: str, sub_account_api_key: str, timestamp: int, signature: str, *, ip_address: str | None = None, third_party_name: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `sub_account_api_key`, `timestamp`, `signature`
 - **Params**: `email` — query · `sub_account_api_key` — query `subAccountApiKey` · `timestamp` — query · `signature` — query · `ip_address` — query `ipAddress` · `third_party_name` — query `thirdPartyName` · `recv_window` — query `recvWindow`
@@ -46,6 +48,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/managed-subaccount/deposit`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def deposit_assets_into_the_managed_sub_account_for_investor_master_account(to_email: str, asset: str, amount: float, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `to_email`, `asset`, `amount`, `timestamp`, `signature`
 - **Params**: `to_email` — query `toEmail` · `asset` — query · `amount` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -64,6 +67,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/sub-account/futures/account`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def detail_on_sub_account_s_futures_account_for_master_account(email: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -82,6 +86,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v2/sub-account/futures/account`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def detail_on_sub_account_s_futures_account_v2_for_master_account(email: str, futures_type: int, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `futures_type`, `timestamp`, `signature`
 - **Params**: `email` — query · `futures_type` — query `futuresType` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -100,6 +105,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/sub-account/margin/account`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def detail_on_sub_account_s_margin_account_for_master_account(email: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -118,6 +124,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/sub-account/futures/enable`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def enable_futures_for_sub_account_for_master_account(email: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -136,6 +143,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/sub-account/blvt/enable`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def enable_leverage_token_for_sub_account_for_master_account(email: str, enable_blvt: bool, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `enable_blvt`, `timestamp`, `signature`
 - **Params**: `email` — query · `enable_blvt` — query `enableBlvt` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -154,6 +162,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/sub-account/margin/enable`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def enable_margin_for_sub_account_for_master_account(email: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -172,6 +181,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/sub-account/eoptions/enable`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def enable_options_for_sub_account_for_master_account_user_data(email: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -190,6 +200,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/sub-account/futures/positionRisk`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def futures_position_risk_of_sub_account_for_master_account(email: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -208,6 +219,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v2/sub-account/futures/positionRisk`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def futures_position_risk_of_sub_account_v2_for_master_account(email: str, futures_type: int, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `futures_type`, `timestamp`, `signature`
 - **Params**: `email` — query · `futures_type` — query `futuresType` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -226,6 +238,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/sub-account/subAccountApi/ipRestriction`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_ip_restriction_for_a_sub_account_api_key_for_master_account(email: str, sub_account_api_key: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `sub_account_api_key`, `timestamp`, `signature`
 - **Params**: `email` — query · `sub_account_api_key` — query `subAccountApiKey` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -244,6 +257,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/managed-subaccount/deposit/address`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_managed_sub_account_deposit_address_for_investor_master_account(email: str, coin: str, timestamp: int, signature: str, *, network: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `coin`, `timestamp`, `signature`
 - **Params**: `email` — query · `coin` — query · `timestamp` — query · `signature` — query · `network` — query · `recv_window` — query `recvWindow`
@@ -262,6 +276,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/managed-subaccount/asset`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def managed_sub_account_asset_details_for_investor_master_account(email: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -279,6 +294,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.sub_account_api.managed_sub_account_snapshot_for_investor_master_account
 
 - **Route**: `GET /sapi/v1/managed-subaccount/accountSnapshot`
+- **Server**: `default`
 - **Signature**: `def managed_sub_account_snapshot_for_investor_master_account(email: str, type_: str, timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `type_`, `timestamp`, `signature`
 - **Params**: `email` — query · `type_` — query `type` · `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `limit` — query · `recv_window` — query `recvWindow`
@@ -297,6 +313,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/sub-account/margin/transfer`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def margin_transfer_for_sub_account_for_master_account(email: str, asset: str, amount: float, type_: int, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `asset`, `amount`, `type_`, `timestamp`, `signature`
 - **Params**: `email` — query · `asset` — query · `amount` — query · `type_` — query `type` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -315,6 +332,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/managed-subaccount/queryTransLogForInvestor`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_managed_sub_account_transfer_log_for_investor_master_account(email: str, timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, page: int | None = None, limit: int | None = None, transfers: str | None = None, transfer_function_account_type: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `page` — query · `limit` — query · `transfers` — query · `transfer_function_account_type` — query `transferFunctionAccountType` · `recv_window` — query `recvWindow`
@@ -333,6 +351,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/managed-subaccount/queryTransLogForTradeParent`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_managed_sub_account_transfer_log_for_trading_team_master_account(email: str, timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, page: int | None = None, limit: int | None = None, transfers: str | None = None, transfer_function_account_type: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `page` — query · `limit` — query · `transfers` — query · `transfer_function_account_type` — query `transferFunctionAccountType` · `recv_window` — query `recvWindow`
@@ -351,6 +370,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/managed-subaccount/query-trans-log`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_managed_sub_account_transfer_log_for_trading_team_sub_account_user_data(transfers: TransfersOrStr, transfer_function_account_type: TransferFunctionAccountTypeOrStr, timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, page: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `transfers`, `transfer_function_account_type`, `timestamp`, `signature`
 - **Params**: `transfers` — query · `transfer_function_account_type` — query `transferFunctionAccountType` · `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `page` — query · `limit` — query · `recv_window` — query `recvWindow`
@@ -371,6 +391,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/managed-subaccount/fetch-future-asset`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_managed_sub_account_futures_asset_details_for_investor_master_account(email: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -389,6 +410,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/managed-subaccount/info`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_managed_sub_account_list_for_investor(email: str, timestamp: int, signature: str, *, page: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `page` — query · `limit` — query · `recv_window` — query `recvWindow`
@@ -407,6 +429,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/managed-subaccount/marginAsset`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_managed_sub_account_margin_asset_details_for_investor_master_account(email: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -425,6 +448,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v4/sub-account/assets`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_sub_account_assets_for_master_account(email: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -443,6 +467,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/sub-account/list`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_sub_account_list_for_master_account(timestamp: int, signature: str, *, email: str | None = None, is_freeze: IsFreezeOrStr | None = None, page: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `email` — query · `is_freeze` — query `isFreeze` · `page` — query · `limit` — query · `recv_window` — query `recvWindow`
@@ -462,6 +487,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/sub-account/transaction-statistics`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_sub_account_transaction_statistics_for_master_account(email: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -480,6 +506,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v3/sub-account/assets`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def sub_account_assets_for_master_account(email: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -498,6 +525,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/capital/deposit/subHisrec`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def sub_account_deposit_history_for_master_account(email: str, timestamp: int, signature: str, *, coin: str | None = None, status: int | None = None, start_time: int | None = None, end_time: int | None = None, limit: int | None = None, offset: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `coin` — query · `status` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `limit` — query · `offset` — query · `recv_window` — query `recvWindow`
@@ -516,17 +544,18 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/sub-account/futures/internalTransfer`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def sub_account_futures_asset_transfer_for_master_account(from_email: str, to_email: str, futures_type: int, asset: str, amount: float, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `from_email`, `to_email`, `futures_type`, `asset`, `amount`, `timestamp`, `signature`
 - **Params**: `from_email` — query `fromEmail` · `to_email` — query `toEmail` · `futures_type` — query `futuresType` · `asset` — query · `amount` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
-- **Returns (parsed)**: `SapiV1SubAccountFuturesInternalTransferResponse1`
-- **Returns (raw)**: `ApiResult[SapiV1SubAccountFuturesInternalTransferResponse1, SubAccountFuturesAssetTransferForMasterAccountErrorBody]`
+- **Returns (parsed)**: `SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh`
+- **Returns (raw)**: `ApiResult[SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh, SubAccountFuturesAssetTransferForMasterAccountErrorBody]`
 - **Error**: `SubAccountFuturesAssetTransferForMasterAccountErrorBody` — **Case A (typed)**
 - **Error arms**: `Error` [400, 401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `SapiV1SubAccountFuturesInternalTransferResponse1` | `binance/models/sapi_v1_sub_account_futures_internal_transfer_response1.py` |
+| `SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh` | `binance/models/sapi_v1_sub_account_futures_internal_transfer_response_variant_vfyznh.py` |
 | `SubAccountFuturesAssetTransferForMasterAccountErrorBody` | `binance/errors/sub_account_futures_asset_transfer_for_master_account_error.py` |
 | `Error` | `binance/models/error.py` |
 
@@ -534,6 +563,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/sub-account/futures/internalTransfer`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def sub_account_futures_asset_transfer_history_for_master_account(email: str, futures_type: int, timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, page: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `futures_type`, `timestamp`, `signature`
 - **Params**: `email` — query · `futures_type` — query `futuresType` · `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `page` — query · `limit` — query · `recv_window` — query `recvWindow`
@@ -552,6 +582,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/sub-account/sub/transfer/history`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def sub_account_spot_asset_transfer_history_for_master_account(timestamp: int, signature: str, *, from_email: str | None = None, to_email: str | None = None, start_time: int | None = None, end_time: int | None = None, page: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `from_email` — query `fromEmail` · `to_email` — query `toEmail` · `start_time` — query `startTime` · `end_time` — query `endTime` · `page` — query · `limit` — query · `recv_window` — query `recvWindow`
@@ -570,6 +601,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/sub-account/spotSummary`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def sub_account_spot_assets_summary_for_master_account(timestamp: int, signature: str, *, email: str | None = None, page: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `email` — query · `page` — query · `size` — query · `recv_window` — query `recvWindow`
@@ -588,6 +620,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/capital/deposit/subAddress`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def sub_account_spot_assets_summary_for_master_account_2(email: str, coin: str, timestamp: int, signature: str, *, network: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `coin`, `timestamp`, `signature`
 - **Params**: `email` — query · `coin` — query · `timestamp` — query · `signature` — query · `network` — query · `recv_window` — query `recvWindow`
@@ -606,6 +639,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/sub-account/transfer/subUserHistory`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def sub_account_transfer_history_for_sub_account(timestamp: int, signature: str, *, asset: str | None = None, type_: int | None = None, start_time: int | None = None, end_time: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `asset` — query · `type_` — query `type` · `start_time` — query `startTime` · `end_time` — query `endTime` · `limit` — query · `recv_window` — query `recvWindow`
@@ -624,6 +658,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/sub-account/status`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def sub_account_s_status_on_margin_futures_for_master_account(timestamp: int, signature: str, *, email: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `email` — query · `recv_window` — query `recvWindow`
@@ -642,6 +677,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/sub-account/futures/accountSummary`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def summary_of_sub_account_s_futures_account_for_master_account(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -660,6 +696,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v2/sub-account/futures/accountSummary`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def summary_of_sub_account_s_futures_account_v2_for_master_account(futures_type: int, timestamp: int, signature: str, *, page: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `futures_type`, `timestamp`, `signature`
 - **Params**: `futures_type` — query `futuresType` · `timestamp` — query · `signature` — query · `page` — query · `limit` — query · `recv_window` — query `recvWindow`
@@ -678,6 +715,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/sub-account/margin/accountSummary`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def summary_of_sub_account_s_margin_account_for_master_account(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -696,6 +734,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/sub-account/futures/transfer`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def transfer_for_sub_account_for_master_account(email: str, asset: str, amount: float, type_: int, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `asset`, `amount`, `type_`, `timestamp`, `signature`
 - **Params**: `email` — query · `asset` — query · `amount` — query · `type_` — query `type` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -714,6 +753,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/sub-account/transfer/subToMaster`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def transfer_to_master_for_sub_account(asset: str, amount: float, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `asset`, `amount`, `timestamp`, `signature`
 - **Params**: `asset` — query · `amount` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -732,6 +772,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/sub-account/transfer/subToSub`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def transfer_to_sub_account_of_same_master_for_sub_account(to_email: str, asset: str, amount: float, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `to_email`, `asset`, `amount`, `timestamp`, `signature`
 - **Params**: `to_email` — query `toEmail` · `asset` — query · `amount` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -750,11 +791,12 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/sub-account/universalTransfer`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def universal_transfer_for_master_account(from_account_type: FromAccountTypeOrStr, to_account_type: ToAccountTypeOrStr, asset: str, amount: float, timestamp: int, signature: str, *, from_email: str | None = None, to_email: str | None = None, client_tran_id: str | None = None, symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `from_account_type`, `to_account_type`, `asset`, `amount`, `timestamp`, `signature`
 - **Params**: `from_account_type` — query `fromAccountType` · `to_account_type` — query `toAccountType` · `asset` — query · `amount` — query · `timestamp` — query · `signature` — query · `from_email` — query `fromEmail` · `to_email` — query `toEmail` · `client_tran_id` — query `clientTranId` · `symbol` — query · `recv_window` — query `recvWindow`
-- **Returns (parsed)**: `SapiV1SubAccountUniversalTransferResponse1`
-- **Returns (raw)**: `ApiResult[SapiV1SubAccountUniversalTransferResponse1, UniversalTransferForMasterAccountErrorBody]`
+- **Returns (parsed)**: `SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount`
+- **Returns (raw)**: `ApiResult[SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount, UniversalTransferForMasterAccountErrorBody]`
 - **Error**: `UniversalTransferForMasterAccountErrorBody` — **Case A (typed)**
 - **Error arms**: `Error` [400, 401] · `RawError` [anything unmapped]
 
@@ -762,7 +804,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | --- | --- |
 | `FromAccountTypeOrStr` | `binance/models/enums/from_account_type.py` |
 | `ToAccountTypeOrStr` | `binance/models/enums/to_account_type.py` |
-| `SapiV1SubAccountUniversalTransferResponse1` | `binance/models/sapi_v1_sub_account_universal_transfer_response1.py` |
+| `SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount` | `binance/models/sapi_v1_sub_account_universal_transfer_response_universal_transfer_for_master_account.py` |
 | `UniversalTransferForMasterAccountErrorBody` | `binance/errors/universal_transfer_for_master_account_error.py` |
 | `Error` | `binance/models/error.py` |
 
@@ -770,6 +812,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/sub-account/universalTransfer`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def universal_transfer_history_for_master_account(timestamp: int, signature: str, *, from_email: str | None = None, to_email: str | None = None, client_tran_id: str | None = None, start_time: int | None = None, end_time: int | None = None, page: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `from_email` — query `fromEmail` · `to_email` — query `toEmail` · `client_tran_id` — query `clientTranId` · `start_time` — query `startTime` · `end_time` — query `endTime` · `page` — query · `limit` — query · `recv_window` — query `recvWindow`
@@ -788,6 +831,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v2/sub-account/subAccountApi/ipRestriction`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def update_ip_restriction_for_sub_account_api_key_for_master_account(email: str, sub_account_api_key: str, status: str, timestamp: int, signature: str, *, third_party_name: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `sub_account_api_key`, `status`, `timestamp`, `signature`
 - **Params**: `email` — query · `sub_account_api_key` — query `subAccountApiKey` · `status` — query · `timestamp` — query · `signature` — query · `third_party_name` — query `thirdPartyName` · `recv_window` — query `recvWindow`
@@ -806,6 +850,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/managed-subaccount/withdraw`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def withdrawl_assets_from_the_managed_sub_account_for_investor_master_account(from_email: str, asset: str, amount: float, timestamp: int, signature: str, *, transfer_date: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `from_email`, `asset`, `amount`, `timestamp`, `signature`
 - **Params**: `from_email` — query `fromEmail` · `asset` — query · `amount` — query · `timestamp` — query · `signature` — query · `transfer_date` — query `transferDate` · `recv_window` — query `recvWindow`

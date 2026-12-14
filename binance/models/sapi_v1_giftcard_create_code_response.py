@@ -3,18 +3,18 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .data25 import Data25, Data25Dict
+from .data_with_reference_no import DataWithReferenceNo, DataWithReferenceNoDict
 
 
 class SapiV1GiftcardCreateCodeResponse(SdkBaseModel):
     code: str
     message: str
-    data: Data25
+    data: DataWithReferenceNo
     success: bool
 
 
 class SapiV1GiftcardCreateCodeResponseDict(TypedDict):
     code: str
     message: str
-    data: Data25Dict
+    data: DataWithReferenceNoDict
     success: bool

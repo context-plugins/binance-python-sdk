@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -29,7 +30,9 @@ from ..errors.new_future_account_transfer_user_data_error import (
 from ..models.enums.data_type import DataTypeOrStr
 from ..models.sapi_v1_futures_hist_data_link_response import SapiV1FuturesHistDataLinkResponse
 from ..models.sapi_v1_futures_transfer_response import SapiV1FuturesTransferResponse
-from ..models.sapi_v1_futures_transfer_response1 import SapiV1FuturesTransferResponse1
+from ..models.sapi_v1_futures_transfer_response_get_future_account_transaction_history_list_user_data import (
+    SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserData,
+)
 from ..server.server import Server
 
 
@@ -49,7 +52,7 @@ class Futures:
         size: int | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> SapiV1FuturesTransferResponse1:
+    ) -> SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserData:
         """Weight(IP): 10
 
         Args:
@@ -184,8 +187,8 @@ class AsyncFutures:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> SapiV1FuturesTransferResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserData:
         """Weight(IP): 10
 
         Args:
@@ -229,7 +232,7 @@ class AsyncFutures:
         start_time: int | None = None,
         end_time: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1FuturesHistDataLinkResponse:
         """Weight(IP): 1
 
@@ -271,7 +274,7 @@ class AsyncFutures:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1FuturesTransferResponse:
         """Execute transfer between spot account and futures account.
 
@@ -318,7 +321,10 @@ class FuturesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         size: int | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[SapiV1FuturesTransferResponse1, GetFutureAccountTransactionHistoryListUserDataErrorBody]:
+    ) -> ApiResult[
+        SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserData,
+        GetFutureAccountTransactionHistoryListUserDataErrorBody,
+    ]:
         """Weight(IP): 10
 
         Args:
@@ -349,7 +355,7 @@ class FuturesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
                 param[int | None]("recvWindow", recv_window),
             ],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[SapiV1FuturesTransferResponse1],
+            decoder=json_decoder[SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserData],
             error_mapper=get_future_account_transaction_history_list_user_data_error_mapper,
             request_options=request_options,
         )
@@ -461,8 +467,11 @@ class AsyncFuturesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[SapiV1FuturesTransferResponse1, GetFutureAccountTransactionHistoryListUserDataErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[
+        SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserData,
+        GetFutureAccountTransactionHistoryListUserDataErrorBody,
+    ]:
         """Weight(IP): 10
 
         Args:
@@ -493,7 +502,7 @@ class AsyncFuturesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
                 param[int | None]("recvWindow", recv_window),
             ],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[SapiV1FuturesTransferResponse1],
+            decoder=async_json_decoder[SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserData],
             error_mapper=get_future_account_transaction_history_list_user_data_error_mapper,
             request_options=request_options,
         )
@@ -508,7 +517,7 @@ class AsyncFuturesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         start_time: int | None = None,
         end_time: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1FuturesHistDataLinkResponse, GetFutureTickLevelOrderbookHistoricalDataDownloadLinkUserDataErrorBody
     ]:
@@ -554,7 +563,7 @@ class AsyncFuturesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1FuturesTransferResponse, NewFutureAccountTransferUserDataErrorBody]:
         """Execute transfer between spot account and futures account.
 

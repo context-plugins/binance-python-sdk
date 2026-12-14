@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -86,7 +87,7 @@ class AsyncRebate:
         end_time: int | None = None,
         page: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1RebateTaxQueryResponse:
         """- The max interval between startTime and endTime is 90 days.
         - If startTime and endTime are not sent, the recent 7 days' data will be returned.
@@ -184,7 +185,7 @@ class AsyncRebateWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         end_time: int | None = None,
         page: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1RebateTaxQueryResponse, GetSpotRebateHistoryRecordsUserDataErrorBody]:
         """- The max interval between startTime and endTime is 90 days.
         - If startTime and endTime are not sent, the recent 7 days' data will be returned.

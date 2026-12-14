@@ -4,7 +4,10 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .sub_account_list3 import SubAccountList3, SubAccountList3Dict
+from .sub_account_list_sapi_v1_sub_account_futures_account_summary_response import (
+    SubAccountListSapiV1SubAccountFuturesAccountSummaryResponse,
+    SubAccountListSapiV1SubAccountFuturesAccountSummaryResponseDict,
+)
 
 
 class SapiV1SubAccountFuturesAccountSummaryResponse(SdkBaseModel):
@@ -16,7 +19,7 @@ class SapiV1SubAccountFuturesAccountSummaryResponse(SdkBaseModel):
     total_unrealized_profit: str = Field(alias="totalUnrealizedProfit")
     total_wallet_balance: str = Field(alias="totalWalletBalance")
     asset: str
-    sub_account_list: list[SubAccountList3] = Field(alias="subAccountList")
+    sub_account_list: list[SubAccountListSapiV1SubAccountFuturesAccountSummaryResponse] = Field(alias="subAccountList")
 
 
 class SapiV1SubAccountFuturesAccountSummaryResponseDict(TypedDict):
@@ -28,4 +31,4 @@ class SapiV1SubAccountFuturesAccountSummaryResponseDict(TypedDict):
     total_unrealized_profit: str
     total_wallet_balance: str
     asset: str
-    sub_account_list: list[SubAccountList3Dict]
+    sub_account_list: list[SubAccountListSapiV1SubAccountFuturesAccountSummaryResponseDict]

@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -96,7 +97,7 @@ class AsyncC2C:
         page: int | None = None,
         rows: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1C2COrderMatchListUserOrderHistoryResponse:
         """- If startTimestamp and endTimestamp are not sent, the recent 30-day data will be returned.
         - The max interval between startTimestamp and endTimestamp is 30 days.
@@ -204,7 +205,7 @@ class AsyncC2CWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         page: int | None = None,
         rows: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1C2COrderMatchListUserOrderHistoryResponse, GetC2CTradeHistoryUserDataErrorBody]:
         """- If startTimestamp and endTimestamp are not sent, the recent 30-day data will be returned.
         - The max interval between startTimestamp and endTimestamp is 30 days.

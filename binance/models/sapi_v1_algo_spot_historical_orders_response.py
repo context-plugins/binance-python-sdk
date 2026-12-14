@@ -3,14 +3,17 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .order17 import Order17, Order17Dict
+from .order_with_algo_id_without_position_side import (
+    OrderWithAlgoIdWithoutPositionSide,
+    OrderWithAlgoIdWithoutPositionSideDict,
+)
 
 
 class SapiV1AlgoSpotHistoricalOrdersResponse(SdkBaseModel):
     total: int
-    orders: list[Order17]
+    orders: list[OrderWithAlgoIdWithoutPositionSide]
 
 
 class SapiV1AlgoSpotHistoricalOrdersResponseDict(TypedDict):
     total: int
-    orders: list[Order17Dict]
+    orders: list[OrderWithAlgoIdWithoutPositionSideDict]

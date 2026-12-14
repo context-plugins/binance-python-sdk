@@ -3,18 +3,21 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .data29 import Data29, Data29Dict
+from .data_sapi_v1_giftcard_buy_code_token_limit_response import (
+    DataSapiV1GiftcardBuyCodeTokenLimitResponse,
+    DataSapiV1GiftcardBuyCodeTokenLimitResponseDict,
+)
 
 
 class SapiV1GiftcardBuyCodeTokenLimitResponse(SdkBaseModel):
     code: str
     message: str
-    data: Data29
+    data: DataSapiV1GiftcardBuyCodeTokenLimitResponse
     success: bool
 
 
 class SapiV1GiftcardBuyCodeTokenLimitResponseDict(TypedDict):
     code: str
     message: str
-    data: Data29Dict
+    data: DataSapiV1GiftcardBuyCodeTokenLimitResponseDict
     success: bool

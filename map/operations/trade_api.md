@@ -4,12 +4,13 @@
 
 Accessor: `client.trade_api` · Source: `binance/apis/trade_api.py` · 23 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.trade_api.account_information_user_data
 
 - **Route**: `GET /api/v3/account`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def account_information_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -28,6 +29,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /api/v3/myTrades`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def account_trade_list_user_data(symbol: str, timestamp: int, signature: str, *, order_id: int | None = None, start_time: int | None = None, end_time: int | None = None, from_id: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `order_id` — query `orderId` · `start_time` — query `startTime` · `end_time` — query `endTime` · `from_id` — query `fromId` · `limit` — query · `recv_window` — query `recvWindow`
@@ -46,6 +48,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /api/v3/allOrders`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def all_orders_user_data(symbol: str, timestamp: int, signature: str, *, order_id: int | None = None, start_time: int | None = None, end_time: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `order_id` — query `orderId` · `start_time` — query `startTime` · `end_time` — query `endTime` · `limit` — query · `recv_window` — query `recvWindow`
@@ -64,6 +67,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /api/v3/orderList`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def cancel_oco_trade(symbol: str, timestamp: int, signature: str, *, order_list_id: int | None = None, list_client_order_id: str | None = None, new_client_order_id: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `order_list_id` — query `orderListId` · `list_client_order_id` — query `listClientOrderId` · `new_client_order_id` — query `newClientOrderId` · `recv_window` — query `recvWindow`
@@ -82,6 +86,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /api/v3/order`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def cancel_order_trade(symbol: str, timestamp: int, signature: str, *, order_id: int | None = None, orig_client_order_id: str | None = None, new_client_order_id: str | None = None, cancel_restrictions: CancelRestrictionsOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `order_id` — query `orderId` · `orig_client_order_id` — query `origClientOrderId` · `new_client_order_id` — query `newClientOrderId` · `cancel_restrictions` — query `cancelRestrictions` · `recv_window` — query `recvWindow`
@@ -101,6 +106,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /api/v3/openOrders`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def cancel_all_open_orders_on_a_symbol_trade(symbol: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -119,7 +125,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /api/v3/order/cancelReplace`
 - **Auth**: `api_key_auth`
-- **Signature**: `def cancel_an_existing_order_and_send_a_new_order_trade(symbol: str, side: SideOrStr, type_: Type1OrStr, cancel_replace_mode: str, timestamp: int, signature: str, *, cancel_restrictions: CancelRestrictionsOrStr | None = None, time_in_force: TimeInForceOrStr | None = None, quantity: float | None = None, quote_order_qty: float | None = None, price: float | None = None, cancel_new_client_order_id: str | None = None, cancel_orig_client_order_id: str | None = None, cancel_order_id: int | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, stop_price: float | None = None, trailing_delta: float | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Server**: `default`
+- **Signature**: `def cancel_an_existing_order_and_send_a_new_order_trade(symbol: str, side: SideOrStr, type_: TypeLimitOrStr, cancel_replace_mode: str, timestamp: int, signature: str, *, cancel_restrictions: CancelRestrictionsOrStr | None = None, time_in_force: TimeInForceOrStr | None = None, quantity: float | None = None, quote_order_qty: float | None = None, price: float | None = None, cancel_new_client_order_id: str | None = None, cancel_orig_client_order_id: str | None = None, cancel_order_id: int | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, stop_price: float | None = None, trailing_delta: float | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `side`, `type_`, `cancel_replace_mode`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `side` — query · `type_` — query `type` · `cancel_replace_mode` — query `cancelReplaceMode` · `timestamp` — query · `signature` — query · `cancel_restrictions` — query `cancelRestrictions` · `time_in_force` — query `timeInForce` · `quantity` — query · `quote_order_qty` — query `quoteOrderQty` · `price` — query · `cancel_new_client_order_id` — query `cancelNewClientOrderId` · `cancel_orig_client_order_id` — query `cancelOrigClientOrderId` · `cancel_order_id` — query `cancelOrderId` · `new_client_order_id` — query `newClientOrderId` · `strategy_id` — query `strategyId` · `strategy_type` — query `strategyType` · `stop_price` — query `stopPrice` · `trailing_delta` — query `trailingDelta` · `iceberg_qty` — query `icebergQty` · `new_order_resp_type` — query `newOrderRespType` · `self_trade_prevention_mode` — query `selfTradePreventionMode` · `recv_window` — query `recvWindow`
 - **Returns (parsed)**: `ApiV3OrderCancelReplaceResponse`
@@ -130,7 +137,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | Type | Source |
 | --- | --- |
 | `SideOrStr` | `binance/models/enums/side.py` |
-| `Type1OrStr` | `binance/models/enums/type1.py` |
+| `TypeLimitOrStr` | `binance/models/enums/type_limit.py` |
 | `CancelRestrictionsOrStr` | `binance/models/enums/cancel_restrictions.py` |
 | `TimeInForceOrStr` | `binance/models/enums/time_in_force.py` |
 | `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
@@ -143,6 +150,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /api/v3/openOrders`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def current_open_orders_user_data(timestamp: int, signature: str, *, symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `symbol` — query · `recv_window` — query `recvWindow`
@@ -161,7 +169,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /api/v3/order`
 - **Auth**: `api_key_auth`
-- **Signature**: `def new_order_trade(symbol: str, side: SideOrStr, type_: Type1OrStr, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, quantity: float | None = None, quote_order_qty: float | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, stop_price: float | None = None, trailing_delta: float | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Server**: `default`
+- **Signature**: `def new_order_trade(symbol: str, side: SideOrStr, type_: TypeLimitOrStr, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, quantity: float | None = None, quote_order_qty: float | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, stop_price: float | None = None, trailing_delta: float | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `side`, `type_`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `side` — query · `type_` — query `type` · `timestamp` — query · `signature` — query · `time_in_force` — query `timeInForce` · `quantity` — query · `quote_order_qty` — query `quoteOrderQty` · `price` — query · `new_client_order_id` — query `newClientOrderId` · `strategy_id` — query `strategyId` · `strategy_type` — query `strategyType` · `stop_price` — query `stopPrice` · `trailing_delta` — query `trailingDelta` · `iceberg_qty` — query `icebergQty` · `new_order_resp_type` — query `newOrderRespType` · `self_trade_prevention_mode` — query `selfTradePreventionMode` · `recv_window` — query `recvWindow`
 - **Returns (parsed)**: `ApiV3OrderResponse`
@@ -172,7 +181,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | Type | Source |
 | --- | --- |
 | `SideOrStr` | `binance/models/enums/side.py` |
-| `Type1OrStr` | `binance/models/enums/type1.py` |
+| `TypeLimitOrStr` | `binance/models/enums/type_limit.py` |
 | `TimeInForceOrStr` | `binance/models/enums/time_in_force.py` |
 | `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
 | `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
@@ -184,6 +193,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /api/v3/orderList/oto`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def new_order_list_oto_trade(symbol: str, working_type: WorkingTypeOrStr, working_side: WorkingSideOrStr, working_price: float, working_quantity: float, working_iceberg_qty: float, pending_type: PendingTypeOrStr, pending_side: PendingSideOrStr, pending_quantity: float, timestamp: int, signature: str, *, list_client_order_id: str | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, working_client_order_id: str | None = None, working_time_in_force: WorkingTimeInForceOrStr | None = None, working_strategy_id: float | None = None, working_strategy_type: int | None = None, pending_client_order_id: str | None = None, pending_price: float | None = None, pending_stop_price: float | None = None, pending_trailing_delta: float | None = None, pending_iceberg_qty: float | None = None, pending_time_in_force: PendingTimeInForceOrStr | None = None, pending_strategy_id: float | None = None, pending_strategy_type: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `working_type`, `working_side`, `working_price`, `working_quantity`, `working_iceberg_qty`, `pending_type`, `pending_side`, `pending_quantity`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `working_type` — query `workingType` · `working_side` — query `workingSide` · `working_price` — query `workingPrice` · `working_quantity` — query `workingQuantity` · `working_iceberg_qty` — query `workingIcebergQty` · `pending_type` — query `pendingType` · `pending_side` — query `pendingSide` · `pending_quantity` — query `pendingQuantity` · `timestamp` — query · `signature` — query · `list_client_order_id` — query `listClientOrderId` · `new_order_resp_type` — query `newOrderRespType` · `self_trade_prevention_mode` — query `selfTradePreventionMode` · `working_client_order_id` — query `workingClientOrderId` · `working_time_in_force` — query `workingTimeInForce` · `working_strategy_id` — query `workingStrategyId` · `working_strategy_type` — query `workingStrategyType` · `pending_client_order_id` — query `pendingClientOrderId` · `pending_price` — query `pendingPrice` · `pending_stop_price` — query `pendingStopPrice` · `pending_trailing_delta` — query `pendingTrailingDelta` · `pending_iceberg_qty` — query `pendingIcebergQty` · `pending_time_in_force` — query `pendingTimeInForce` · `pending_strategy_id` — query `pendingStrategyId` · `pending_strategy_type` — query `pendingStrategyType`
@@ -210,6 +220,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /api/v3/orderList/otoco`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def new_order_list_otoco_trade(symbol: str, working_type: WorkingTypeOrStr, working_side: WorkingSideOrStr, working_price: float, working_quantity: float, working_iceberg_qty: float, pending_side: PendingSideOrStr, pending_quantity: float, pending_above_type: PendingAboveTypeOrStr, timestamp: int, signature: str, *, list_client_order_id: str | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, working_client_order_id: str | None = None, working_time_in_force: WorkingTimeInForceOrStr | None = None, working_strategy_id: float | None = None, working_strategy_type: int | None = None, pending_above_client_order_id: str | None = None, pending_above_price: float | None = None, pending_above_stop_price: float | None = None, pending_above_trailing_delta: float | None = None, pending_above_iceberg_qty: float | None = None, pending_above_time_in_force: PendingAboveTimeInForceOrStr | None = None, pending_above_strategy_id: float | None = None, pending_above_strategy_type: int | None = None, pending_below_type: PendingBelowTypeOrStr | None = None, pending_below_client_order_id: str | None = None, pending_below_price: float | None = None, pending_below_stop_price: float | None = None, pending_below_trailing_delta: float | None = None, pending_below_iceberg_qty: float | None = None, pending_below_time_in_force: PendingBelowTimeInForceOrStr | None = None, pending_below_strategy_id: float | None = None, pending_below_strategy_type: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `working_type`, `working_side`, `working_price`, `working_quantity`, `working_iceberg_qty`, `pending_side`, `pending_quantity`, `pending_above_type`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `working_type` — query `workingType` · `working_side` — query `workingSide` · `working_price` — query `workingPrice` · `working_quantity` — query `workingQuantity` · `working_iceberg_qty` — query `workingIcebergQty` · `pending_side` — query `pendingSide` · `pending_quantity` — query `pendingQuantity` · `pending_above_type` — query `pendingAboveType` · `timestamp` — query · `signature` — query · `list_client_order_id` — query `listClientOrderId` · `new_order_resp_type` — query `newOrderRespType` · `self_trade_prevention_mode` — query `selfTradePreventionMode` · `working_client_order_id` — query `workingClientOrderId` · `working_time_in_force` — query `workingTimeInForce` · `working_strategy_id` — query `workingStrategyId` · `working_strategy_type` — query `workingStrategyType` · `pending_above_client_order_id` — query `pendingAboveClientOrderId` · `pending_above_price` — query `pendingAbovePrice` · `pending_above_stop_price` — query `pendingAboveStopPrice` · `pending_above_trailing_delta` — query `pendingAboveTrailingDelta` · `pending_above_iceberg_qty` — query `pendingAboveIcebergQty` · `pending_above_time_in_force` — query `pendingAboveTimeInForce` · `pending_above_strategy_id` — query `pendingAboveStrategyId` · `pending_above_strategy_type` — query `pendingAboveStrategyType` · `pending_below_type` — query `pendingBelowType` · `pending_below_client_order_id` — query `pendingBelowClientOrderId` · `pending_below_price` — query `pendingBelowPrice` · `pending_below_stop_price` — query `pendingBelowStopPrice` · `pending_below_trailing_delta` — query `pendingBelowTrailingDelta` · `pending_below_iceberg_qty` — query `pendingBelowIcebergQty` · `pending_below_time_in_force` — query `pendingBelowTimeInForce` · `pending_below_strategy_id` — query `pendingBelowStrategyId` · `pending_below_strategy_type` — query `pendingBelowStrategyType` · `recv_window` — query `recvWindow`
@@ -238,6 +249,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /api/v3/orderList/oco`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def new_order_list_oco_trade(symbol: str, side: SideOrStr, quantity: float, above_type: str, below_type: str, timestamp: int, signature: str, *, list_client_order_id: str | None = None, above_client_order_id: str | None = None, above_iceberg_qty: float | None = None, above_price: float | None = None, above_stop_price: float | None = None, above_trailing_delta: float | None = None, above_time_in_force: AboveTimeInForceOrStr | None = None, above_strategy_id: float | None = None, above_strategy_type: int | None = None, below_client_order_id: str | None = None, below_iceberg_qty: float | None = None, below_price: float | None = None, below_stop_price: float | None = None, below_trailing_delta: float | None = None, below_time_in_force: BelowTimeInForceOrStr | None = None, below_strategy_id: float | None = None, below_strategy_type: int | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `side`, `quantity`, `above_type`, `below_type`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `side` — query · `quantity` — query · `above_type` — query `aboveType` · `below_type` — query `belowType` · `timestamp` — query · `signature` — query · `list_client_order_id` — query `listClientOrderId` · `above_client_order_id` — query `aboveClientOrderId` · `above_iceberg_qty` — query `aboveIcebergQty` · `above_price` — query `abovePrice` · `above_stop_price` — query `aboveStopPrice` · `above_trailing_delta` — query `aboveTrailingDelta` · `above_time_in_force` — query `aboveTimeInForce` · `above_strategy_id` — query `aboveStrategyId` · `above_strategy_type` — query `aboveStrategyType` · `below_client_order_id` — query `belowClientOrderId` · `below_iceberg_qty` — query `belowIcebergQty` · `below_price` — query `belowPrice` · `below_stop_price` — query `belowStopPrice` · `below_trailing_delta` — query `belowTrailingDelta` · `below_time_in_force` — query `belowTimeInForce` · `below_strategy_id` — query `belowStrategyId` · `below_strategy_type` — query `belowStrategyType` · `new_order_resp_type` — query `newOrderRespType` · `self_trade_prevention_mode` — query `selfTradePreventionMode` · `recv_window` — query `recvWindow`
@@ -261,7 +273,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /api/v3/sor/order`
 - **Auth**: `api_key_auth`
-- **Signature**: `def new_order_using_sor_trade(symbol: str, side: SideOrStr, type_: Type1OrStr, quantity: float, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Server**: `default`
+- **Signature**: `def new_order_using_sor_trade(symbol: str, side: SideOrStr, type_: TypeLimitOrStr, quantity: float, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `side`, `type_`, `quantity`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `side` — query · `type_` — query `type` · `quantity` — query · `timestamp` — query · `signature` — query · `time_in_force` — query `timeInForce` · `price` — query · `new_client_order_id` — query `newClientOrderId` · `strategy_id` — query `strategyId` · `strategy_type` — query `strategyType` · `iceberg_qty` — query `icebergQty` · `new_order_resp_type` — query `newOrderRespType` · `self_trade_prevention_mode` — query `selfTradePreventionMode` · `recv_window` — query `recvWindow`
 - **Returns (parsed)**: `ApiV3SorOrderResponse`
@@ -272,7 +285,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | Type | Source |
 | --- | --- |
 | `SideOrStr` | `binance/models/enums/side.py` |
-| `Type1OrStr` | `binance/models/enums/type1.py` |
+| `TypeLimitOrStr` | `binance/models/enums/type_limit.py` |
 | `TimeInForceOrStr` | `binance/models/enums/time_in_force.py` |
 | `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
 | `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
@@ -284,6 +297,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /api/v3/myAllocations`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_allocations_user_data(symbol: str, timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, from_allocation_id: int | None = None, limit: int | None = None, order_id: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `from_allocation_id` — query `fromAllocationId` · `limit` — query · `order_id` — query `orderId` · `recv_window` — query `recvWindow`
@@ -302,6 +316,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /api/v3/account/commission`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_commission_rates_user_data(symbol: str, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query
@@ -320,6 +335,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /api/v3/rateLimit/order`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_current_order_count_usage_trade(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -338,6 +354,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /api/v3/orderList`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_oco_user_data(timestamp: int, signature: str, *, order_list_id: int | None = None, orig_client_order_id: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `order_list_id` — query `orderListId` · `orig_client_order_id` — query `origClientOrderId` · `recv_window` — query `recvWindow`
@@ -356,6 +373,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /api/v3/openOrderList`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_open_oco_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -374,6 +392,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /api/v3/order`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_order_user_data(symbol: str, timestamp: int, signature: str, *, order_id: int | None = None, orig_client_order_id: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `order_id` — query `orderId` · `orig_client_order_id` — query `origClientOrderId` · `recv_window` — query `recvWindow`
@@ -392,6 +411,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /api/v3/myPreventedMatches`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_prevented_matches(symbol: str, timestamp: int, signature: str, *, prevented_match_id: int | None = None, order_id: int | None = None, from_prevented_match_id: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `prevented_match_id` — query `preventedMatchId` · `order_id` — query `orderId` · `from_prevented_match_id` — query `fromPreventedMatchId` · `limit` — query · `recv_window` — query `recvWindow`
@@ -410,6 +430,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /api/v3/allOrderList`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_all_oco_user_data(timestamp: int, signature: str, *, from_id: int | None = None, start_time: int | None = None, end_time: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `from_id` — query `fromId` · `start_time` — query `startTime` · `end_time` — query `endTime` · `limit` — query · `recv_window` — query `recvWindow`
@@ -428,18 +449,19 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /api/v3/order/test`
 - **Auth**: `api_key_auth`
-- **Signature**: `def test_new_order_trade(symbol: str, side: SideOrStr, type_: Type1OrStr, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, quantity: float | None = None, quote_order_qty: float | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, stop_price: float | None = None, trailing_delta: float | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, recv_window: int | None = None, compute_commission_rates: bool | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Server**: `default`
+- **Signature**: `def test_new_order_trade(symbol: str, side: SideOrStr, type_: TypeLimitOrStr, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, quantity: float | None = None, quote_order_qty: float | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, stop_price: float | None = None, trailing_delta: float | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, recv_window: int | None = None, compute_commission_rates: bool | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `side`, `type_`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `side` — query · `type_` — query `type` · `timestamp` — query · `signature` — query · `time_in_force` — query `timeInForce` · `quantity` — query · `quote_order_qty` — query `quoteOrderQty` · `price` — query · `new_client_order_id` — query `newClientOrderId` · `strategy_id` — query `strategyId` · `strategy_type` — query `strategyType` · `stop_price` — query `stopPrice` · `trailing_delta` — query `trailingDelta` · `iceberg_qty` — query `icebergQty` · `new_order_resp_type` — query `newOrderRespType` · `recv_window` — query `recvWindow` · `compute_commission_rates` — query `computeCommissionRates`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, TestNewOrderTradeErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], TestNewOrderTradeErrorBody]`
 - **Error**: `TestNewOrderTradeErrorBody` — **Case A (typed)**
 - **Error arms**: `Error` [400, 401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `SideOrStr` | `binance/models/enums/side.py` |
-| `Type1OrStr` | `binance/models/enums/type1.py` |
+| `TypeLimitOrStr` | `binance/models/enums/type_limit.py` |
 | `TimeInForceOrStr` | `binance/models/enums/time_in_force.py` |
 | `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
 | `TestNewOrderTradeErrorBody` | `binance/errors/test_new_order_trade_error.py` |
@@ -449,18 +471,19 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /api/v3/sor/order/test`
 - **Auth**: `api_key_auth`
-- **Signature**: `def test_new_order_using_sor_trade(symbol: str, side: SideOrStr, type_: Type1OrStr, quantity: float, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, compute_commission_rates: bool | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Server**: `default`
+- **Signature**: `def test_new_order_using_sor_trade(symbol: str, side: SideOrStr, type_: TypeLimitOrStr, quantity: float, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, compute_commission_rates: bool | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `side`, `type_`, `quantity`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `side` — query · `type_` — query `type` · `quantity` — query · `timestamp` — query · `signature` — query · `time_in_force` — query `timeInForce` · `price` — query · `new_client_order_id` — query `newClientOrderId` · `strategy_id` — query `strategyId` · `strategy_type` — query `strategyType` · `iceberg_qty` — query `icebergQty` · `new_order_resp_type` — query `newOrderRespType` · `self_trade_prevention_mode` — query `selfTradePreventionMode` · `compute_commission_rates` — query `computeCommissionRates` · `recv_window` — query `recvWindow`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, TestNewOrderUsingSorTradeErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], TestNewOrderUsingSorTradeErrorBody]`
 - **Error**: `TestNewOrderUsingSorTradeErrorBody` — **Case A (typed)**
 - **Error arms**: `Error` [400, 401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `SideOrStr` | `binance/models/enums/side.py` |
-| `Type1OrStr` | `binance/models/enums/type1.py` |
+| `TypeLimitOrStr` | `binance/models/enums/type_limit.py` |
 | `TimeInForceOrStr` | `binance/models/enums/time_in_force.py` |
 | `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
 | `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |

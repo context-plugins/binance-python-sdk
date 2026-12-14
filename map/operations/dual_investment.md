@@ -4,12 +4,13 @@
 
 Accessor: `client.dual_investment` · Source: `binance/apis/dual_investment.py` · 5 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.dual_investment.change_auto_compound_status_user_data
 
 - **Route**: `POST /sapi/v1/dci/product/auto_compound/edit-status`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def change_auto_compound_status_user_data(position_id: int, auto_compound_plan: AutoCompoundPlanOrStr, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `position_id`, `auto_compound_plan`, `timestamp`, `signature`
 - **Params**: `position_id` — query `positionId` · `auto_compound_plan` — query `autoCompoundPlan` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -29,6 +30,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/dci/product/accounts`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def check_dual_investment_accounts_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -47,7 +49,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/dci/product/positions`
 - **Auth**: `api_key_auth`
-- **Signature**: `def get_dual_investment_positions_user_data(timestamp: int, signature: str, *, status: Status2OrStr | None = None, page_size: str | None = None, page_index: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Server**: `default`
+- **Signature**: `def get_dual_investment_positions_user_data(timestamp: int, signature: str, *, status: StatusGetDualInvestmentPositionsUserDataOrStr | None = None, page_size: str | None = None, page_index: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `status` — query · `page_size` — query `pageSize` · `page_index` — query `pageIndex` · `recv_window` — query `recvWindow`
 - **Returns (parsed)**: `SapiV1DciProductPositionsResponse`
@@ -57,7 +60,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Status2OrStr` | `binance/models/enums/status2.py` |
+| `StatusGetDualInvestmentPositionsUserDataOrStr` | `binance/models/enums/status_get_dual_investment_positions_user_data.py` |
 | `SapiV1DciProductPositionsResponse` | `binance/models/sapi_v1_dci_product_positions_response.py` |
 | `GetDualInvestmentPositionsUserDataErrorBody` | `binance/errors/get_dual_investment_positions_user_data_error.py` |
 | `Error` | `binance/models/error.py` |
@@ -66,6 +69,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/dci/product/list`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_dual_investment_product_list_user_data(option_type: OptionTypeOrStr, exercised_coin: str, invest_coin: str, timestamp: int, signature: str, *, page_size: str | None = None, page_index: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `option_type`, `exercised_coin`, `invest_coin`, `timestamp`, `signature`
 - **Params**: `option_type` — query `optionType` · `exercised_coin` — query `exercisedCoin` · `invest_coin` — query `investCoin` · `timestamp` — query · `signature` — query · `page_size` — query `pageSize` · `page_index` — query `pageIndex` · `recv_window` — query `recvWindow`
@@ -85,6 +89,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/dci/product/subscribe`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def subscribe_dual_investment_products_user_data(id_: str, order_id: str, deposit_amount: float, auto_compound_plan: AutoCompoundPlanOrStr, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`, `order_id`, `deposit_amount`, `auto_compound_plan`, `timestamp`, `signature`
 - **Params**: `id_` — query `id` · `order_id` — query `orderId` · `deposit_amount` — query `depositAmount` · `auto_compound_plan` — query `autoCompoundPlan` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`

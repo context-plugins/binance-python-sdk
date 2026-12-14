@@ -4,16 +4,17 @@
 
 Accessor: `client.stream` · Source: `binance/apis/stream.py` · 3 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.stream.close_a_listen_key_user_stream
 
 - **Route**: `DELETE /api/v3/userDataStream`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def close_a_listen_key_user_stream(*, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `listen_key` — query `listenKey`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, CloseAListenKeyUserStreamErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], CloseAListenKeyUserStreamErrorBody]`
 - **Error**: `CloseAListenKeyUserStreamErrorBody` — **Case A (typed)**
 - **Error arms**: `Error` [400] · `RawError` [anything unmapped]
 
@@ -26,6 +27,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /api/v3/userDataStream`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def create_a_listen_key_user_stream(*, request_options: RequestOptionsOrDict | None = None)`
 - **Returns (parsed)**: `ApiV3UserDataStreamResponse`
 - **Returns (raw)**: `ApiResult[ApiV3UserDataStreamResponse, RawError]`
@@ -39,10 +41,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `PUT /api/v3/userDataStream`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def ping_keep_alive_a_listen_key_user_stream(*, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `listen_key` — query `listenKey`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, PingKeepAliveAListenKeyUserStreamApiErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], PingKeepAliveAListenKeyUserStreamApiErrorBody]`
 - **Error**: `PingKeepAliveAListenKeyUserStreamApiErrorBody` — **Case A (typed)**
 - **Error arms**: `Error` [400] · `RawError` [anything unmapped]
 

@@ -4,13 +4,16 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .assets1 import Assets1, Assets1Dict
+from .assets_sapi_v1_sub_account_futures_account_response import (
+    AssetsSapiV1SubAccountFuturesAccountResponse,
+    AssetsSapiV1SubAccountFuturesAccountResponseDict,
+)
 
 
 class SapiV1SubAccountFuturesAccountResponse(SdkBaseModel):
     email: str
     asset: str
-    assets: list[Assets1]
+    assets: list[AssetsSapiV1SubAccountFuturesAccountResponse]
     can_deposit: bool = Field(alias="canDeposit")
     can_trade: bool = Field(alias="canTrade")
     can_withdraw: bool = Field(alias="canWithdraw")
@@ -29,7 +32,7 @@ class SapiV1SubAccountFuturesAccountResponse(SdkBaseModel):
 class SapiV1SubAccountFuturesAccountResponseDict(TypedDict):
     email: str
     asset: str
-    assets: list[Assets1Dict]
+    assets: list[AssetsSapiV1SubAccountFuturesAccountResponseDict]
     can_deposit: bool
     can_trade: bool
     can_withdraw: bool

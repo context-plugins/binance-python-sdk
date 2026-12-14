@@ -1096,7 +1096,7 @@ from .transfer_to_sub_account_of_same_master_for_sub_account_error import (
     TransferToSubAccountOfSameMasterForSubAccountErrorBody,
     transfer_to_sub_account_of_same_master_for_sub_account_error_mapper,
 )
-from .uiklines_error import UiklinesErrorBody, uiklines_error_mapper
+from .ui_klines_error import UiKlinesErrorBody, ui_klines_error_mapper
 from .universal_transfer_for_master_account_error import (
     UniversalTransferForMasterAccountErrorBody,
     universal_transfer_for_master_account_error_mapper,
@@ -1455,7 +1455,7 @@ __all__ = [
     "TransferForSubAccountForMasterAccountErrorBody",
     "TransferToMasterForSubAccountErrorBody",
     "TransferToSubAccountOfSameMasterForSubAccountErrorBody",
-    "UiklinesErrorBody",
+    "UiKlinesErrorBody",
     "UniversalTransferForMasterAccountErrorBody",
     "UniversalTransferHistoryForMasterAccountErrorBody",
     "UpdateIpRestrictionForSubAccountApiKeyForMasterAccountErrorBody",
@@ -1788,7 +1788,7 @@ __all__ = [
     "transfer_for_sub_account_for_master_account_error_mapper",
     "transfer_to_master_for_sub_account_error_mapper",
     "transfer_to_sub_account_of_same_master_for_sub_account_error_mapper",
-    "uiklines_error_mapper",
+    "ui_klines_error_mapper",
     "universal_transfer_for_master_account_error_mapper",
     "universal_transfer_history_for_master_account_error_mapper",
     "update_ip_restriction_for_sub_account_api_key_for_master_account_error_mapper",

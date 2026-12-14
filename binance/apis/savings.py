@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -32,7 +33,7 @@ from ..errors.purchase_fixed_activity_project_user_data_error import (
 )
 from ..models.enums.sort_by import SortByOrStr
 from ..models.enums.status import StatusOrStr
-from ..models.enums.type8 import Type8OrStr
+from ..models.enums.type_get_fixed_activity_project_list_user_data import TypeGetFixedActivityProjectListUserDataOrStr
 from ..models.sapi_v1_lending_customized_fixed_purchase_response import SapiV1LendingCustomizedFixedPurchaseResponse
 from ..models.sapi_v1_lending_position_changed_response import SapiV1LendingPositionChangedResponse
 from ..models.sapi_v1_lending_project_list_response import SapiV1LendingProjectListResponse
@@ -88,7 +89,7 @@ class Savings:
 
     def get_fixed_activity_project_list_user_data(
         self,
-        type_: Type8OrStr,
+        type_: TypeGetFixedActivityProjectListUserDataOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -228,7 +229,7 @@ class AsyncSavings:
         *,
         position_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingPositionChangedResponse:
         """- PositionId is mandatory parameter for fixed position.
 
@@ -263,7 +264,7 @@ class AsyncSavings:
 
     async def get_fixed_activity_project_list_user_data(
         self,
-        type_: Type8OrStr,
+        type_: TypeGetFixedActivityProjectListUserDataOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -274,7 +275,7 @@ class AsyncSavings:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1LendingProjectListResponse]:
         """Weight(IP): 1
 
@@ -322,7 +323,7 @@ class AsyncSavings:
         project_id: str | None = None,
         status: StatusOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1LendingProjectPositionListResponse]:
         """Weight(IP): 1
 
@@ -361,7 +362,7 @@ class AsyncSavings:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingCustomizedFixedPurchaseResponse:
         """Weight(IP): 1
 
@@ -438,7 +439,7 @@ class SavingsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 
     def get_fixed_activity_project_list_user_data(
         self,
-        type_: Type8OrStr,
+        type_: TypeGetFixedActivityProjectListUserDataOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -473,7 +474,7 @@ class SavingsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             http_method="GET",
             url_template=self._server.default("/sapi/v1/lending/project/list"),
             query_params=[
-                param[Type8OrStr]("type", type_),
+                param[TypeGetFixedActivityProjectListUserDataOrStr]("type", type_),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[str | None]("asset", asset),
@@ -583,7 +584,7 @@ class AsyncSavingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         *,
         position_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingPositionChangedResponse, ChangeFixedActivityPositionToDailyPositionUserDataErrorBody]:
         """- PositionId is mandatory parameter for fixed position.
 
@@ -621,7 +622,7 @@ class AsyncSavingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
 
     async def get_fixed_activity_project_list_user_data(
         self,
-        type_: Type8OrStr,
+        type_: TypeGetFixedActivityProjectListUserDataOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -632,7 +633,7 @@ class AsyncSavingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1LendingProjectListResponse], GetFixedActivityProjectListUserDataErrorBody]:
         """Weight(IP): 1
 
@@ -656,7 +657,7 @@ class AsyncSavingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             http_method="GET",
             url_template=self._server.default("/sapi/v1/lending/project/list"),
             query_params=[
-                param[Type8OrStr]("type", type_),
+                param[TypeGetFixedActivityProjectListUserDataOrStr]("type", type_),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[str | None]("asset", asset),
@@ -682,7 +683,7 @@ class AsyncSavingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         project_id: str | None = None,
         status: StatusOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1LendingProjectPositionListResponse], GetFixedActivityProjectPositionUserDataErrorBody]:
         """Weight(IP): 1
 
@@ -723,7 +724,7 @@ class AsyncSavingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingCustomizedFixedPurchaseResponse, PurchaseFixedActivityProjectUserDataErrorBody]:
         """Weight(IP): 1
 

@@ -9,7 +9,7 @@
 > Source: [AutoInvest](binance/apis/auto_invest.py)
 
 <details>
-<summary><code>def change_plan_status(plan_id: int, status: Status1OrStr, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1LendingAutoInvestPlanEditStatusResponse, ChangePlanStatusErrorBody]</code></summary>
+<summary><code>def change_plan_status(plan_id: int, status: StatusChangePlanStatusOrStr, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1LendingAutoInvestPlanEditStatusResponse, ChangePlanStatusErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -35,7 +35,7 @@ Weight(IP): 1
 
 ```python
 result = client.auto_invest.with_raw_response.change_plan_status(
-    1, Status1.ONGOING, 1, "some example string", recv_window=5000
+    1, StatusChangePlanStatus.ONGOING, 1, "some example string", recv_window=5000
 )
 match result:
     case Success(payload=payload):
@@ -48,7 +48,7 @@ match result:
 
 ```python
 result = await async_client.auto_invest.with_raw_response.change_plan_status(
-    1, Status1.ONGOING, 1, "some example string", recv_window=5000
+    1, StatusChangePlanStatus.ONGOING, 1, "some example string", recv_window=5000
 )
 match result:
     case Success(payload=payload):
@@ -68,7 +68,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>plan_id</code> | <code>int</code> | Value sent with the request. |
-| <code>status</code> | <code>[Status1OrStr](binance/models/enums/status1.py)</code> | Value sent with the request. |
+| <code>status</code> | <code>[StatusChangePlanStatusOrStr](binance/models/enums/status_change_plan_status.py)</code> | Value sent with the request. |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
 | <code>recv_window</code> | <code>int \| None</code> | The value cannot be greater than 60000<br>**Default**: <code>None</code> |
@@ -685,7 +685,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def investment_plan_adjustment(plan_id: int, subscription_amount: float, subscription_cycle: SubscriptionCycleOrStr, subscription_start_time: int, source_asset: str, timestamp: int, signature: str, *, subscription_start_day: int | None = None, subscription_start_weekday: SubscriptionStartWeekdayOrStr | None = None, flexible_allowed_to_use: bool | None = None, details: list[Detail1 | Detail1Dict] | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1LendingAutoInvestPlanEditResponse, InvestmentPlanAdjustmentErrorBody]</code></summary>
+<summary><code>def investment_plan_adjustment(plan_id: int, subscription_amount: float, subscription_cycle: SubscriptionCycleOrStr, subscription_start_time: int, source_asset: str, timestamp: int, signature: str, *, subscription_start_day: int | None = None, subscription_start_weekday: SubscriptionStartWeekdayOrStr | None = None, flexible_allowed_to_use: bool | None = None, details: list[DetailWithTargetAsset | DetailWithTargetAssetDict] | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1LendingAutoInvestPlanEditResponse, InvestmentPlanAdjustmentErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -753,7 +753,7 @@ match result:
 | <code>subscription_start_day</code> | <code>int \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>subscription_start_weekday</code> | <code>[SubscriptionStartWeekdayOrStr](binance/models/enums/subscription_start_weekday.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>flexible_allowed_to_use</code> | <code>bool \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
-| <code>details</code> | <code>list&#91;[Detail1](binance/models/detail1.py) \| [Detail1Dict](binance/models/detail1.py)&#93; \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
+| <code>details</code> | <code>list&#91;[DetailWithTargetAsset](binance/models/detail_with_target_asset.py) \| [DetailWithTargetAssetDict](binance/models/detail_with_target_asset.py)&#93; \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>recv_window</code> | <code>int \| None</code> | The value cannot be greater than 60000<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](binance/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -787,7 +787,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def investment_plan_creation_user_data(source_type: SourceTypeOrStr, plan_type: PlanTypeOrStr, subscription_amount: float, subscription_cycle: SubscriptionCycleOrStr, subscription_start_time: int, source_asset: str, details: list[Detail1 | Detail1Dict], timestamp: int, signature: str, *, request_id: str | None = None, index_id: int | None = None, subscription_start_day: int | None = None, subscription_start_weekday: SubscriptionStartWeekdayOrStr | None = None, flexible_allowed_to_use: bool | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1LendingAutoInvestPlanAddResponse, InvestmentPlanCreationUserDataErrorBody]</code></summary>
+<summary><code>def investment_plan_creation_user_data(source_type: SourceTypeOrStr, plan_type: PlanTypeOrStr, subscription_amount: float, subscription_cycle: SubscriptionCycleOrStr, subscription_start_time: int, source_asset: str, details: list[DetailWithTargetAsset | DetailWithTargetAssetDict], timestamp: int, signature: str, *, request_id: str | None = None, index_id: int | None = None, subscription_start_day: int | None = None, subscription_start_weekday: SubscriptionStartWeekdayOrStr | None = None, flexible_allowed_to_use: bool | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1LendingAutoInvestPlanAddResponse, InvestmentPlanCreationUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -819,7 +819,7 @@ result = client.auto_invest.with_raw_response.investment_plan_creation_user_data
     SubscriptionCycle.H1,
     1,
     "USDT",
-    [Detail1()],
+    [DetailWithTargetAsset()],
     1,
     "some example string",
     flexible_allowed_to_use=True,
@@ -842,7 +842,7 @@ result = await async_client.auto_invest.with_raw_response.investment_plan_creati
     SubscriptionCycle.H1,
     1,
     "USDT",
-    [Detail1()],
+    [DetailWithTargetAsset()],
     1,
     "some example string",
     flexible_allowed_to_use=True,
@@ -871,7 +871,7 @@ match result:
 | <code>subscription_cycle</code> | <code>[SubscriptionCycleOrStr](binance/models/enums/subscription_cycle.py)</code> | Value sent with the request. |
 | <code>subscription_start_time</code> | <code>int</code> | Value sent with the request. |
 | <code>source_asset</code> | <code>str</code> | Value sent with the request. |
-| <code>details</code> | <code>list&#91;[Detail1](binance/models/detail1.py) \| [Detail1Dict](binance/models/detail1.py)&#93;</code> | Value sent with the request. |
+| <code>details</code> | <code>list&#91;[DetailWithTargetAsset](binance/models/detail_with_target_asset.py) \| [DetailWithTargetAssetDict](binance/models/detail_with_target_asset.py)&#93;</code> | Value sent with the request. |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
 | <code>request_id</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
@@ -912,7 +912,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def one_time_transaction_trade(source_type: str, subscription_amount: float, source_asset: str, timestamp: int, signature: str, *, request_id: str | None = None, flexible_allowed_to_use: bool | None = None, plan_id: int | None = None, index_id: int | None = None, details: list[Detail5 | Detail5Dict] | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1LendingAutoInvestOneOffResponse, OneTimeTransactionTradeErrorBody]</code></summary>
+<summary><code>def one_time_transaction_trade(source_type: str, subscription_amount: float, source_asset: str, timestamp: int, signature: str, *, request_id: str | None = None, flexible_allowed_to_use: bool | None = None, plan_id: int | None = None, index_id: int | None = None, details: list[DetailOneTimeTransactionTrade | DetailOneTimeTransactionTradeDict] | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1LendingAutoInvestOneOffResponse, OneTimeTransactionTradeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -997,7 +997,7 @@ match result:
 | <code>flexible_allowed_to_use</code> | <code>bool \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>plan_id</code> | <code>int \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>index_id</code> | <code>int \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
-| <code>details</code> | <code>list&#91;[Detail5](binance/models/detail5.py) \| [Detail5Dict](binance/models/detail5.py)&#93; \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
+| <code>details</code> | <code>list&#91;[DetailOneTimeTransactionTrade](binance/models/detail_one_time_transaction_trade.py) \| [DetailOneTimeTransactionTradeDict](binance/models/detail_one_time_transaction_trade.py)&#93; \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>recv_window</code> | <code>int \| None</code> | The value cannot be greater than 60000<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](binance/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -1611,7 +1611,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def query_subscription_transaction_history(timestamp: int, signature: str, *, plan_id: int | None = None, start_time: int | None = None, end_time: int | None = None, target_asset: int | None = None, plan_type: PlanType1OrStr | None = None, size: int | None = None, current: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[SapiV1LendingAutoInvestHistoryListResponse], QuerySubscriptionTransactionHistoryErrorBody]</code></summary>
+<summary><code>def query_subscription_transaction_history(timestamp: int, signature: str, *, plan_id: int | None = None, start_time: int | None = None, end_time: int | None = None, target_asset: int | None = None, plan_type: PlanTypeQuerySubscriptionTransactionHistoryOrStr | None = None, size: int | None = None, current: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[SapiV1LendingAutoInvestHistoryListResponse], QuerySubscriptionTransactionHistoryErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1675,7 +1675,7 @@ match result:
 | <code>start_time</code> | <code>int \| None</code> | UTC timestamp in ms<br>**Default**: <code>None</code> |
 | <code>end_time</code> | <code>int \| None</code> | UTC timestamp in ms<br>**Default**: <code>None</code> |
 | <code>target_asset</code> | <code>int \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
-| <code>plan_type</code> | <code>[PlanType1OrStr](binance/models/enums/plan_type1.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
+| <code>plan_type</code> | <code>[PlanTypeQuerySubscriptionTransactionHistoryOrStr](binance/models/enums/plan_type_query_subscription_transaction_history.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>size</code> | <code>int \| None</code> | Default:10 Max:100<br>**Default**: <code>None</code> |
 | <code>current</code> | <code>int \| None</code> | Current querying page. Start from 1. Default:1<br>**Default**: <code>None</code> |
 | <code>recv_window</code> | <code>int \| None</code> | The value cannot be greater than 60000<br>**Default**: <code>None</code> |
@@ -4644,7 +4644,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_crypto_loans_income_history_user_data(timestamp: int, signature: str, *, asset: str | None = None, type_: Type9OrStr | None = None, start_time: int | None = None, end_time: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[SapiV1LoanIncomeResponse], GetCryptoLoansIncomeHistoryUserDataErrorBody]</code></summary>
+<summary><code>def get_crypto_loans_income_history_user_data(timestamp: int, signature: str, *, asset: str | None = None, type_: TypeGetCryptoLoansIncomeHistoryUserDataOrStr | None = None, start_time: int | None = None, end_time: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[SapiV1LoanIncomeResponse], GetCryptoLoansIncomeHistoryUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -4706,7 +4706,7 @@ match result:
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
 | <code>asset</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
-| <code>type_</code> | <code>[Type9OrStr](binance/models/enums/type9.py) \| None</code> | All types will be returned by default.<br>  * `borrowIn`<br>  * `collateralSpent`<br>  * `repayAmount`<br>  * `collateralReturn` - Collateral return after repayment<br>  * `addCollateral`<br>  * `removeCollateral`<br>  * `collateralReturnAfterLiquidation`<br>**Default**: <code>None</code> |
+| <code>type_</code> | <code>[TypeGetCryptoLoansIncomeHistoryUserDataOrStr](binance/models/enums/type_get_crypto_loans_income_history_user_data.py) \| None</code> | All types will be returned by default.<br>  * `borrowIn`<br>  * `collateralSpent`<br>  * `repayAmount`<br>  * `collateralReturn` - Collateral return after repayment<br>  * `addCollateral`<br>  * `removeCollateral`<br>  * `collateralReturnAfterLiquidation`<br>**Default**: <code>None</code> |
 | <code>start_time</code> | <code>int \| None</code> | UTC timestamp in ms<br>**Default**: <code>None</code> |
 | <code>end_time</code> | <code>int \| None</code> | UTC timestamp in ms<br>**Default**: <code>None</code> |
 | <code>limit</code> | <code>int \| None</code> | default 20, max 100<br>**Default**: <code>None</code> |
@@ -5774,7 +5774,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_dual_investment_positions_user_data(timestamp: int, signature: str, *, status: Status2OrStr | None = None, page_size: str | None = None, page_index: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1DciProductPositionsResponse, GetDualInvestmentPositionsUserDataErrorBody]</code></summary>
+<summary><code>def get_dual_investment_positions_user_data(timestamp: int, signature: str, *, status: StatusGetDualInvestmentPositionsUserDataOrStr | None = None, page_size: str | None = None, page_index: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1DciProductPositionsResponse, GetDualInvestmentPositionsUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -5834,7 +5834,7 @@ match result:
 | --- | --- | --- |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
-| <code>status</code> | <code>[Status2OrStr](binance/models/enums/status2.py) \| None</code> | - PENDING: Products are purchasing, will give results later;<br>- PURCHASE_SUCCESS: purchase successfully;<br>- SETTLED: Products are finish settling;<br>- PURCHASE_FAIL: fail to purchase;<br>- REFUNDING: refund ongoing;<br>- REFUND_SUCCESS: refund to spot account successfully;<br>- SETTLING: Products are settling.<br>If don't fill this field, will response all the position status.<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[StatusGetDualInvestmentPositionsUserDataOrStr](binance/models/enums/status_get_dual_investment_positions_user_data.py) \| None</code> | - PENDING: Products are purchasing, will give results later;<br>- PURCHASE_SUCCESS: purchase successfully;<br>- SETTLED: Products are finish settling;<br>- PURCHASE_FAIL: fail to purchase;<br>- REFUNDING: refund ongoing;<br>- REFUND_SUCCESS: refund to spot account successfully;<br>- SETTLING: Products are settling.<br>If don't fill this field, will response all the position status.<br>**Default**: <code>None</code> |
 | <code>page_size</code> | <code>str \| None</code> | MIN 1, MAX 100; Default 100<br>**Default**: <code>None</code> |
 | <code>page_index</code> | <code>int \| None</code> | Page number, default is first page, start form 1<br>**Default**: <code>None</code> |
 | <code>recv_window</code> | <code>int \| None</code> | The value cannot be greater than 60000<br>**Default**: <code>None</code> |
@@ -6272,7 +6272,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Futures](binance/apis/futures.py)
 
 <details>
-<summary><code>def get_future_account_transaction_history_list_user_data(asset: str, start_time: int, timestamp: int, signature: str, *, end_time: int | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1FuturesTransferResponse1, GetFutureAccountTransactionHistoryListUserDataErrorBody]</code></summary>
+<summary><code>def get_future_account_transaction_history_list_user_data(asset: str, start_time: int, timestamp: int, signature: str, *, end_time: int | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserData, GetFutureAccountTransactionHistoryListUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -6300,7 +6300,8 @@ result = client.futures.with_raw_response.get_future_account_transaction_history
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SapiV1FuturesTransferResponse1
+        # TODO: Handle 'payload' of type SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserData
+        ...
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetFutureAccountTransactionHistoryListUserDataErrorBody
 ```
@@ -6313,7 +6314,8 @@ result = await async_client.futures.with_raw_response.get_future_account_transac
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SapiV1FuturesTransferResponse1
+        # TODO: Handle 'payload' of type SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserData
+        ...
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetFutureAccountTransactionHistoryListUserDataErrorBody
 ```
@@ -6346,9 +6348,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;[SapiV1FuturesTransferResponse1](binance/models/sapi_v1_futures_transfer_response1.py), [GetFutureAccountTransactionHistoryListUserDataErrorBody](binance/errors/get_future_account_transaction_history_list_user_data_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;[SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserData](binance/models/sapi_v1_futures_transfer_response_get_future_account_transaction_history_list_user_data.py), [GetFutureAccountTransactionHistoryListUserDataErrorBody](binance/errors/get_future_account_transaction_history_list_user_data_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SapiV1FuturesTransferResponse1](binance/models/sapi_v1_futures_transfer_response1.py)</code> -- Futures Transfer Query
+**On `Success`**: `payload` is <code>[SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserData](binance/models/sapi_v1_futures_transfer_response_get_future_account_transaction_history_list_user_data.py)</code> -- Futures Transfer Query
 
 **On `Failure`**: `error` is <code>[GetFutureAccountTransactionHistoryListUserDataErrorBody](binance/errors/get_future_account_transaction_history_list_user_data_error.py)</code>
 
@@ -7795,7 +7797,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [IsolatedMarginStream](binance/apis/isolated_margin_stream.py)
 
 <details>
-<summary><code>def close_a_listen_key_user_stream_3(*, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, CloseAListenKeyUserStream3ErrorBody]</code></summary>
+<summary><code>def close_a_listen_key_user_stream_3(*, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], CloseAListenKeyUserStream3ErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -7825,7 +7827,7 @@ result = client.isolated_margin_stream.with_raw_response.close_a_listen_key_user
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CloseAListenKeyUserStream3ErrorBody
 ```
@@ -7838,7 +7840,7 @@ result = await async_client.isolated_margin_stream.with_raw_response.close_a_lis
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CloseAListenKeyUserStream3ErrorBody
 ```
@@ -7864,9 +7866,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;Any, [CloseAListenKeyUserStream3ErrorBody](binance/errors/close_a_listen_key_user_stream3_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;dict&#91;str, Any&#93;, [CloseAListenKeyUserStream3ErrorBody](binance/errors/close_a_listen_key_user_stream3_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- OK
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- OK
 
 **On `Failure`**: `error` is <code>[CloseAListenKeyUserStream3ErrorBody](binance/errors/close_a_listen_key_user_stream3_error.py)</code>
 
@@ -7966,7 +7968,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def ping_keep_alive_a_listen_key_user_stream(*, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, PingKeepAliveAListenKeyUserStreamErrorBody]</code></summary>
+<summary><code>def ping_keep_alive_a_listen_key_user_stream(*, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], PingKeepAliveAListenKeyUserStreamErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -7996,7 +7998,7 @@ result = client.isolated_margin_stream.with_raw_response.ping_keep_alive_a_liste
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type PingKeepAliveAListenKeyUserStreamErrorBody
 ```
@@ -8009,7 +8011,7 @@ result = await async_client.isolated_margin_stream.with_raw_response.ping_keep_a
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type PingKeepAliveAListenKeyUserStreamErrorBody
 ```
@@ -8035,9 +8037,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;Any, [PingKeepAliveAListenKeyUserStreamErrorBody](binance/errors/ping_keep_alive_a_listen_key_user_stream_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;dict&#91;str, Any&#93;, [PingKeepAliveAListenKeyUserStreamErrorBody](binance/errors/ping_keep_alive_a_listen_key_user_stream_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- OK
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- OK
 
 **On `Failure`**: `error` is <code>[PingKeepAliveAListenKeyUserStreamErrorBody](binance/errors/ping_keep_alive_a_listen_key_user_stream_error.py)</code>
 
@@ -8778,7 +8780,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_cross_margin_transfer_history_user_data(timestamp: int, signature: str, *, asset: str | None = None, type_: Type2OrStr | None = None, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, isolated_symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1MarginTransferResponse, GetCrossMarginTransferHistoryUserDataErrorBody]</code></summary>
+<summary><code>def get_cross_margin_transfer_history_user_data(timestamp: int, signature: str, *, asset: str | None = None, type_: TypeGetCrossMarginTransferHistoryUserDataOrStr | None = None, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, isolated_symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1MarginTransferResponse, GetCrossMarginTransferHistoryUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -8841,7 +8843,7 @@ match result:
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
 | <code>asset</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
-| <code>type_</code> | <code>[Type2OrStr](binance/models/enums/type2.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
+| <code>type_</code> | <code>[TypeGetCrossMarginTransferHistoryUserDataOrStr](binance/models/enums/type_get_cross_margin_transfer_history_user_data.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>start_time</code> | <code>int \| None</code> | UTC timestamp in ms<br>**Default**: <code>None</code> |
 | <code>end_time</code> | <code>int \| None</code> | UTC timestamp in ms<br>**Default**: <code>None</code> |
 | <code>current</code> | <code>int \| None</code> | Current querying page. Start from 1. Default:1<br>**Default**: <code>None</code> |
@@ -9464,7 +9466,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_cross_or_isolated_margin_capital_flow_user_data(timestamp: int, signature: str, *, asset: str | None = None, symbol: str | None = None, type_: Type3OrStr | None = None, start_time: int | None = None, end_time: int | None = None, from_id: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[SapiV1MarginCapitalFlowResponse], GetCrossOrIsolatedMarginCapitalFlowUserDataErrorBody]</code></summary>
+<summary><code>def get_cross_or_isolated_margin_capital_flow_user_data(timestamp: int, signature: str, *, asset: str | None = None, symbol: str | None = None, type_: TypeGetCrossOrIsolatedMarginCapitalFlowUserDataOrStr | None = None, start_time: int | None = None, end_time: int | None = None, from_id: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[SapiV1MarginCapitalFlowResponse], GetCrossOrIsolatedMarginCapitalFlowUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -9526,7 +9528,7 @@ match result:
 | <code>signature</code> | <code>str</code> | Signature |
 | <code>asset</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>symbol</code> | <code>str \| None</code> | Required when querying isolated data<br>**Default**: <code>None</code> |
-| <code>type_</code> | <code>[Type3OrStr](binance/models/enums/type3.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
+| <code>type_</code> | <code>[TypeGetCrossOrIsolatedMarginCapitalFlowUserDataOrStr](binance/models/enums/type_get_cross_or_isolated_margin_capital_flow_user_data.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>start_time</code> | <code>int \| None</code> | Only supports querying the data of the last 90 days<br>**Default**: <code>None</code> |
 | <code>end_time</code> | <code>int \| None</code> | UTC timestamp in ms<br>**Default**: <code>None</code> |
 | <code>from_id</code> | <code>int \| None</code> | If fromId is set, the data with id > fromId will be returned. Otherwise the latest data will be returned<br>**Default**: <code>None</code> |
@@ -10092,7 +10094,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def margin_account_new_oto_trade(symbol: str, working_type: WorkingTypeOrStr, working_side: WorkingSideOrStr, working_price: float, working_quantity: float, working_iceberg_qty: float, pending_type: PendingTypeOrStr, pending_side: PendingSideOrStr, pending_quantity: float, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, list_client_order_id: str | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, side_effect_type: SideEffectType1OrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, auto_repay_at_cancel: bool | None = None, working_client_order_id: str | None = None, working_time_in_force: WorkingTimeInForceOrStr | None = None, pending_client_order_id: str | None = None, pending_price: float | None = None, pending_stop_price: float | None = None, pending_trailing_delta: float | None = None, pending_iceberg_qty: float | None = None, pending_time_in_force: PendingTimeInForceOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1MarginOrderOtoResponse, MarginAccountNewOtoTradeErrorBody]</code></summary>
+<summary><code>def margin_account_new_oto_trade(symbol: str, working_type: WorkingTypeOrStr, working_side: WorkingSideOrStr, working_price: float, working_quantity: float, working_iceberg_qty: float, pending_type: PendingTypeOrStr, pending_side: PendingSideOrStr, pending_quantity: float, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, list_client_order_id: str | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, side_effect_type: SideEffectTypeWithoutAutorepayOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, auto_repay_at_cancel: bool | None = None, working_client_order_id: str | None = None, working_time_in_force: WorkingTimeInForceOrStr | None = None, pending_client_order_id: str | None = None, pending_price: float | None = None, pending_stop_price: float | None = None, pending_trailing_delta: float | None = None, pending_iceberg_qty: float | None = None, pending_time_in_force: PendingTimeInForceOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1MarginOrderOtoResponse, MarginAccountNewOtoTradeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10194,7 +10196,7 @@ match result:
 | <code>is_isolated</code> | <code>[IsIsolatedOrStr](binance/models/enums/is_isolated.py) \| None</code> | * `TRUE` - For isolated margin<br>* `FALSE` - Default, not for isolated margin<br>**Default**: <code>None</code> |
 | <code>list_client_order_id</code> | <code>str \| None</code> | Arbitrary unique ID among open order lists. Automatically generated if not sent.<br>A new order list with the same `listClientOrderId` is accepted only when the previous one is filled or completely expired.<br>`listClientOrderId` is distinct from the `workingClientOrderId` and the `pendingClientOrderId`.<br>**Default**: <code>None</code> |
 | <code>new_order_resp_type</code> | <code>[NewOrderRespTypeOrStr](binance/models/enums/new_order_resp_type.py) \| None</code> | Set the response JSON.<br>**Default**: <code>None</code> |
-| <code>side_effect_type</code> | <code>[SideEffectType1OrStr](binance/models/enums/side_effect_type1.py) \| None</code> | Default `NO_SIDE_EFFECT`<br>**Default**: <code>None</code> |
+| <code>side_effect_type</code> | <code>[SideEffectTypeWithoutAutorepayOrStr](binance/models/enums/side_effect_type_without_autorepay.py) \| None</code> | Default `NO_SIDE_EFFECT`<br>**Default**: <code>None</code> |
 | <code>self_trade_prevention_mode</code> | <code>[SelfTradePreventionModeOrStr](binance/models/enums/self_trade_prevention_mode.py) \| None</code> | The allowed enums is dependent on what is configured on the symbol. The possible supported values are EXPIRE_TAKER, EXPIRE_MAKER, EXPIRE_BOTH, NONE.<br>**Default**: <code>None</code> |
 | <code>auto_repay_at_cancel</code> | <code>bool \| None</code> | Only when MARGIN_BUY order takes effect, true means that the debt generated by the order needs to be repay after the order is cancelled. The default is true<br>**Default**: <code>None</code> |
 | <code>working_client_order_id</code> | <code>str \| None</code> | Arbitrary unique ID among open orders for the working order. Automatically generated if not sent.<br>**Default**: <code>None</code> |
@@ -10237,7 +10239,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def margin_account_new_otoco_trade(symbol: str, working_type: WorkingTypeOrStr, working_side: WorkingSideOrStr, working_price: float, working_quantity: float, working_iceberg_qty: float, pending_side: PendingSideOrStr, pending_quantity: float, pending_above_type: PendingAboveTypeOrStr, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, side_effect_type: SideEffectType1OrStr | None = None, auto_repay_at_cancel: bool | None = None, list_client_order_id: str | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, working_client_order_id: str | None = None, working_time_in_force: WorkingTimeInForceOrStr | None = None, pending_above_client_order_id: str | None = None, pending_above_price: float | None = None, pending_above_stop_price: float | None = None, pending_above_trailing_delta: float | None = None, pending_above_iceberg_qty: float | None = None, pending_above_time_in_force: PendingAboveTimeInForceOrStr | None = None, pending_below_type: PendingBelowTypeOrStr | None = None, pending_below_client_order_id: str | None = None, pending_below_price: float | None = None, pending_below_stop_price: float | None = None, pending_below_trailing_delta: float | None = None, pending_below_iceberg_qty: float | None = None, pending_below_time_in_force: PendingBelowTimeInForceOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1MarginOrderOtocoResponse, MarginAccountNewOtocoTradeErrorBody]</code></summary>
+<summary><code>def margin_account_new_otoco_trade(symbol: str, working_type: WorkingTypeOrStr, working_side: WorkingSideOrStr, working_price: float, working_quantity: float, working_iceberg_qty: float, pending_side: PendingSideOrStr, pending_quantity: float, pending_above_type: PendingAboveTypeOrStr, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, side_effect_type: SideEffectTypeWithoutAutorepayOrStr | None = None, auto_repay_at_cancel: bool | None = None, list_client_order_id: str | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, working_client_order_id: str | None = None, working_time_in_force: WorkingTimeInForceOrStr | None = None, pending_above_client_order_id: str | None = None, pending_above_price: float | None = None, pending_above_stop_price: float | None = None, pending_above_trailing_delta: float | None = None, pending_above_iceberg_qty: float | None = None, pending_above_time_in_force: PendingAboveTimeInForceOrStr | None = None, pending_below_type: PendingBelowTypeOrStr | None = None, pending_below_client_order_id: str | None = None, pending_below_price: float | None = None, pending_below_stop_price: float | None = None, pending_below_trailing_delta: float | None = None, pending_below_iceberg_qty: float | None = None, pending_below_time_in_force: PendingBelowTimeInForceOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1MarginOrderOtocoResponse, MarginAccountNewOtocoTradeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10337,7 +10339,7 @@ match result:
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
 | <code>is_isolated</code> | <code>[IsIsolatedOrStr](binance/models/enums/is_isolated.py) \| None</code> | * `TRUE` - For isolated margin<br>* `FALSE` - Default, not for isolated margin<br>**Default**: <code>None</code> |
-| <code>side_effect_type</code> | <code>[SideEffectType1OrStr](binance/models/enums/side_effect_type1.py) \| None</code> | Default `NO_SIDE_EFFECT`<br>**Default**: <code>None</code> |
+| <code>side_effect_type</code> | <code>[SideEffectTypeWithoutAutorepayOrStr](binance/models/enums/side_effect_type_without_autorepay.py) \| None</code> | Default `NO_SIDE_EFFECT`<br>**Default**: <code>None</code> |
 | <code>auto_repay_at_cancel</code> | <code>bool \| None</code> | Only when MARGIN_BUY order takes effect, true means that the debt generated by the order needs to be repay after the order is cancelled. The default is true<br>**Default**: <code>None</code> |
 | <code>list_client_order_id</code> | <code>str \| None</code> | Arbitrary unique ID among open order lists. Automatically generated if not sent.<br>A new order list with the same `listClientOrderId` is accepted only when the previous one is filled or completely expired.<br>`listClientOrderId` is distinct from the `workingClientOrderId` and the `pendingClientOrderId`.<br>**Default**: <code>None</code> |
 | <code>new_order_resp_type</code> | <code>[NewOrderRespTypeOrStr](binance/models/enums/new_order_resp_type.py) \| None</code> | Set the response JSON.<br>**Default**: <code>None</code> |
@@ -10389,7 +10391,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def margin_account_new_order_trade(symbol: str, side: SideOrStr, type_: Type1OrStr, quantity: float, auto_repay_at_cancel: bool, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, quote_order_qty: float | None = None, price: float | None = None, stop_price: float | None = None, new_client_order_id: str | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, side_effect_type: SideEffectTypeOrStr | None = None, time_in_force: TimeInForceOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1MarginOrderResponse, MarginAccountNewOrderTradeErrorBody]</code></summary>
+<summary><code>def margin_account_new_order_trade(symbol: str, side: SideOrStr, type_: TypeLimitOrStr, quantity: float, auto_repay_at_cancel: bool, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, quote_order_qty: float | None = None, price: float | None = None, stop_price: float | None = None, new_client_order_id: str | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, side_effect_type: SideEffectTypeOrStr | None = None, time_in_force: TimeInForceOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1MarginOrderResponse, MarginAccountNewOrderTradeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10417,7 +10419,7 @@ Weight(UID): 6
 result = client.margin.with_raw_response.margin_account_new_order_trade(
     "BNBUSDT",
     Side.SELL,
-    Type1.LIMIT,
+    TypeLimit.LIMIT,
     1,
     True,
     1,
@@ -10441,7 +10443,7 @@ match result:
 result = await async_client.margin.with_raw_response.margin_account_new_order_trade(
     "BNBUSDT",
     Side.SELL,
-    Type1.LIMIT,
+    TypeLimit.LIMIT,
     1,
     True,
     1,
@@ -10471,7 +10473,7 @@ match result:
 | --- | --- | --- |
 | <code>symbol</code> | <code>str</code> | Trading symbol, e.g. BNBUSDT |
 | <code>side</code> | <code>[SideOrStr](binance/models/enums/side.py)</code> | Value sent with the request. |
-| <code>type_</code> | <code>[Type1OrStr](binance/models/enums/type1.py)</code> | Order type |
+| <code>type_</code> | <code>[TypeLimitOrStr](binance/models/enums/type_limit.py)</code> | Order type |
 | <code>quantity</code> | <code>float</code> | Value sent with the request. |
 | <code>auto_repay_at_cancel</code> | <code>bool</code> | Value sent with the request. |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
@@ -10714,7 +10716,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def margin_manual_liquidation_margin(type_: Type4OrStr, timestamp: int, signature: str, *, symbol: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[SapiV1MarginManualLiquidationResponse], MarginManualLiquidationMarginErrorBody]</code></summary>
+<summary><code>def margin_manual_liquidation_margin(type_: TypeMarginOrStr, timestamp: int, signature: str, *, symbol: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[SapiV1MarginManualLiquidationResponse], MarginManualLiquidationMarginErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10740,7 +10742,7 @@ Weight(UID): 3000
 
 ```python
 result = client.margin.with_raw_response.margin_manual_liquidation_margin(
-    Type4.MARGIN, 1, "some example string", symbol="BTCUSDT"
+    TypeMargin.MARGIN, 1, "some example string", symbol="BTCUSDT"
 )
 match result:
     case Success(payload=payload):
@@ -10753,7 +10755,7 @@ match result:
 
 ```python
 result = await async_client.margin.with_raw_response.margin_manual_liquidation_margin(
-    Type4.MARGIN, 1, "some example string", symbol="BTCUSDT"
+    TypeMargin.MARGIN, 1, "some example string", symbol="BTCUSDT"
 )
 match result:
     case Success(payload=payload):
@@ -10772,7 +10774,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>type_</code> | <code>[Type4OrStr](binance/models/enums/type4.py)</code> | Value sent with the request. |
+| <code>type_</code> | <code>[TypeMarginOrStr](binance/models/enums/type_margin.py)</code> | Value sent with the request. |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
 | <code>symbol</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
@@ -12240,7 +12242,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def query_margin_available_inventory_user_data(type_: Type4OrStr, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1MarginAvailableInventoryResponse, QueryMarginAvailableInventoryUserDataErrorBody]</code></summary>
+<summary><code>def query_margin_available_inventory_user_data(type_: TypeMarginOrStr, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1MarginAvailableInventoryResponse, QueryMarginAvailableInventoryUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -12266,7 +12268,7 @@ Weight(UID): 50
 
 ```python
 result = client.margin.with_raw_response.query_margin_available_inventory_user_data(
-    Type4.MARGIN, 1, "some example string"
+    TypeMargin.MARGIN, 1, "some example string"
 )
 match result:
     case Success(payload=payload):
@@ -12279,7 +12281,7 @@ match result:
 
 ```python
 result = await async_client.margin.with_raw_response.query_margin_available_inventory_user_data(
-    Type4.MARGIN, 1, "some example string"
+    TypeMargin.MARGIN, 1, "some example string"
 )
 match result:
     case Success(payload=payload):
@@ -12298,7 +12300,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>type_</code> | <code>[Type4OrStr](binance/models/enums/type4.py)</code> | Value sent with the request. |
+| <code>type_</code> | <code>[TypeMarginOrStr](binance/models/enums/type_margin.py)</code> | Value sent with the request. |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](binance/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -12607,7 +12609,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def query_borrow_repay_records_in_margin_account_user_data(asset: str, type_: str, timestamp: int, signature: str, *, isolated_symbol: str | None = None, tx_id: int | None = None, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1MarginBorrowRepayResponse1, QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody]</code></summary>
+<summary><code>def query_borrow_repay_records_in_margin_account_user_data(asset: str, type_: str, timestamp: int, signature: str, *, isolated_symbol: str | None = None, tx_id: int | None = None, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData, QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -12642,7 +12644,8 @@ result = client.margin.with_raw_response.query_borrow_repay_records_in_margin_ac
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SapiV1MarginBorrowRepayResponse1
+        # TODO: Handle 'payload' of type SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData
+        ...
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody
 ```
@@ -12655,7 +12658,8 @@ result = await async_client.margin.with_raw_response.query_borrow_repay_records_
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SapiV1MarginBorrowRepayResponse1
+        # TODO: Handle 'payload' of type SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData
+        ...
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody
 ```
@@ -12691,9 +12695,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;[SapiV1MarginBorrowRepayResponse1](binance/models/sapi_v1_margin_borrow_repay_response1.py), [QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody](binance/errors/query_borrow_repay_records_in_margin_account_user_data_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;[SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData](binance/models/sapi_v1_margin_borrow_repay_response_query_borrow_repay_records_in_margin_account_user_data.py), [QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody](binance/errors/query_borrow_repay_records_in_margin_account_user_data_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SapiV1MarginBorrowRepayResponse1](binance/models/sapi_v1_margin_borrow_repay_response1.py)</code> -- Margin account borrow/repay
+**On `Success`**: `payload` is <code>[SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData](binance/models/sapi_v1_margin_borrow_repay_response_query_borrow_repay_records_in_margin_account_user_data.py)</code> -- Margin account borrow/repay
 
 **On `Failure`**: `error` is <code>[QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody](binance/errors/query_borrow_repay_records_in_margin_account_user_data_error.py)</code>
 
@@ -12713,7 +12717,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data(timestamp: int, signature: str, *, spot_bnb_burn: SpotBnbburnOrStr | None = None, interest_bnb_burn: InterestBnbburnOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BnbBurnStatus, ToggleBnbBurnOnSpotTradeAndMarginInterestUserDataErrorBody]</code></summary>
+<summary><code>def toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data(timestamp: int, signature: str, *, spot_bnb_burn: SpotBnbBurnOrStr | None = None, interest_bnb_burn: InterestBnbBurnOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BnbBurnStatus, ToggleBnbBurnOnSpotTradeAndMarginInterestUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -12739,7 +12743,7 @@ Weight(IP): 1
 
 ```python
 result = client.margin.with_raw_response.toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data(
-    1, "some example string", spot_bnb_burn=SpotBnbburn.TRUE, interest_bnb_burn=InterestBnbburn.FALSE, recv_window=5000
+    1, "some example string", spot_bnb_burn=SpotBnbBurn.TRUE, interest_bnb_burn=InterestBnbBurn.FALSE, recv_window=5000
 )
 match result:
     case Success(payload=payload):
@@ -12752,7 +12756,7 @@ match result:
 
 ```python
 result = await async_client.margin.with_raw_response.toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data(
-    1, "some example string", spot_bnb_burn=SpotBnbburn.TRUE, interest_bnb_burn=InterestBnbburn.FALSE, recv_window=5000
+    1, "some example string", spot_bnb_burn=SpotBnbBurn.TRUE, interest_bnb_burn=InterestBnbBurn.FALSE, recv_window=5000
 )
 match result:
     case Success(payload=payload):
@@ -12773,8 +12777,8 @@ match result:
 | --- | --- | --- |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
-| <code>spot_bnb_burn</code> | <code>[SpotBnbburnOrStr](binance/models/enums/spot_bnbburn.py) \| None</code> | Determines whether to use BNB to pay for trading fees on SPOT<br>**Default**: <code>None</code> |
-| <code>interest_bnb_burn</code> | <code>[InterestBnbburnOrStr](binance/models/enums/interest_bnbburn.py) \| None</code> | Determines whether to use BNB to pay for margin loan's interest<br>**Default**: <code>None</code> |
+| <code>spot_bnb_burn</code> | <code>[SpotBnbBurnOrStr](binance/models/enums/spot_bnb_burn.py) \| None</code> | Determines whether to use BNB to pay for trading fees on SPOT<br>**Default**: <code>None</code> |
+| <code>interest_bnb_burn</code> | <code>[InterestBnbBurnOrStr](binance/models/enums/interest_bnb_burn.py) \| None</code> | Determines whether to use BNB to pay for margin loan's interest<br>**Default**: <code>None</code> |
 | <code>recv_window</code> | <code>int \| None</code> | The value cannot be greater than 60000<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](binance/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -12812,7 +12816,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [MarginStream](binance/apis/margin_stream.py)
 
 <details>
-<summary><code>def close_a_listen_key_user_stream_2(*, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, CloseAListenKeyUserStream2ErrorBody]</code></summary>
+<summary><code>def close_a_listen_key_user_stream_2(*, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], CloseAListenKeyUserStream2ErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -12842,7 +12846,7 @@ result = client.margin_stream.with_raw_response.close_a_listen_key_user_stream_2
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CloseAListenKeyUserStream2ErrorBody
 ```
@@ -12855,7 +12859,7 @@ result = await async_client.margin_stream.with_raw_response.close_a_listen_key_u
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CloseAListenKeyUserStream2ErrorBody
 ```
@@ -12881,9 +12885,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;Any, [CloseAListenKeyUserStream2ErrorBody](binance/errors/close_a_listen_key_user_stream2_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;dict&#91;str, Any&#93;, [CloseAListenKeyUserStream2ErrorBody](binance/errors/close_a_listen_key_user_stream2_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- OK
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- OK
 
 **On `Failure`**: `error` is <code>[CloseAListenKeyUserStream2ErrorBody](binance/errors/close_a_listen_key_user_stream2_error.py)</code>
 
@@ -12983,7 +12987,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def ping_keep_alive_a_listen_key_user_stream_2(*, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, PingKeepAliveAListenKeyUserStream2ErrorBody]</code></summary>
+<summary><code>def ping_keep_alive_a_listen_key_user_stream_2(*, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], PingKeepAliveAListenKeyUserStream2ErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -13013,7 +13017,7 @@ result = client.margin_stream.with_raw_response.ping_keep_alive_a_listen_key_use
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type PingKeepAliveAListenKeyUserStream2ErrorBody
 ```
@@ -13026,7 +13030,7 @@ result = await async_client.margin_stream.with_raw_response.ping_keep_alive_a_li
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type PingKeepAliveAListenKeyUserStream2ErrorBody
 ```
@@ -13052,9 +13056,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;Any, [PingKeepAliveAListenKeyUserStream2ErrorBody](binance/errors/ping_keep_alive_a_listen_key_user_stream2_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;dict&#91;str, Any&#93;, [PingKeepAliveAListenKeyUserStream2ErrorBody](binance/errors/ping_keep_alive_a_listen_key_user_stream2_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- OK
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- OK
 
 **On `Failure`**: `error` is <code>[PingKeepAliveAListenKeyUserStream2ErrorBody](binance/errors/ping_keep_alive_a_listen_key_user_stream2_error.py)</code>
 
@@ -14190,7 +14194,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def test_connectivity(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def test_connectivity(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -14218,7 +14222,7 @@ Weight(IP): 1
 result = client.market.with_raw_response.test_connectivity()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -14229,7 +14233,7 @@ match result:
 result = await async_client.market.with_raw_response.test_connectivity()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -14254,9 +14258,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;Any, [RawError](binance/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](binance/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- OK
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](binance/core/results.py)</code>
 
@@ -14370,7 +14374,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def ui_klines(symbol: str, interval: IntervalOrStr, *, start_time: int | None = None, end_time: int | None = None, time_zone: str | None = None, limit: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[list[ApiV3UiKlinesResponse]], UiklinesErrorBody]</code></summary>
+<summary><code>def ui_klines(symbol: str, interval: IntervalOrStr, *, start_time: int | None = None, end_time: int | None = None, time_zone: str | None = None, limit: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[list[ApiV3UiKlinesResponse]], UiKlinesErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -14402,7 +14406,7 @@ match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type list[list[ApiV3UiKlinesResponse]]
     case Failure(error=error):
-        ...  # TODO: Handle 'error' of type UiklinesErrorBody
+        ...  # TODO: Handle 'error' of type UiKlinesErrorBody
 ```
 
 **Async**
@@ -14413,7 +14417,7 @@ match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type list[list[ApiV3UiKlinesResponse]]
     case Failure(error=error):
-        ...  # TODO: Handle 'error' of type UiklinesErrorBody
+        ...  # TODO: Handle 'error' of type UiKlinesErrorBody
 ```
 
 </dd>
@@ -14442,11 +14446,11 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;list&#91;list&#91;[ApiV3UiKlinesResponse](binance/models/unions/api_v3_ui_klines_response.py)&#93;&#93;, [UiklinesErrorBody](binance/errors/uiklines_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;list&#91;list&#91;[ApiV3UiKlinesResponse](binance/models/unions/api_v3_ui_klines_response.py)&#93;&#93;, [UiKlinesErrorBody](binance/errors/ui_klines_error.py)&#93;</code>
 
 **On `Success`**: `payload` is <code>list&#91;list&#91;[ApiV3UiKlinesResponse](binance/models/unions/api_v3_ui_klines_response.py)&#93;&#93;</code> -- UIKline data
 
-**On `Failure`**: `error` is <code>[UiklinesErrorBody](binance/errors/uiklines_error.py)</code>
+**On `Failure`**: `error` is <code>[UiKlinesErrorBody](binance/errors/ui_klines_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
@@ -16567,7 +16571,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_auto_repay_futures_status_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1PortfolioRepayFuturesSwitchResponse1, GetAutoRepayFuturesStatusUserDataErrorBody]</code></summary>
+<summary><code>def get_auto_repay_futures_status_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData, GetAutoRepayFuturesStatusUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -16597,7 +16601,7 @@ result = client.portfolio_margin.with_raw_response.get_auto_repay_futures_status
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SapiV1PortfolioRepayFuturesSwitchResponse1
+        ...  # TODO: Handle 'payload' of type SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAutoRepayFuturesStatusUserDataErrorBody
 ```
@@ -16610,7 +16614,7 @@ result = await async_client.portfolio_margin.with_raw_response.get_auto_repay_fu
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SapiV1PortfolioRepayFuturesSwitchResponse1
+        ...  # TODO: Handle 'payload' of type SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAutoRepayFuturesStatusUserDataErrorBody
 ```
@@ -16638,9 +16642,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;[SapiV1PortfolioRepayFuturesSwitchResponse1](binance/models/sapi_v1_portfolio_repay_futures_switch_response1.py), [GetAutoRepayFuturesStatusUserDataErrorBody](binance/errors/get_auto_repay_futures_status_user_data_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;[SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData](binance/models/sapi_v1_portfolio_repay_futures_switch_response_get_auto_repay_futures_status_user_data.py), [GetAutoRepayFuturesStatusUserDataErrorBody](binance/errors/get_auto_repay_futures_status_user_data_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SapiV1PortfolioRepayFuturesSwitchResponse1](binance/models/sapi_v1_portfolio_repay_futures_switch_response1.py)</code> -- Result
+**On `Success`**: `payload` is <code>[SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData](binance/models/sapi_v1_portfolio_repay_futures_switch_response_get_auto_repay_futures_status_user_data.py)</code> -- Result
 
 **On `Failure`**: `error` is <code>[GetAutoRepayFuturesStatusUserDataErrorBody](binance/errors/get_auto_repay_futures_status_user_data_error.py)</code>
 
@@ -17686,7 +17690,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_fixed_activity_project_list_user_data(type_: Type8OrStr, timestamp: int, signature: str, *, asset: str | None = None, status: StatusOrStr | None = None, is_sort_asc: bool | None = None, sort_by: SortByOrStr | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[SapiV1LendingProjectListResponse], GetFixedActivityProjectListUserDataErrorBody]</code></summary>
+<summary><code>def get_fixed_activity_project_list_user_data(type_: TypeGetFixedActivityProjectListUserDataOrStr, timestamp: int, signature: str, *, asset: str | None = None, status: StatusOrStr | None = None, is_sort_asc: bool | None = None, sort_by: SortByOrStr | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[SapiV1LendingProjectListResponse], GetFixedActivityProjectListUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -17710,7 +17714,13 @@ Weight(IP): 1
 
 ```python
 result = client.savings.with_raw_response.get_fixed_activity_project_list_user_data(
-    Type8.ACTIVITY, 1, "some example string", asset="BNB", current=1, size=100, recv_window=5000
+    TypeGetFixedActivityProjectListUserData.ACTIVITY,
+    1,
+    "some example string",
+    asset="BNB",
+    current=1,
+    size=100,
+    recv_window=5000,
 )
 match result:
     case Success(payload=payload):
@@ -17723,7 +17733,13 @@ match result:
 
 ```python
 result = await async_client.savings.with_raw_response.get_fixed_activity_project_list_user_data(
-    Type8.ACTIVITY, 1, "some example string", asset="BNB", current=1, size=100, recv_window=5000
+    TypeGetFixedActivityProjectListUserData.ACTIVITY,
+    1,
+    "some example string",
+    asset="BNB",
+    current=1,
+    size=100,
+    recv_window=5000,
 )
 match result:
     case Success(payload=payload):
@@ -17742,7 +17758,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>type_</code> | <code>[Type8OrStr](binance/models/enums/type8.py)</code> | Value sent with the request. |
+| <code>type_</code> | <code>[TypeGetFixedActivityProjectListUserDataOrStr](binance/models/enums/type_get_fixed_activity_project_list_user_data.py)</code> | Value sent with the request. |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
 | <code>asset</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
@@ -21888,7 +21904,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Stream](binance/apis/stream.py)
 
 <details>
-<summary><code>def close_a_listen_key_user_stream(*, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, CloseAListenKeyUserStreamErrorBody]</code></summary>
+<summary><code>def close_a_listen_key_user_stream(*, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], CloseAListenKeyUserStreamErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -21918,7 +21934,7 @@ result = client.stream.with_raw_response.close_a_listen_key_user_stream(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CloseAListenKeyUserStreamErrorBody
 ```
@@ -21931,7 +21947,7 @@ result = await async_client.stream.with_raw_response.close_a_listen_key_user_str
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CloseAListenKeyUserStreamErrorBody
 ```
@@ -21957,9 +21973,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;Any, [CloseAListenKeyUserStreamErrorBody](binance/errors/close_a_listen_key_user_stream_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;dict&#91;str, Any&#93;, [CloseAListenKeyUserStreamErrorBody](binance/errors/close_a_listen_key_user_stream_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- OK
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- OK
 
 **On `Failure`**: `error` is <code>[CloseAListenKeyUserStreamErrorBody](binance/errors/close_a_listen_key_user_stream_error.py)</code>
 
@@ -22059,7 +22075,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def ping_keep_alive_a_listen_key_user_stream(*, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, PingKeepAliveAListenKeyUserStreamApiErrorBody]</code></summary>
+<summary><code>def ping_keep_alive_a_listen_key_user_stream(*, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], PingKeepAliveAListenKeyUserStreamApiErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -22089,7 +22105,7 @@ result = client.stream.with_raw_response.ping_keep_alive_a_listen_key_user_strea
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type PingKeepAliveAListenKeyUserStreamApiErrorBody
 ```
@@ -22102,7 +22118,7 @@ result = await async_client.stream.with_raw_response.ping_keep_alive_a_listen_ke
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type PingKeepAliveAListenKeyUserStreamApiErrorBody
 ```
@@ -22128,9 +22144,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;Any, [PingKeepAliveAListenKeyUserStreamApiErrorBody](binance/errors/ping_keep_alive_a_listen_key_user_stream_api_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;dict&#91;str, Any&#93;, [PingKeepAliveAListenKeyUserStreamApiErrorBody](binance/errors/ping_keep_alive_a_listen_key_user_stream_api_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- OK
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- OK
 
 **On `Failure`**: `error` is <code>[PingKeepAliveAListenKeyUserStreamApiErrorBody](binance/errors/ping_keep_alive_a_listen_key_user_stream_api_error.py)</code>
 
@@ -24831,7 +24847,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def sub_account_futures_asset_transfer_for_master_account(from_email: str, to_email: str, futures_type: int, asset: str, amount: float, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1SubAccountFuturesInternalTransferResponse1, SubAccountFuturesAssetTransferForMasterAccountErrorBody]</code></summary>
+<summary><code>def sub_account_futures_asset_transfer_for_master_account(from_email: str, to_email: str, futures_type: int, asset: str, amount: float, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh, SubAccountFuturesAssetTransferForMasterAccountErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -24861,7 +24877,7 @@ result = client.sub_account_api.with_raw_response.sub_account_futures_asset_tran
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SapiV1SubAccountFuturesInternalTransferResponse1
+        ...  # TODO: Handle 'payload' of type SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SubAccountFuturesAssetTransferForMasterAccountErrorBody
 ```
@@ -24874,7 +24890,7 @@ result = await async_client.sub_account_api.with_raw_response.sub_account_future
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SapiV1SubAccountFuturesInternalTransferResponse1
+        ...  # TODO: Handle 'payload' of type SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SubAccountFuturesAssetTransferForMasterAccountErrorBody
 ```
@@ -24907,9 +24923,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;[SapiV1SubAccountFuturesInternalTransferResponse1](binance/models/sapi_v1_sub_account_futures_internal_transfer_response1.py), [SubAccountFuturesAssetTransferForMasterAccountErrorBody](binance/errors/sub_account_futures_asset_transfer_for_master_account_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;[SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh](binance/models/sapi_v1_sub_account_futures_internal_transfer_response_variant_vfyznh.py), [SubAccountFuturesAssetTransferForMasterAccountErrorBody](binance/errors/sub_account_futures_asset_transfer_for_master_account_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SapiV1SubAccountFuturesInternalTransferResponse1](binance/models/sapi_v1_sub_account_futures_internal_transfer_response1.py)</code> -- Futures Asset Transfer Info
+**On `Success`**: `payload` is <code>[SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh](binance/models/sapi_v1_sub_account_futures_internal_transfer_response_variant_vfyznh.py)</code> -- Futures Asset Transfer Info
 
 **On `Failure`**: `error` is <code>[SubAccountFuturesAssetTransferForMasterAccountErrorBody](binance/errors/sub_account_futures_asset_transfer_for_master_account_error.py)</code>
 
@@ -26069,7 +26085,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def universal_transfer_for_master_account(from_account_type: FromAccountTypeOrStr, to_account_type: ToAccountTypeOrStr, asset: str, amount: float, timestamp: int, signature: str, *, from_email: str | None = None, to_email: str | None = None, client_tran_id: str | None = None, symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1SubAccountUniversalTransferResponse1, UniversalTransferForMasterAccountErrorBody]</code></summary>
+<summary><code>def universal_transfer_for_master_account(from_account_type: FromAccountTypeOrStr, to_account_type: ToAccountTypeOrStr, asset: str, amount: float, timestamp: int, signature: str, *, from_email: str | None = None, to_email: str | None = None, client_tran_id: str | None = None, symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount, UniversalTransferForMasterAccountErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -26105,7 +26121,7 @@ result = client.sub_account_api.with_raw_response.universal_transfer_for_master_
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SapiV1SubAccountUniversalTransferResponse1
+        ...  # TODO: Handle 'payload' of type SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UniversalTransferForMasterAccountErrorBody
 ```
@@ -26118,7 +26134,7 @@ result = await async_client.sub_account_api.with_raw_response.universal_transfer
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SapiV1SubAccountUniversalTransferResponse1
+        ...  # TODO: Handle 'payload' of type SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UniversalTransferForMasterAccountErrorBody
 ```
@@ -26154,9 +26170,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;[SapiV1SubAccountUniversalTransferResponse1](binance/models/sapi_v1_sub_account_universal_transfer_response1.py), [UniversalTransferForMasterAccountErrorBody](binance/errors/universal_transfer_for_master_account_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;[SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount](binance/models/sapi_v1_sub_account_universal_transfer_response_universal_transfer_for_master_account.py), [UniversalTransferForMasterAccountErrorBody](binance/errors/universal_transfer_for_master_account_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SapiV1SubAccountUniversalTransferResponse1](binance/models/sapi_v1_sub_account_universal_transfer_response1.py)</code> -- Transfer id
+**On `Success`**: `payload` is <code>[SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount](binance/models/sapi_v1_sub_account_universal_transfer_response_universal_transfer_for_master_account.py)</code> -- Transfer id
 
 **On `Failure`**: `error` is <code>[UniversalTransferForMasterAccountErrorBody](binance/errors/universal_transfer_for_master_account_error.py)</code>
 
@@ -27078,7 +27094,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def cancel_an_existing_order_and_send_a_new_order_trade(symbol: str, side: SideOrStr, type_: Type1OrStr, cancel_replace_mode: str, timestamp: int, signature: str, *, cancel_restrictions: CancelRestrictionsOrStr | None = None, time_in_force: TimeInForceOrStr | None = None, quantity: float | None = None, quote_order_qty: float | None = None, price: float | None = None, cancel_new_client_order_id: str | None = None, cancel_orig_client_order_id: str | None = None, cancel_order_id: int | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, stop_price: float | None = None, trailing_delta: float | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV3OrderCancelReplaceResponse, CancelAnExistingOrderAndSendANewOrderTradeErrorBody]</code></summary>
+<summary><code>def cancel_an_existing_order_and_send_a_new_order_trade(symbol: str, side: SideOrStr, type_: TypeLimitOrStr, cancel_replace_mode: str, timestamp: int, signature: str, *, cancel_restrictions: CancelRestrictionsOrStr | None = None, time_in_force: TimeInForceOrStr | None = None, quantity: float | None = None, quote_order_qty: float | None = None, price: float | None = None, cancel_new_client_order_id: str | None = None, cancel_orig_client_order_id: str | None = None, cancel_order_id: int | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, stop_price: float | None = None, trailing_delta: float | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV3OrderCancelReplaceResponse, CancelAnExistingOrderAndSendANewOrderTradeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -27110,7 +27126,7 @@ Weight(IP): 1
 result = client.trade_api.with_raw_response.cancel_an_existing_order_and_send_a_new_order_trade(
     "BNBUSDT",
     Side.SELL,
-    Type1.LIMIT,
+    TypeLimit.LIMIT,
     "STOP_ON_FAILURE",
     1,
     "some example string",
@@ -27136,7 +27152,7 @@ match result:
 result = await async_client.trade_api.with_raw_response.cancel_an_existing_order_and_send_a_new_order_trade(
     "BNBUSDT",
     Side.SELL,
-    Type1.LIMIT,
+    TypeLimit.LIMIT,
     "STOP_ON_FAILURE",
     1,
     "some example string",
@@ -27168,7 +27184,7 @@ match result:
 | --- | --- | --- |
 | <code>symbol</code> | <code>str</code> | Trading symbol, e.g. BNBUSDT |
 | <code>side</code> | <code>[SideOrStr](binance/models/enums/side.py)</code> | Value sent with the request. |
-| <code>type_</code> | <code>[Type1OrStr](binance/models/enums/type1.py)</code> | Order type |
+| <code>type_</code> | <code>[TypeLimitOrStr](binance/models/enums/type_limit.py)</code> | Order type |
 | <code>cancel_replace_mode</code> | <code>str</code> | - `STOP_ON_FAILURE` If the cancel request fails, the new order placement will not be attempted.<br>- `ALLOW_FAILURES` If new order placement will be attempted even if cancel request fails. |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
@@ -27317,7 +27333,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def new_order_trade(symbol: str, side: SideOrStr, type_: Type1OrStr, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, quantity: float | None = None, quote_order_qty: float | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, stop_price: float | None = None, trailing_delta: float | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV3OrderResponse, NewOrderTradeErrorBody]</code></summary>
+<summary><code>def new_order_trade(symbol: str, side: SideOrStr, type_: TypeLimitOrStr, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, quantity: float | None = None, quote_order_qty: float | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, stop_price: float | None = None, trailing_delta: float | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV3OrderResponse, NewOrderTradeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -27360,7 +27376,7 @@ Weight(IP): 1
 result = client.trade_api.with_raw_response.new_order_trade(
     "BNBUSDT",
     Side.SELL,
-    Type1.LIMIT,
+    TypeLimit.LIMIT,
     1,
     "some example string",
     time_in_force=TimeInForce.GTC,
@@ -27383,7 +27399,7 @@ match result:
 result = await async_client.trade_api.with_raw_response.new_order_trade(
     "BNBUSDT",
     Side.SELL,
-    Type1.LIMIT,
+    TypeLimit.LIMIT,
     1,
     "some example string",
     time_in_force=TimeInForce.GTC,
@@ -27412,7 +27428,7 @@ match result:
 | --- | --- | --- |
 | <code>symbol</code> | <code>str</code> | Trading symbol, e.g. BNBUSDT |
 | <code>side</code> | <code>[SideOrStr](binance/models/enums/side.py)</code> | Value sent with the request. |
-| <code>type_</code> | <code>[Type1OrStr](binance/models/enums/type1.py)</code> | Order type |
+| <code>type_</code> | <code>[TypeLimitOrStr](binance/models/enums/type_limit.py)</code> | Order type |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
 | <code>time_in_force</code> | <code>[TimeInForceOrStr](binance/models/enums/time_in_force.py) \| None</code> | Order time in force<br>**Default**: <code>None</code> |
@@ -27904,7 +27920,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def new_order_using_sor_trade(symbol: str, side: SideOrStr, type_: Type1OrStr, quantity: float, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV3SorOrderResponse, NewOrderUsingSorTradeErrorBody]</code></summary>
+<summary><code>def new_order_using_sor_trade(symbol: str, side: SideOrStr, type_: TypeLimitOrStr, quantity: float, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV3SorOrderResponse, NewOrderUsingSorTradeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -27930,7 +27946,7 @@ Weight(IP): 6
 result = client.trade_api.with_raw_response.new_order_using_sor_trade(
     "BNBUSDT",
     Side.SELL,
-    Type1.LIMIT,
+    TypeLimit.LIMIT,
     1,
     1,
     "some example string",
@@ -27951,7 +27967,7 @@ match result:
 result = await async_client.trade_api.with_raw_response.new_order_using_sor_trade(
     "BNBUSDT",
     Side.SELL,
-    Type1.LIMIT,
+    TypeLimit.LIMIT,
     1,
     1,
     "some example string",
@@ -27978,7 +27994,7 @@ match result:
 | --- | --- | --- |
 | <code>symbol</code> | <code>str</code> | Trading symbol, e.g. BNBUSDT |
 | <code>side</code> | <code>[SideOrStr](binance/models/enums/side.py)</code> | Value sent with the request. |
-| <code>type_</code> | <code>[Type1OrStr](binance/models/enums/type1.py)</code> | Order type |
+| <code>type_</code> | <code>[TypeLimitOrStr](binance/models/enums/type_limit.py)</code> | Order type |
 | <code>quantity</code> | <code>float</code> | Value sent with the request. |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
@@ -28802,7 +28818,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def test_new_order_trade(symbol: str, side: SideOrStr, type_: Type1OrStr, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, quantity: float | None = None, quote_order_qty: float | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, stop_price: float | None = None, trailing_delta: float | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, recv_window: int | None = None, compute_commission_rates: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, TestNewOrderTradeErrorBody]</code></summary>
+<summary><code>def test_new_order_trade(symbol: str, side: SideOrStr, type_: TypeLimitOrStr, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, quantity: float | None = None, quote_order_qty: float | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, stop_price: float | None = None, trailing_delta: float | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, recv_window: int | None = None, compute_commission_rates: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], TestNewOrderTradeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -28833,7 +28849,7 @@ Weight(IP):
 result = client.trade_api.with_raw_response.test_new_order_trade(
     "BNBUSDT",
     Side.SELL,
-    Type1.LIMIT,
+    TypeLimit.LIMIT,
     1,
     "some example string",
     time_in_force=TimeInForce.GTC,
@@ -28845,7 +28861,7 @@ result = client.trade_api.with_raw_response.test_new_order_trade(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type TestNewOrderTradeErrorBody
 ```
@@ -28856,7 +28872,7 @@ match result:
 result = await async_client.trade_api.with_raw_response.test_new_order_trade(
     "BNBUSDT",
     Side.SELL,
-    Type1.LIMIT,
+    TypeLimit.LIMIT,
     1,
     "some example string",
     time_in_force=TimeInForce.GTC,
@@ -28868,7 +28884,7 @@ result = await async_client.trade_api.with_raw_response.test_new_order_trade(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type TestNewOrderTradeErrorBody
 ```
@@ -28885,7 +28901,7 @@ match result:
 | --- | --- | --- |
 | <code>symbol</code> | <code>str</code> | Trading symbol, e.g. BNBUSDT |
 | <code>side</code> | <code>[SideOrStr](binance/models/enums/side.py)</code> | Value sent with the request. |
-| <code>type_</code> | <code>[Type1OrStr](binance/models/enums/type1.py)</code> | Order type |
+| <code>type_</code> | <code>[TypeLimitOrStr](binance/models/enums/type_limit.py)</code> | Order type |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
 | <code>time_in_force</code> | <code>[TimeInForceOrStr](binance/models/enums/time_in_force.py) \| None</code> | Order time in force<br>**Default**: <code>None</code> |
@@ -28911,9 +28927,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;Any, [TestNewOrderTradeErrorBody](binance/errors/test_new_order_trade_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;dict&#91;str, Any&#93;, [TestNewOrderTradeErrorBody](binance/errors/test_new_order_trade_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- OK
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- OK
 
 **On `Failure`**: `error` is <code>[TestNewOrderTradeErrorBody](binance/errors/test_new_order_trade_error.py)</code>
 
@@ -28933,7 +28949,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def test_new_order_using_sor_trade(symbol: str, side: SideOrStr, type_: Type1OrStr, quantity: float, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, compute_commission_rates: bool | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, TestNewOrderUsingSorTradeErrorBody]</code></summary>
+<summary><code>def test_new_order_using_sor_trade(symbol: str, side: SideOrStr, type_: TypeLimitOrStr, quantity: float, timestamp: int, signature: str, *, time_in_force: TimeInForceOrStr | None = None, price: float | None = None, new_client_order_id: str | None = None, strategy_id: int | None = None, strategy_type: int | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, compute_commission_rates: bool | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], TestNewOrderUsingSorTradeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -28964,7 +28980,7 @@ Weight(IP):
 result = client.trade_api.with_raw_response.test_new_order_using_sor_trade(
     "BNBUSDT",
     Side.SELL,
-    Type1.LIMIT,
+    TypeLimit.LIMIT,
     1,
     1,
     "some example string",
@@ -28975,7 +28991,7 @@ result = client.trade_api.with_raw_response.test_new_order_using_sor_trade(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type TestNewOrderUsingSorTradeErrorBody
 ```
@@ -28986,7 +29002,7 @@ match result:
 result = await async_client.trade_api.with_raw_response.test_new_order_using_sor_trade(
     "BNBUSDT",
     Side.SELL,
-    Type1.LIMIT,
+    TypeLimit.LIMIT,
     1,
     1,
     "some example string",
@@ -28997,7 +29013,7 @@ result = await async_client.trade_api.with_raw_response.test_new_order_using_sor
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type TestNewOrderUsingSorTradeErrorBody
 ```
@@ -29014,7 +29030,7 @@ match result:
 | --- | --- | --- |
 | <code>symbol</code> | <code>str</code> | Trading symbol, e.g. BNBUSDT |
 | <code>side</code> | <code>[SideOrStr](binance/models/enums/side.py)</code> | Value sent with the request. |
-| <code>type_</code> | <code>[Type1OrStr](binance/models/enums/type1.py)</code> | Order type |
+| <code>type_</code> | <code>[TypeLimitOrStr](binance/models/enums/type_limit.py)</code> | Order type |
 | <code>quantity</code> | <code>float</code> | Value sent with the request. |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
@@ -29038,9 +29054,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;Any, [TestNewOrderUsingSorTradeErrorBody](binance/errors/test_new_order_using_sor_trade_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;dict&#91;str, Any&#93;, [TestNewOrderUsingSorTradeErrorBody](binance/errors/test_new_order_using_sor_trade_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Test new order
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Test new order
 
 **On `Failure`**: `error` is <code>[TestNewOrderUsingSorTradeErrorBody](binance/errors/test_new_order_using_sor_trade_error.py)</code>
 
@@ -30694,7 +30710,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def daily_account_snapshot_user_data(type_: Type6OrStr, timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, limit: int | None = 7, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1AccountSnapshotResponse, DailyAccountSnapshotUserDataErrorBody]</code></summary>
+<summary><code>def daily_account_snapshot_user_data(type_: TypeDailyAccountSnapshotUserDataOrStr, timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, limit: int | None = 7, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1AccountSnapshotResponse, DailyAccountSnapshotUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -30722,7 +30738,7 @@ Weight(IP): 2400
 
 ```python
 result = client.wallet.with_raw_response.daily_account_snapshot_user_data(
-    Type6.SPOT, 1, "some example string", recv_window=5000
+    TypeDailyAccountSnapshotUserData.SPOT, 1, "some example string", recv_window=5000
 )
 match result:
     case Success(payload=payload):
@@ -30735,7 +30751,7 @@ match result:
 
 ```python
 result = await async_client.wallet.with_raw_response.daily_account_snapshot_user_data(
-    Type6.SPOT, 1, "some example string", recv_window=5000
+    TypeDailyAccountSnapshotUserData.SPOT, 1, "some example string", recv_window=5000
 )
 match result:
     case Success(payload=payload):
@@ -30754,7 +30770,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>type_</code> | <code>[Type6OrStr](binance/models/enums/type6.py)</code> | Value sent with the request. |
+| <code>type_</code> | <code>[TypeDailyAccountSnapshotUserDataOrStr](binance/models/enums/type_daily_account_snapshot_user_data.py)</code> | Value sent with the request. |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
 | <code>start_time</code> | <code>int \| None</code> | UTC timestamp in ms<br>**Default**: <code>None</code> |
@@ -30993,7 +31009,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def disable_fast_withdraw_switch_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, DisableFastWithdrawSwitchUserDataErrorBody]</code></summary>
+<summary><code>def disable_fast_withdraw_switch_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], DisableFastWithdrawSwitchUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -31024,7 +31040,7 @@ result = client.wallet.with_raw_response.disable_fast_withdraw_switch_user_data(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DisableFastWithdrawSwitchUserDataErrorBody
 ```
@@ -31037,7 +31053,7 @@ result = await async_client.wallet.with_raw_response.disable_fast_withdraw_switc
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DisableFastWithdrawSwitchUserDataErrorBody
 ```
@@ -31065,9 +31081,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;Any, [DisableFastWithdrawSwitchUserDataErrorBody](binance/errors/disable_fast_withdraw_switch_user_data_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;dict&#91;str, Any&#93;, [DisableFastWithdrawSwitchUserDataErrorBody](binance/errors/disable_fast_withdraw_switch_user_data_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- OK
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- OK
 
 **On `Failure`**: `error` is <code>[DisableFastWithdrawSwitchUserDataErrorBody](binance/errors/disable_fast_withdraw_switch_user_data_error.py)</code>
 
@@ -31272,7 +31288,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def enable_fast_withdraw_switch_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, EnableFastWithdrawSwitchUserDataErrorBody]</code></summary>
+<summary><code>def enable_fast_withdraw_switch_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], EnableFastWithdrawSwitchUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -31303,7 +31319,7 @@ result = client.wallet.with_raw_response.enable_fast_withdraw_switch_user_data(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type EnableFastWithdrawSwitchUserDataErrorBody
 ```
@@ -31316,7 +31332,7 @@ result = await async_client.wallet.with_raw_response.enable_fast_withdraw_switch
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type EnableFastWithdrawSwitchUserDataErrorBody
 ```
@@ -31344,9 +31360,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;Any, [EnableFastWithdrawSwitchUserDataErrorBody](binance/errors/enable_fast_withdraw_switch_user_data_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;dict&#91;str, Any&#93;, [EnableFastWithdrawSwitchUserDataErrorBody](binance/errors/enable_fast_withdraw_switch_user_data_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- OK
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- OK
 
 **On `Failure`**: `error` is <code>[EnableFastWithdrawSwitchUserDataErrorBody](binance/errors/enable_fast_withdraw_switch_user_data_error.py)</code>
 
@@ -32113,7 +32129,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def query_convert_transfer_user_data(start_time: int, end_time: int, timestamp: int, signature: str, *, tran_id: int | None = None, asset: str | None = None, account_type: AccountType3OrStr | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1AssetConvertTransferQueryByPageResponse, QueryConvertTransferUserDataErrorBody]</code></summary>
+<summary><code>def query_convert_transfer_user_data(start_time: int, end_time: int, timestamp: int, signature: str, *, tran_id: int | None = None, asset: str | None = None, account_type: AccountTypeQueryConvertTransferUserDataOrStr | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1AssetConvertTransferQueryByPageResponse, QueryConvertTransferUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -32175,7 +32191,7 @@ match result:
 | <code>signature</code> | <code>str</code> | Signature |
 | <code>tran_id</code> | <code>int \| None</code> | The transaction id<br>**Default**: <code>None</code> |
 | <code>asset</code> | <code>str \| None</code> | If it is blank, we will match deducted asset and target asset.<br>**Default**: <code>None</code> |
-| <code>account_type</code> | <code>[AccountType3OrStr](binance/models/enums/account_type3.py) \| None</code> | MAIN: main account. CARD: funding account. If it is blank, we will query spot and card wallet, otherwise, we just query the corresponding wallet<br>**Default**: <code>None</code> |
+| <code>account_type</code> | <code>[AccountTypeQueryConvertTransferUserDataOrStr](binance/models/enums/account_type_query_convert_transfer_user_data.py) \| None</code> | MAIN: main account. CARD: funding account. If it is blank, we will query spot and card wallet, otherwise, we just query the corresponding wallet<br>**Default**: <code>None</code> |
 | <code>current</code> | <code>int \| None</code> | Current querying page. Start from 1. Default:1<br>**Default**: <code>None</code> |
 | <code>size</code> | <code>int \| None</code> | Default:10 Max:100<br>**Default**: <code>None</code> |
 | <code>recv_window</code> | <code>int \| None</code> | The value cannot be greater than 60000<br>**Default**: <code>None</code> |
@@ -32329,7 +32345,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def query_user_universal_transfer_history_user_data(type_: Type7OrStr, timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, from_symbol: str | None = None, to_symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1AssetTransferResponse, QueryUserUniversalTransferHistoryUserDataErrorBody]</code></summary>
+<summary><code>def query_user_universal_transfer_history_user_data(type_: TypeMainc2COrStr, timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, from_symbol: str | None = None, to_symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1AssetTransferResponse, QueryUserUniversalTransferHistoryUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -32358,7 +32374,7 @@ Weight(IP): 1
 
 ```python
 result = client.wallet.with_raw_response.query_user_universal_transfer_history_user_data(
-    Type7.MAIN_C2_C,
+    TypeMainc2C.MAIN_C2_C,
     1,
     "some example string",
     current=1,
@@ -32378,7 +32394,7 @@ match result:
 
 ```python
 result = await async_client.wallet.with_raw_response.query_user_universal_transfer_history_user_data(
-    Type7.MAIN_C2_C,
+    TypeMainc2C.MAIN_C2_C,
     1,
     "some example string",
     current=1,
@@ -32404,7 +32420,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>type_</code> | <code>[Type7OrStr](binance/models/enums/type7.py)</code> | Universal transfer type |
+| <code>type_</code> | <code>[TypeMainc2COrStr](binance/models/enums/type_mainc2_c.py)</code> | Universal transfer type |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
 | <code>signature</code> | <code>str</code> | Signature |
 | <code>start_time</code> | <code>int \| None</code> | UTC timestamp in ms<br>**Default**: <code>None</code> |
@@ -32623,7 +32639,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def switch_on_off_busd_and_stable_coins_conversion_user_data_user_data(coin: str, enable: bool, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, SwitchOnOffBusdAndStableCoinsConversionUserDataUserDataErrorBody]</code></summary>
+<summary><code>def switch_on_off_busd_and_stable_coins_conversion_user_data_user_data(coin: str, enable: bool, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], SwitchOnOffBusdAndStableCoinsConversionUserDataUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -32653,7 +32669,7 @@ result = client.wallet.with_raw_response.switch_on_off_busd_and_stable_coins_con
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SwitchOnOffBusdAndStableCoinsConversionUserDataUserDataErrorBody
 ```
@@ -32666,7 +32682,7 @@ result = await async_client.wallet.with_raw_response.switch_on_off_busd_and_stab
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SwitchOnOffBusdAndStableCoinsConversionUserDataUserDataErrorBody
 ```
@@ -32693,9 +32709,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;Any, [SwitchOnOffBusdAndStableCoinsConversionUserDataUserDataErrorBody](binance/errors/switch_on_off_busd_and_stable_coins_conversion_user_data_user_data_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;dict&#91;str, Any&#93;, [SwitchOnOffBusdAndStableCoinsConversionUserDataUserDataErrorBody](binance/errors/switch_on_off_busd_and_stable_coins_conversion_user_data_user_data_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- OK
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- OK
 
 **On `Failure`**: `error` is <code>[SwitchOnOffBusdAndStableCoinsConversionUserDataUserDataErrorBody](binance/errors/switch_on_off_busd_and_stable_coins_conversion_user_data_user_data_error.py)</code>
 
@@ -32981,7 +32997,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def user_universal_transfer_user_data(type_: Type7OrStr, asset: str, amount: float, timestamp: int, signature: str, *, from_symbol: str | None = None, to_symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1AssetTransferResponse1, UserUniversalTransferUserDataErrorBody]</code></summary>
+<summary><code>def user_universal_transfer_user_data(type_: TypeMainc2COrStr, asset: str, amount: float, timestamp: int, signature: str, *, from_symbol: str | None = None, to_symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SapiV1AssetTransferResponseUserUniversalTransferUserData, UserUniversalTransferUserDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -33045,11 +33061,18 @@ Weight(IP): 1
 
 ```python
 result = client.wallet.with_raw_response.user_universal_transfer_user_data(
-    Type7.MAIN_C2_C, "BTC", 1.01, 1, "some example string", from_symbol="BNBUSDT", to_symbol="BNBUSDT", recv_window=5000
+    TypeMainc2C.MAIN_C2_C,
+    "BTC",
+    1.01,
+    1,
+    "some example string",
+    from_symbol="BNBUSDT",
+    to_symbol="BNBUSDT",
+    recv_window=5000,
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SapiV1AssetTransferResponse1
+        ...  # TODO: Handle 'payload' of type SapiV1AssetTransferResponseUserUniversalTransferUserData
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UserUniversalTransferUserDataErrorBody
 ```
@@ -33058,11 +33081,18 @@ match result:
 
 ```python
 result = await async_client.wallet.with_raw_response.user_universal_transfer_user_data(
-    Type7.MAIN_C2_C, "BTC", 1.01, 1, "some example string", from_symbol="BNBUSDT", to_symbol="BNBUSDT", recv_window=5000
+    TypeMainc2C.MAIN_C2_C,
+    "BTC",
+    1.01,
+    1,
+    "some example string",
+    from_symbol="BNBUSDT",
+    to_symbol="BNBUSDT",
+    recv_window=5000,
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SapiV1AssetTransferResponse1
+        ...  # TODO: Handle 'payload' of type SapiV1AssetTransferResponseUserUniversalTransferUserData
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UserUniversalTransferUserDataErrorBody
 ```
@@ -33077,7 +33107,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>type_</code> | <code>[Type7OrStr](binance/models/enums/type7.py)</code> | Universal transfer type |
+| <code>type_</code> | <code>[TypeMainc2COrStr](binance/models/enums/type_mainc2_c.py)</code> | Universal transfer type |
 | <code>asset</code> | <code>str</code> | Value sent with the request. |
 | <code>amount</code> | <code>float</code> | Value sent with the request. |
 | <code>timestamp</code> | <code>int</code> | UTC timestamp in ms |
@@ -33095,9 +33125,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](binance/core/results.py)&#91;[SapiV1AssetTransferResponse1](binance/models/sapi_v1_asset_transfer_response1.py), [UserUniversalTransferUserDataErrorBody](binance/errors/user_universal_transfer_user_data_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](binance/core/results.py)&#91;[SapiV1AssetTransferResponseUserUniversalTransferUserData](binance/models/sapi_v1_asset_transfer_response_user_universal_transfer_user_data.py), [UserUniversalTransferUserDataErrorBody](binance/errors/user_universal_transfer_user_data_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SapiV1AssetTransferResponse1](binance/models/sapi_v1_asset_transfer_response1.py)</code> -- Transfer id
+**On `Success`**: `payload` is <code>[SapiV1AssetTransferResponseUserUniversalTransferUserData](binance/models/sapi_v1_asset_transfer_response_user_universal_transfer_user_data.py)</code> -- Transfer id
 
 **On `Failure`**: `error` is <code>[UserUniversalTransferUserDataErrorBody](binance/errors/user_universal_transfer_user_data_error.py)</code>
 

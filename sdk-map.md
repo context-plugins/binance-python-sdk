@@ -26,7 +26,7 @@ All `Source` paths on this map and its sub-pages are relative to the **SDK root*
 ```python
 from binance import BinanceClient
 
-client = BinanceClient(api_key_auth="YOUR_API_KEY", environment="production")
+client = BinanceClient(api_key_auth="YOUR_API_KEY")
 
 # TODO: call endpoints here -- see api-reference.md
 
@@ -44,7 +44,7 @@ from binance import AsyncBinanceClient
 
 
 async def main() -> None:
-    client = AsyncBinanceClient(api_key_auth="YOUR_API_KEY", environment="production")
+    client = AsyncBinanceClient(api_key_auth="YOUR_API_KEY")
     # TODO: call endpoints here, awaiting each -- see api-reference.md
     await client.aclose()
 
@@ -54,7 +54,7 @@ run(main())
 
 Alternatively, scope it — `async with AsyncBinanceClient(...) as client:` closes the pool on exit.
 
-`AsyncClient` (`binance/async_client.py`) mirrors `Client` method for method, each endpoint method a coroutine. It takes the same keywords, except that each client accepts only its own transport and — where the **Async Type** column differs — only its own flavor.
+`AsyncClient` (`binance/async_client.py`) mirrors `Client` method for method, each endpoint method a coroutine. It takes the same keywords, except that each client accepts only its own transport and — where the **Async Type** column differs — only its own flavour.
 
 `Client` and `AsyncClient` are aliases of `BinanceClient` and `AsyncBinanceClient` — the names tracebacks and `repr()` show; all four import from the root.
 
@@ -64,22 +64,30 @@ Every API group is a property on the client (e.g. `client.auto_invest`). Every c
 
 | Keyword | Sync Type | Async Type | Default |
 | --- | --- | --- | --- |
-| `environment` | `Environment` | `Environment` | `"production"` |
-| `base_url` | `str \| None` | `str \| None` | `None` |
+| `server_config` | `ServerConfigOrDict \| None` | `ServerConfigOrDict \| None` | `None` |
 | `timeout` | `float` | `float` | `30.0` seconds |
 | `retry_options` | `int \| RetryOptionsOrDict \| None` | `int \| RetryOptionsOrDict \| None` | `None` |
+| `logging_options` | `LoggingOptionsOrDict \| None` | `LoggingOptionsOrDict \| None` | `None` |
+| `hooks` | `Sequence[SdkHook] \| SdkHooksDict \| None` | `Sequence[AsyncSdkHook] \| AsyncSdkHooksDict \| None` | `None` |
 | `custom_http_client` | `HttpClient \| None` | — | `None` |
 | `custom_async_http_client` | — | `AsyncHttpClient \| None` | `None` |
-| `api_key_auth` | `str \| None` | `str \| None` | `None` |
+| `api_key_auth` | `str \| Callable[[], str] \| None` | `str \| Callable[[], Awaitable[str]] \| None` | `None` |
 
 The types those columns name — where each imports from and, for a credentials dict, its keys:
 
 | Type | Import from | Shape |
 | --- | --- | --- |
-| `Environment` | `binance.server` | `Literal` of the Environments table's names |
+| `ServerConfigOrDict` | `binance.server` | keys as the Servers & auth tables read |
 | `RetryOptionsOrDict` | `binance.core` | a retry count, `RetryOptions`, or a dict: `max_retries: int` · `initial_delay: float` · `backoff_factor: float` · `max_delay: float` · `max_jitter: float` · `status_codes_to_retry: frozenset[int]` · `http_methods_to_retry: frozenset[HttpMethod]` |
-| `HttpClient` | `binance.core` | protocol — `send(request: HttpRequest) -> HttpResponse` · `close()`; `send` returns once the head has arrived and never reads the body, and raises `TransportError` (from `core`) when no response arrives — anything else it raises is never retried |
+| `LoggingOptionsOrDict` | `binance.core` | `LoggingOptions` or a dict: `log_request_headers: bool` · `log_response_headers: bool` · `log_request_body: bool` · `body_size_limit: int` · `redaction_placeholder: str` · `unmask_headers: AbstractSet[str]` · `mask_headers: AbstractSet[str]` · `mask_keys: AbstractSet[str]` |
+| `SdkHook` | `binance.core` | protocol — `before_request(request: HttpRequest, context: HookContext) -> HttpRequest` · `after_response(response: HttpResponse, context: HookContext) -> HttpResponse`; subclass it and override either, or pass plain functions as an `SdkHooksDict` |
+| `SdkHooksDict` | `binance.core` | dict — `on_request`: functions `(HttpRequest, HookContext) -> HttpRequest` · `on_response`: functions `(HttpResponse, HookContext) -> HttpResponse`; both optional, the `on_request` ones run first, any other key is ignored |
+| `HttpClient` | `binance.core` | protocol — `send(request: HttpRequest) -> HttpResponse` · `close()`; `send` returns once the head has arrived and never reads the body, and raises `SdkConnectionError` (from `core`; `SdkTimeoutError` for a timeout) when no response arrives, as the response's reads do for a body they cannot deliver, naming the call as `request.method` and `safe_url(request.url)` — anything else it raises is never retried |
+| `Callable` | `binance.core` | — |
+| `AsyncSdkHook` | `binance.core` | protocol — the same two methods as `async def`, taking `AsyncHookContext` and `AsyncHttpResponse`; `async def` functions go in an `AsyncSdkHooksDict` |
+| `AsyncSdkHooksDict` | `binance.core` | dict — the same two keys, each function `async def`, taking `AsyncHookContext` and, for a response, `AsyncHttpResponse` |
 | `AsyncHttpClient` | `binance.core` | protocol — `async send(request: HttpRequest) -> AsyncHttpResponse` · `async aclose()`; the same obligation, awaited |
+| `Awaitable` | `binance.core` | — |
 
 ### Retries — on by default
 
@@ -101,6 +109,33 @@ The wait before retry *n* is `initial_delay × backoff_factor^(n−1)` plus up t
 
 A single call overrides two of these through `request_options` (`binance/core/request_options.py`): `max_retries` and `status_codes_to_retry`, each merged over the client's policy field by field — `request_options={"max_retries": 0}` turns retrying off for that one call and leaves every other call alone.
 
+### Logging — off by default
+
+Every HTTP exchange is written through the standard `logging` module under the `binance` logger, and the SDK configures nothing itself. Set that logger's level to turn it on: INFO writes the request line and a 2xx response line, WARNING a non-2xx response line and each retry, ERROR a call that ends in an exception, and DEBUG the header dumps and the request body that the flags below turn on. Or set `BINANCE_LOG=info|debug` before the process starts: it sets the level, turns the three flags on for `debug`, and adds a stderr handler only where nothing listens.
+
+`LoggingOptions` fields (source: `binance/core/logging.py`). Pass only the fields you change; each one left out takes its default, and a name set you pass replaces its default:
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `log_request_headers` | `bool` | `False` |
+| `log_response_headers` | `bool` | `False` |
+| `log_request_body` | `bool` | `False` |
+| `body_size_limit` | `int` (bytes) | `32768` |
+| `redaction_placeholder` | `str` | `"REDACTED"` |
+| `unmask_headers` | `AbstractSet[str]` | `frozenset()` |
+| `mask_headers` | `AbstractSet[str]` | `frozenset()` |
+| `mask_keys` | `AbstractSet[str]` | `frozenset({"sig", "signature", "access_token", "apikey", "api_key", "client_secret", "password", "refresh_token", "code", "assertion", "client_assertion"})` |
+
+A single call is quietened through `request_options` (`binance/core/request_options.py`): `log_level`, a `logging` level constant, is a floor below which that call's records are not written; it never turns a dump or the body on. A header value prints `REDACTED` unless its name is on the runtime's safe list, a query value unless its key is a paging name, and a form field whose key is in `mask_keys` always; a JSON body prints as sent; a response body is never logged.
+
+### Hooks — none by default
+
+A hook is caller code run on every attempt of every request, retries included (source: `binance/core/hooks.py`). `before_request` runs after authentication and before the request line is logged, and returns the request to send: the one it was given, or a `dataclasses.replace` of it. `after_response` runs after the response line and the 401 check and before the retry decision, and returns the response the call acts on. The client's hooks run first, in order, then the call's.
+
+A single call adds hooks through `request_options` (`binance/core/request_options.py`): `hooks`, a list of hooks or an `SdkHooksDict`, appended to the client's and never replacing them. The client keeps the hooks it was given uncopied, so a list changed after construction is read by the next call. On the async client the per-call options are `AsyncRequestOptions`, whose `hooks` are `AsyncSdkHook` or an `AsyncSdkHooksDict`; a hook of the other flavour is a type error, and nothing is checked at run time.
+
+A hook that raises ends the call with that exception, after any open response is closed. The one exception is `SdkConnectionError` raised from `before_request` naming the call, `safe_url(context.url)`: the attempt is retried as a failed send, under the same method and retry-count rules as a transport failure. Raised from `after_response`, it ends the call like any other exception.
+
 ---
 
 ## Error-handling model (read once — applies to every operation)
@@ -110,32 +145,62 @@ Every operation is reached in two response modes:
 - **Parsed call.** Returns the decoded payload and raises `ApiError` on an error status, with the decoded body on `.error` and the status on `.status_code`.
 - **Raw call.** Reached through `.with_raw_response`; returns `ApiResult` — `Success` or `Failure` — and never raises for an API error. Read `.payload` on a `Success` or `.error` on a `Failure`; both carry `.status_code` and `.headers`.
 
+Everything a call raises derives from `SdkError`, so one `except SdkError` covers any number of calls; every member names the call as `.method` and `.url` and keeps what caused it on `__cause__`. Besides `ApiError`, three members raise in **both** modes: `ResponseDecodeError` for a body its declared type rejects, `SdkConnectionError` for no usable response (`SdkTimeoutError` when it timed out) and `AuthSchemeError` for a credential that could not be applied. `ApiError` and `ResponseDecodeError` are siblings, so `except ApiError` never catches a 2xx that broke its contract.
+
 What `.error` holds is fixed per operation. There are two cases:
 
-- **Case A — typed error.** The operation documents at least one error status, so `binance/errors/` declares a union alias over the bodies those statuses map to — `RawError` is always its last arm, for any undocumented status — and `.error` is annotated with that alias. Narrow it with `isinstance`. The operation blocks name the alias and the status each arm maps from.
+- **Case A — typed error.** The operation documents at least one error status, so `binance/errors/` declares a union alias over the bodies those statuses map to — `RawError` is always its last arm, for any undocumented status — and `.error` is annotated with that alias. Narrow it with a `match` class pattern or `isinstance`. The operation blocks name the alias and the status each arm maps from.
 - **Case B — raw error.** The operation documents no error status; `.error` is `RawError` (`binance/core/results.py`): `status_code: int` · `content: bytes` · `text(encoding="utf-8"): str` · `json(): Any`.
 
 Core runtime types (`binance/core/`) — public members with their **declared types**, verbatim from source:
 
 | Type | Public members | Source |
 | --- | --- | --- |
-| `ApiError` — raised by every parsed call; `.error` is a Case A alias from `binance/errors/` or `RawError` | `error: E` · `status_code: int` · `headers: Mapping[str, str]` | `binance/core/exceptions.py` |
-| `ApiResult[T, E]` — returned by every raw call; the `Success[T] \| Failure[E]` union | `payload: T` (on `Success`) · `error: E` (on `Failure`) · `status_code: int` · `headers: Mapping[str, str]` (both on either) | `binance/core/results.py` |
+| `SdkError` — the root of everything a call raises | `method: HttpMethod` · `url: str` — the path rendered, no query; the cause on `__cause__` | `binance/core/exceptions.py` |
+| `ApiError` — raised by every parsed call; `.error` is a Case A alias from `binance/errors/` or `RawError` | `error: E` · `status_code: int` · `headers: Mapping[str, str]` · `method: HttpMethod` · `url: str` | `binance/core/exceptions.py` |
+| `ResponseDecodeError` — a body its declared type rejects, in both modes | `status_code: int` · `headers: Mapping[str, str]` · `method` · `url` | `binance/core/exceptions.py` |
+| `SdkConnectionError` — no usable response, in both modes | `method` · `url`; the HTTP library's exception on `__cause__` | `binance/core/exceptions.py` |
+| `SdkTimeoutError` — the `SdkConnectionError` that timed out | `timeout: float` · `method` · `url` | `binance/core/exceptions.py` |
+| `AuthSchemeError` — a credential that could not be applied, in both modes | `scheme_failures: tuple[Exception, ...]` · `method` · `url` | `binance/core/exceptions.py` |
+| `ApiResult[T, E]` — returned by every raw call; the `Success[T] \| Failure[E]` union | `payload: T` (on `Success`) · `error: E` (on `Failure`) · `status_code: int` · `headers: Mapping[str, str]` · `method: HttpMethod` · `url: str` (all four on either) | `binance/core/results.py` |
 | `RawError` | `status_code: int` · `content: bytes` · `text(encoding="utf-8"): str` · `json(): Any` | `binance/core/results.py` |
 
 Typed error bodies (the arms of a Case A alias) are ordinary models — no special handling. The operation's **Type sources** table gives the module that declares each one; read field names, declared types and JSON aliases there, as for any other model.
 
 ```python
 try:
-    response = client.auto_invest.change_plan_status(1, Status1.ONGOING, 1, "some example string", recv_window=5000)
+    response = client.auto_invest.change_plan_status(
+        1, StatusChangePlanStatus.ONGOING, 1, "some example string", recv_window=5000
+    )
 except ApiError as e:
-    # Case A — typed error: e.error is ChangePlanStatusErrorBody
-    if isinstance(e.error, Error):
-        # Handle 400, 401
-        print(e.error)
-    if isinstance(e.error, RawError):
-        # Any other error status
-        print(e.status_code, e.error.text())
+    # Case A — typed error: e.error is ChangePlanStatusErrorBody.
+    match e.error:
+        case Error():
+            # Handle 400, 401.
+            print(e.status_code, e.error)
+        case RawError():
+            # Any other error status.
+            print(e.status_code, e.error.text())
+except ResponseDecodeError as e:
+    # Body rejected by its declared type.
+    print(f"{e.status_code}: undecodable body ({type(e.__cause__).__name__})")
+except SdkTimeoutError as e:
+    # No response, body or next event in time.
+    print(f"{e.method} {e.url} timed out after {e.timeout} s")
+except SdkConnectionError as e:
+    # Refused, dropped, or cut off mid-body.
+    print(f"{e.method} {e.url} could not connect: {e.__cause__!r}")
+except AuthSchemeError as e:
+    # A credential could not be applied; one failure per scheme tried.
+    for failure in e.scheme_failures:
+        print(f"{e.method} {e.url} unauthenticated: {failure}")
+except SdkError as e:
+    # A member added later.
+    print(e)
+except Exception as e:
+    # Not a call failure: input refused before sending (ValueError), a handler you wrote raising, or a bug here.
+    print(f"not a call failure: {e!r}")
+    raise e
 ```
 
 **Raw (`.with_raw_response`) variants: present on every operation** — the same call returns `ApiResult` instead of raising, with the same body on `Failure.error`. Of **340 operations**, **333 are Case A (typed)** and **7 are Case B (raw)**.
@@ -153,8 +218,8 @@ Each links to a sub-page with one block per operation, headed by its full access
 | **Four spellings, one signature** — the same method name and parameters on `Client` and `AsyncClient`, each also reachable through `.with_raw_response`; the async twin is a coroutine to `await`, with the same return types and error case, and where the **Async Type** column differs, pass the type it names | Getting a client |
 | **Parsed raises, raw returns** — `ApiError` versus `ApiResult` | Error-handling model |
 | **Case B error is always `RawError`** — also the last arm of every Case A alias, where a block's **Error arms** bullet ends in it | Error-handling model |
-| **A trailing `request_options`** — keyword-only and optional, for per-call overrides such as a timeout, extra headers, `max_retries` or `status_codes_to_retry`; every signature ends with it | here (`binance/core/request_options.py`), Retries |
-| **Base URL is the selected environment's** — this SDK's only server, one URL per `environment=`; override it with `base_url="https://…"` | Servers & auth |
+| **A trailing `request_options`** — keyword-only and optional, for per-call overrides such as a timeout, extra headers, `max_retries`, `status_codes_to_retry`, `log_level` or `hooks`; every signature ends with it | here (`binance/core/request_options.py`), Retries, Logging, Hooks |
+| **Each operation names its own server** — this SDK declares several, so every block carries a **Server** bullet with the server's key in `server_config=` | its block |
 | **Parameter names are literal** — signatures are generated code verbatim, and everything behind the bare `*` must be passed by name | here |
 | **A parameter's wire name is its Python name** — sent as-is on the path, query string, header or body, unless the block's **Params** bullet carries a wire name beside the role | here |
 
@@ -162,37 +227,37 @@ Each links to a sub-page with one block per operation, headed by its full access
 
 Sub-pages chunk per `###` block: each block is self-contained given the table above, and assumes this page is loaded beside it.
 
-| Controller | Ops | Page |
-| --- | --- | --- |
-| `client.auto_invest` | 17 | [map/operations/auto_invest.md](map/operations/auto_invest.md) |
-| `client.blvt` | 6 | [map/operations/blvt.md](map/operations/blvt.md) |
-| `client.c2_c` | 1 | [map/operations/c2_c.md](map/operations/c2_c.md) |
-| `client.convert` | 9 | [map/operations/convert.md](map/operations/convert.md) |
-| `client.copy_trading` | 2 | [map/operations/copy_trading.md](map/operations/copy_trading.md) |
-| `client.crypto_loans` | 21 | [map/operations/crypto_loans.md](map/operations/crypto_loans.md) |
-| `client.dual_investment` | 5 | [map/operations/dual_investment.md](map/operations/dual_investment.md) |
-| `client.fiat` | 2 | [map/operations/fiat.md](map/operations/fiat.md) |
-| `client.futures` | 3 | [map/operations/futures.md](map/operations/futures.md) |
-| `client.futures_algo` | 6 | [map/operations/futures_algo.md](map/operations/futures_algo.md) |
-| `client.gift_card` | 6 | [map/operations/gift_card.md](map/operations/gift_card.md) |
-| `client.isolated_margin_stream` | 3 | [map/operations/isolated_margin_stream.md](map/operations/isolated_margin_stream.md) |
-| `client.margin` | 48 | [map/operations/margin.md](map/operations/margin.md) |
-| `client.margin_stream` | 3 | [map/operations/margin_stream.md](map/operations/margin_stream.md) |
-| `client.market` | 15 | [map/operations/market.md](map/operations/market.md) |
-| `client.mining` | 13 | [map/operations/mining.md](map/operations/mining.md) |
-| `client.nft` | 4 | [map/operations/nft.md](map/operations/nft.md) |
-| `client.pay` | 1 | [map/operations/pay.md](map/operations/pay.md) |
-| `client.portfolio_margin` | 14 | [map/operations/portfolio_margin.md](map/operations/portfolio_margin.md) |
-| `client.rebate` | 1 | [map/operations/rebate.md](map/operations/rebate.md) |
-| `client.savings` | 4 | [map/operations/savings.md](map/operations/savings.md) |
-| `client.simple_earn` | 24 | [map/operations/simple_earn.md](map/operations/simple_earn.md) |
-| `client.spot_algo` | 5 | [map/operations/spot_algo.md](map/operations/spot_algo.md) |
-| `client.staking` | 12 | [map/operations/staking.md](map/operations/staking.md) |
-| `client.stream` | 3 | [map/operations/stream.md](map/operations/stream.md) |
-| `client.sub_account_api` | 45 | [map/operations/sub_account_api.md](map/operations/sub_account_api.md) |
-| `client.trade_api` | 23 | [map/operations/trade_api.md](map/operations/trade_api.md) |
-| `client.vip_loans` | 10 | [map/operations/vip_loans.md](map/operations/vip_loans.md) |
-| `client.wallet` | 34 | [map/operations/wallet.md](map/operations/wallet.md) |
+| Controller | Class | Ops | Page |
+| --- | --- | --- | --- |
+| `client.auto_invest` | `AutoInvest` / `AsyncAutoInvest` | 17 | [map/operations/auto_invest.md](map/operations/auto_invest.md) |
+| `client.blvt` | `Blvt` / `AsyncBlvt` | 6 | [map/operations/blvt.md](map/operations/blvt.md) |
+| `client.c2_c` | `C2C` / `AsyncC2C` | 1 | [map/operations/c2_c.md](map/operations/c2_c.md) |
+| `client.convert` | `Convert` / `AsyncConvert` | 9 | [map/operations/convert.md](map/operations/convert.md) |
+| `client.copy_trading` | `CopyTrading` / `AsyncCopyTrading` | 2 | [map/operations/copy_trading.md](map/operations/copy_trading.md) |
+| `client.crypto_loans` | `CryptoLoans` / `AsyncCryptoLoans` | 21 | [map/operations/crypto_loans.md](map/operations/crypto_loans.md) |
+| `client.dual_investment` | `DualInvestment` / `AsyncDualInvestment` | 5 | [map/operations/dual_investment.md](map/operations/dual_investment.md) |
+| `client.fiat` | `Fiat` / `AsyncFiat` | 2 | [map/operations/fiat.md](map/operations/fiat.md) |
+| `client.futures` | `Futures` / `AsyncFutures` | 3 | [map/operations/futures.md](map/operations/futures.md) |
+| `client.futures_algo` | `FuturesAlgo` / `AsyncFuturesAlgo` | 6 | [map/operations/futures_algo.md](map/operations/futures_algo.md) |
+| `client.gift_card` | `GiftCard` / `AsyncGiftCard` | 6 | [map/operations/gift_card.md](map/operations/gift_card.md) |
+| `client.isolated_margin_stream` | `IsolatedMarginStream` / `AsyncIsolatedMarginStream` | 3 | [map/operations/isolated_margin_stream.md](map/operations/isolated_margin_stream.md) |
+| `client.margin` | `Margin` / `AsyncMargin` | 48 | [map/operations/margin.md](map/operations/margin.md) |
+| `client.margin_stream` | `MarginStream` / `AsyncMarginStream` | 3 | [map/operations/margin_stream.md](map/operations/margin_stream.md) |
+| `client.market` | `Market` / `AsyncMarket` | 15 | [map/operations/market.md](map/operations/market.md) |
+| `client.mining` | `Mining` / `AsyncMining` | 13 | [map/operations/mining.md](map/operations/mining.md) |
+| `client.nft` | `Nft` / `AsyncNft` | 4 | [map/operations/nft.md](map/operations/nft.md) |
+| `client.pay` | `Pay` / `AsyncPay` | 1 | [map/operations/pay.md](map/operations/pay.md) |
+| `client.portfolio_margin` | `PortfolioMargin` / `AsyncPortfolioMargin` | 14 | [map/operations/portfolio_margin.md](map/operations/portfolio_margin.md) |
+| `client.rebate` | `Rebate` / `AsyncRebate` | 1 | [map/operations/rebate.md](map/operations/rebate.md) |
+| `client.savings` | `Savings` / `AsyncSavings` | 4 | [map/operations/savings.md](map/operations/savings.md) |
+| `client.simple_earn` | `SimpleEarn` / `AsyncSimpleEarn` | 24 | [map/operations/simple_earn.md](map/operations/simple_earn.md) |
+| `client.spot_algo` | `SpotAlgo` / `AsyncSpotAlgo` | 5 | [map/operations/spot_algo.md](map/operations/spot_algo.md) |
+| `client.staking` | `Staking` / `AsyncStaking` | 12 | [map/operations/staking.md](map/operations/staking.md) |
+| `client.stream` | `Stream` / `AsyncStream` | 3 | [map/operations/stream.md](map/operations/stream.md) |
+| `client.sub_account_api` | `SubAccountApi` / `AsyncSubAccountApi` | 45 | [map/operations/sub_account_api.md](map/operations/sub_account_api.md) |
+| `client.trade_api` | `TradeApi` / `AsyncTradeApi` | 23 | [map/operations/trade_api.md](map/operations/trade_api.md) |
+| `client.vip_loans` | `VipLoans` / `AsyncVipLoans` | 10 | [map/operations/vip_loans.md](map/operations/vip_loans.md) |
+| `client.wallet` | `Wallet` / `AsyncWallet` | 34 | [map/operations/wallet.md](map/operations/wallet.md) |
 
 ---
 
@@ -209,7 +274,7 @@ Sub-pages chunk per `###` block: each block is self-contained given the table ab
 
 Conventions: a model is a `SdkBaseModel` (pydantic) class; a field whose wire name differs from its Python name carries it as `Field(alias=…)` (`type_` ↔ `"type"`) — read the alias off the field rather than deriving it. An omittable field is annotated `Optional[T]` and defaults to `UNSET`, and one that may also be explicitly null is `OptionalNullable[T]`; both come from `core` and neither is `typing.Optional` — there is no `None` arm unless the spec declared the property nullable, so passing `None` to the first is a type error rather than a value that serializes.
 
-Every model, enum and union also has an **input companion**, exported beside it from the same package (`AccountProfit` ↔ `AccountProfitDict`). Wherever a signature names the companion you may pass either the model instance or a plain dict with the same keys, whichever reads better at the call site. An enum is a real `Enum` subclass over `str`; its companion is spelled `<Name>OrStr` or `<Name>OrInt` (`AboveTimeInForce` ↔ `AboveTimeInForceOrStr`) and additionally accepts a wire value this SDK version does not know. A union is a `TypeAlias` over its arms.
+Every model, enum and union also has an **input companion**, exported beside it from the same package (`AccountProfit` ↔ `AccountProfitDict`). Wherever a signature names the companion you may pass either the model instance or a plain dict with the same keys, whichever reads better at the call site. An enum is a real `Enum` subclass over `str`; its companion is spelled `<Name>OrStr` or `<Name>OrInt` (`AboveTimeInForce` ↔ `AboveTimeInForceOrStr`) and additionally accepts a wire value this SDK version does not know. A union is a `TypeAlias` over its arms, ending in `Unknown`: a value this SDK version does not know, kept as it arrived in `.root` and sent back unchanged. An untagged one takes the first arm, in the order listed, that accepts the value.
 
 Import paths by content type (`from <package> import <Name>`):
 
@@ -221,27 +286,29 @@ Import paths by content type (`from <package> import <Name>`):
 | Enums | `binance.models.enums` |
 | Unions | `binance.models.unions`, `binance.models` |
 | Error aliases | `binance.errors` |
-| Core runtime (`ApiError`, `ApiResult`, `RawError`, …) | `binance.core` |
+| Core runtime (`SdkError`, `ApiError`, `ApiResult`, `RawError`, …) | `binance.core` |
 
 ---
 
 ## Servers & auth
 
-**API key (header `X-MBX-APIKEY`).** Pass `api_key_auth="<api_key>"`; sent as the `X-MBX-APIKEY` request header.
+**API key (header `X-MBX-APIKEY`).** Pass `api_key_auth="<api_key>"`, or a function returning it; sent as the `X-MBX-APIKEY` request header. A function is called on every request (an `async def` on the async client) and must return the credential: one that returns `None` or an empty string raises `AuthSchemeError` before anything is sent, as an empty string passed directly does. Left unset in code, it is read from `BINANCE_API_KEY_AUTH`.
 
 Operation blocks name their scheme in an **Auth** bullet; an operation whose spec declares no scheme carries no such bullet.
 
 - `AND` — every scheme listed must be configured for the call to succeed.
 - `OR` — any one of the schemes listed can be used; the first one you configured is the one sent, in the order listed.
 
-A scheme you did not configure is skipped silently rather than raising, and the request is sent anyway — so an authentication failure can mean no credential was sent rather than a bad one.
+A credential an operation requires but you did not configure fails that call with `AuthSchemeError` before anything is sent, naming the missing keyword; it is never sent anonymously. A keyword left unset in code is read from its environment variables once, when the client is built; a blank variable counts as unset, and a credentials object is read only when every member it requires is set. A `401` to a token the SDK issued drops that token and re-sends the call once with a fresh one; a `401` to a Basic, bearer or API-key credential is returned as it is.
 
-**Environments.** `environment=` selects the target environment (`binance/server/environment.py`); this SDK's one server (`binance/server/server_config.py`) has a base URL per environment:
+**One environment.** The spec declares a single environment, so no `environment` keyword exists and there is nothing to select.
 
-| Environment | Base URL | Hosting | Override point |
-| --- | --- | --- | --- |
-| `"production"` *(default)* | `https://api.binance.com` | — | `base_url="https://…"` |
-| `"environment2"` | `https://testnet.binance.vision` | — | `base_url="https://…"` |
+**2 servers.** Base-URL templates and override points (`binance/server/server_config.py`):
 
-Pick a row with `environment=`.
+| Server | Base URL | Override point |
+| --- | --- | --- |
+| `default` | `https://api.binance.com` | `{"default": {"base_url": …}}` |
+| `secondary` | `https://testnet.binance.vision` | `{"secondary": {"base_url": …}}` |
+
+Override any of these by passing `server_config=` a dict nested exactly as the columns above read — `{"default": {"base_url": …}}` — with each row's variables sitting beside its `base_url`.
 

@@ -4,12 +4,13 @@
 
 Accessor: `client.staking` · Source: `binance/apis/staking.py` · 12 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.staking.eth_staking_account_v2_user_data
 
 - **Route**: `GET /sapi/v2/eth-staking/account`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def eth_staking_account_v2_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -28,6 +29,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/eth-staking/eth/history/rewardsHistory`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_beth_rewards_distribution_history_user_data(timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `current` — query · `size` — query · `recv_window` — query `recvWindow`
@@ -46,6 +48,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/eth-staking/eth/history/redemptionHistory`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_eth_redemption_history_user_data(timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `current` — query · `size` — query · `recv_window` — query `recvWindow`
@@ -64,6 +67,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/eth-staking/eth/history/stakingHistory`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_eth_staking_history_user_data(timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `current` — query · `size` — query · `recv_window` — query `recvWindow`
@@ -82,6 +86,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/eth-staking/eth/history/rateHistory`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_wbeth_rate_history_user_data(timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `current` — query · `size` — query · `recv_window` — query `recvWindow`
@@ -100,6 +105,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/eth-staking/eth/history/wbethRewardsHistory`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_wbeth_rewards_history_user_data(timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `current` — query · `size` — query · `recv_window` — query `recvWindow`
@@ -118,6 +124,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/eth-staking/wbeth/history/unwrapHistory`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_wbeth_unwrap_history_user_data(timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `current` — query · `size` — query · `recv_window` — query `recvWindow`
@@ -136,6 +143,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/eth-staking/wbeth/history/wrapHistory`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_wbeth_wrap_history_user_data(timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `current` — query · `size` — query · `recv_window` — query `recvWindow`
@@ -154,6 +162,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/eth-staking/eth/quota`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_current_eth_staking_quota_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -172,6 +181,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/eth-staking/eth/redeem`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def redeem_eth_trade(amount: float, timestamp: int, signature: str, *, asset: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `amount`, `timestamp`, `signature`
 - **Params**: `amount` — query · `timestamp` — query · `signature` — query · `asset` — query · `recv_window` — query `recvWindow`
@@ -190,6 +200,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v2/eth-staking/eth/stake`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def subscribe_eth_staking_v2_trade(amount: float, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `amount`, `timestamp`, `signature`
 - **Params**: `amount` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -208,6 +219,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/eth-staking/wbeth/wrap`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def wrap_beth_trade(amount: float, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `amount`, `timestamp`, `signature`
 - **Params**: `amount` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`

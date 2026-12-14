@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -96,7 +97,7 @@ from ..errors.repay_get_flexible_loan_repayment_history_user_data_error import (
     repay_get_flexible_loan_repayment_history_user_data_error_mapper,
 )
 from ..models.enums.direction import DirectionOrStr
-from ..models.enums.type9 import Type9OrStr
+from ..models.enums.type_get_crypto_loans_income_history_user_data import TypeGetCryptoLoansIncomeHistoryUserDataOrStr
 from ..models.sapi_v1_loan_adjust_ltv_response import SapiV1LoanAdjustLtvResponse
 from ..models.sapi_v1_loan_borrow_history_response import SapiV1LoanBorrowHistoryResponse
 from ..models.sapi_v1_loan_borrow_response import SapiV1LoanBorrowResponse
@@ -680,7 +681,7 @@ class CryptoLoans:
         signature: str,
         *,
         asset: str | None = None,
-        type_: Type9OrStr | None = None,
+        type_: TypeGetCryptoLoansIncomeHistoryUserDataOrStr | None = None,
         start_time: int | None = None,
         end_time: int | None = None,
         limit: int | None = None,
@@ -1109,7 +1110,7 @@ class AsyncCryptoLoans:
         loan_coin: str | None = None,
         collateral_coin: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2LoanFlexibleAdjustLtvResponse:
         """- API Key needs Spot & Margin Trading permission for this endpoint
 
@@ -1156,7 +1157,7 @@ class AsyncCryptoLoans:
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2LoanFlexibleLtvAdjustmentHistoryResponse:
         """- If startTime and endTime are not sent, the recent 90-day data will be returned.
         - The max interval between startTime and endTime is 180 days.
@@ -1206,7 +1207,7 @@ class AsyncCryptoLoans:
         collateral_coin: str | None = None,
         collateral_amount: float | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2LoanFlexibleBorrowResponse:
         """- Only available for master account
 
@@ -1253,7 +1254,7 @@ class AsyncCryptoLoans:
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2LoanFlexibleBorrowHistoryResponse:
         """- If startTime and endTime are not sent, the recent 90-day data will be returned.
         - The max interval between startTime and endTime is 180 days.
@@ -1303,7 +1304,7 @@ class AsyncCryptoLoans:
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2LoanFlexibleOngoingOrdersResponse:
         """Weight(IP): 300
 
@@ -1345,7 +1346,7 @@ class AsyncCryptoLoans:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanRepayCollateralRateResponse:
         """Get the the rate of collateral coin / loan coin when using collateral repay, the rate will be valid within 8
         second.
@@ -1388,7 +1389,7 @@ class AsyncCryptoLoans:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanAdjustLtvResponse:
         """Weight(UID): 6000
 
@@ -1430,7 +1431,7 @@ class AsyncCryptoLoans:
         loan_amount: float | None = None,
         collateral_amount: float | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanBorrowResponse:
         """Weight(UID): 6000
 
@@ -1474,7 +1475,7 @@ class AsyncCryptoLoans:
         order_id: int | None = None,
         collateral_coin: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanCustomizeMarginCallResponse:
         """Customize margin call for ongoing orders only.
 
@@ -1518,7 +1519,7 @@ class AsyncCryptoLoans:
         type_: int | None = None,
         collateral_return: bool | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanRepayResponse:
         """Weight(UID): 6000
 
@@ -1560,7 +1561,7 @@ class AsyncCryptoLoans:
         collateral_coin: str | None = None,
         vip_level: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanCollateralDataResponse:
         """Get LTV information and collateral limit of collateral assets. The collateral limit is shown in USD value.
 
@@ -1604,7 +1605,7 @@ class AsyncCryptoLoans:
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanBorrowHistoryResponse:
         """- If startTime and endTime are not sent, the recent 90-day data will be returned.
         - The max interval between startTime and endTime is 180 days.
@@ -1652,12 +1653,12 @@ class AsyncCryptoLoans:
         signature: str,
         *,
         asset: str | None = None,
-        type_: Type9OrStr | None = None,
+        type_: TypeGetCryptoLoansIncomeHistoryUserDataOrStr | None = None,
         start_time: int | None = None,
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1LoanIncomeResponse]:
         """- If startTime and endTime are not sent, the recent 7-day data will be returned.
         - The max interval between startTime and endTime is 30 days.
@@ -1704,7 +1705,7 @@ class AsyncCryptoLoans:
         *,
         loan_coin: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2LoanFlexibleLoanableDataResponse:
         """Get interest rate and borrow limit of flexible loanable assets. The borrow limit is shown in USD value.
 
@@ -1736,7 +1737,7 @@ class AsyncCryptoLoans:
         *,
         collateral_coin: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2LoanFlexibleCollateralDataResponse:
         """Get LTV information and collateral limit of flexible loan's collateral assets. The collateral limit is shown
         in USD value.
@@ -1779,7 +1780,7 @@ class AsyncCryptoLoans:
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanLtvAdjustmentHistoryResponse:
         """If startTime and endTime are not sent, the recent 90-day data will be returned. The max interval between
         startTime and endTime is 180 days.
@@ -1832,7 +1833,7 @@ class AsyncCryptoLoans:
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanOngoingOrdersResponse:
         """Weight(IP): 300
 
@@ -1880,7 +1881,7 @@ class AsyncCryptoLoans:
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanRepayHistoryResponse:
         """If startTime and endTime are not sent, the recent 90-day data will be returned. The max interval between
         startTime and endTime is 180 days.
@@ -1930,7 +1931,7 @@ class AsyncCryptoLoans:
         loan_coin: str | None = None,
         vip_level: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LoanLoanableDataResponse:
         """Get interest rate and borrow limit of loanable assets. The borrow limit is shown in USD value.
 
@@ -1972,7 +1973,7 @@ class AsyncCryptoLoans:
         collateral_return: bool | None = None,
         full_repayment: bool | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2LoanFlexibleRepayResponse:
         """- repayAmount is mandatory even fullRepayment = FALSE
 
@@ -2022,7 +2023,7 @@ class AsyncCryptoLoans:
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2LoanFlexibleRepayHistoryResponse:
         """- If startTime and endTime are not sent, the recent 90-day data will be returned.
         - The max interval between startTime and endTime is 180 days.
@@ -2653,7 +2654,7 @@ class CryptoLoansWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         signature: str,
         *,
         asset: str | None = None,
-        type_: Type9OrStr | None = None,
+        type_: TypeGetCryptoLoansIncomeHistoryUserDataOrStr | None = None,
         start_time: int | None = None,
         end_time: int | None = None,
         limit: int | None = None,
@@ -2688,7 +2689,7 @@ class CryptoLoansWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[str | None]("asset", asset),
-                param[Type9OrStr | None]("type", type_),
+                param[TypeGetCryptoLoansIncomeHistoryUserDataOrStr | None]("type", type_),
                 param[int | None]("startTime", start_time),
                 param[int | None]("endTime", end_time),
                 param[int | None]("limit", limit),
@@ -3098,7 +3099,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         loan_coin: str | None = None,
         collateral_coin: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV2LoanFlexibleAdjustLtvResponse, AdjustLtvFlexibleLoanAdjustLtvTradeErrorBody]:
         """- API Key needs Spot & Margin Trading permission for this endpoint
 
@@ -3148,7 +3149,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV2LoanFlexibleLtvAdjustmentHistoryResponse, AdjustLtvGetFlexibleLoanLtvAdjustmentHistoryUserDataErrorBody
     ]:
@@ -3202,7 +3203,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         collateral_coin: str | None = None,
         collateral_amount: float | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV2LoanFlexibleBorrowResponse, BorrowFlexibleLoanBorrowTradeErrorBody]:
         """- Only available for master account
 
@@ -3252,7 +3253,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV2LoanFlexibleBorrowHistoryResponse, BorrowGetFlexibleLoanBorrowHistoryUserDataErrorBody]:
         """- If startTime and endTime are not sent, the recent 90-day data will be returned.
         - The max interval between startTime and endTime is 180 days.
@@ -3304,7 +3305,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV2LoanFlexibleOngoingOrdersResponse, BorrowGetFlexibleLoanOngoingOrdersUserDataErrorBody]:
         """Weight(IP): 300
 
@@ -3348,7 +3349,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanRepayCollateralRateResponse, CheckCollateralRepayRateUserDataErrorBody]:
         """Get the the rate of collateral coin / loan coin when using collateral repay, the rate will be valid within 8
         second.
@@ -3393,7 +3394,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanAdjustLtvResponse, CryptoLoanAdjustLtvTradeErrorBody]:
         """Weight(UID): 6000
 
@@ -3438,7 +3439,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         loan_amount: float | None = None,
         collateral_amount: float | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanBorrowResponse, CryptoLoanBorrowTradeErrorBody]:
         """Weight(UID): 6000
 
@@ -3485,7 +3486,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         order_id: int | None = None,
         collateral_coin: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanCustomizeMarginCallResponse, CryptoLoanCustomizeMarginCallTradeErrorBody]:
         """Customize margin call for ongoing orders only.
 
@@ -3532,7 +3533,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         type_: int | None = None,
         collateral_return: bool | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanRepayResponse, CryptoLoanRepayTradeErrorBody]:
         """Weight(UID): 6000
 
@@ -3577,7 +3578,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         collateral_coin: str | None = None,
         vip_level: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanCollateralDataResponse, GetCollateralAssetsDataUserDataErrorBody]:
         """Get LTV information and collateral limit of collateral assets. The collateral limit is shown in USD value.
 
@@ -3623,7 +3624,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanBorrowHistoryResponse, GetCryptoLoansBorrowHistoryUserDataErrorBody]:
         """- If startTime and endTime are not sent, the recent 90-day data will be returned.
         - The max interval between startTime and endTime is 180 days.
@@ -3673,12 +3674,12 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         signature: str,
         *,
         asset: str | None = None,
-        type_: Type9OrStr | None = None,
+        type_: TypeGetCryptoLoansIncomeHistoryUserDataOrStr | None = None,
         start_time: int | None = None,
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1LoanIncomeResponse], GetCryptoLoansIncomeHistoryUserDataErrorBody]:
         """- If startTime and endTime are not sent, the recent 7-day data will be returned.
         - The max interval between startTime and endTime is 30 days.
@@ -3708,7 +3709,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[str | None]("asset", asset),
-                param[Type9OrStr | None]("type", type_),
+                param[TypeGetCryptoLoansIncomeHistoryUserDataOrStr | None]("type", type_),
                 param[int | None]("startTime", start_time),
                 param[int | None]("endTime", end_time),
                 param[int | None]("limit", limit),
@@ -3727,7 +3728,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         *,
         loan_coin: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV2LoanFlexibleLoanableDataResponse, GetFlexibleLoanAssetsDataUserDataErrorBody]:
         """Get interest rate and borrow limit of flexible loanable assets. The borrow limit is shown in USD value.
 
@@ -3765,7 +3766,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         *,
         collateral_coin: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV2LoanFlexibleCollateralDataResponse, GetFlexibleLoanCollateralAssetsDataUserDataErrorBody]:
         """Get LTV information and collateral limit of flexible loan's collateral assets. The collateral limit is shown
         in USD value.
@@ -3810,7 +3811,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanLtvAdjustmentHistoryResponse, GetLoanLtvAdjustmentHistoryUserDataErrorBody]:
         """If startTime and endTime are not sent, the recent 90-day data will be returned. The max interval between
         startTime and endTime is 180 days.
@@ -3865,7 +3866,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanOngoingOrdersResponse, GetLoanOngoingOrdersUserDataErrorBody]:
         """Weight(IP): 300
 
@@ -3915,7 +3916,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanRepayHistoryResponse, GetLoanRepaymentHistoryUserDataErrorBody]:
         """If startTime and endTime are not sent, the recent 90-day data will be returned. The max interval between
         startTime and endTime is 180 days.
@@ -3967,7 +3968,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         loan_coin: str | None = None,
         vip_level: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LoanLoanableDataResponse, GetLoanableAssetsDataUserDataErrorBody]:
         """Get interest rate and borrow limit of loanable assets. The borrow limit is shown in USD value.
 
@@ -4011,7 +4012,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         collateral_return: bool | None = None,
         full_repayment: bool | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV2LoanFlexibleRepayResponse, RepayFlexibleLoanRepayTradeErrorBody]:
         """- repayAmount is mandatory even fullRepayment = FALSE
 
@@ -4064,7 +4065,7 @@ class AsyncCryptoLoansWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         current: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV2LoanFlexibleRepayHistoryResponse, RepayGetFlexibleLoanRepaymentHistoryUserDataErrorBody]:
         """- If startTime and endTime are not sent, the recent 90-day data will be returned.
         - The max interval between startTime and endTime is 180 days.

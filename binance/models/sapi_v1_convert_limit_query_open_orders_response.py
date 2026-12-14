@@ -4,12 +4,15 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .list1 import List1, List1Dict
+from .list_sapi_v1_convert_limit_query_open_orders_response import (
+    ListSapiV1ConvertLimitQueryOpenOrdersResponse,
+    ListSapiV1ConvertLimitQueryOpenOrdersResponseDict,
+)
 
 
 class SapiV1ConvertLimitQueryOpenOrdersResponse(SdkBaseModel):
-    list_: list[List1] = Field(alias="list")
+    list_: list[ListSapiV1ConvertLimitQueryOpenOrdersResponse] = Field(alias="list")
 
 
 class SapiV1ConvertLimitQueryOpenOrdersResponseDict(TypedDict):
-    list_: list[List1Dict]
+    list_: list[ListSapiV1ConvertLimitQueryOpenOrdersResponseDict]

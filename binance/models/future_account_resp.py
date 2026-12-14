@@ -4,12 +4,12 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .asset2 import Asset2, Asset2Dict
+from .asset_with_asset import AssetWithAsset, AssetWithAssetDict
 
 
 class FutureAccountResp(SdkBaseModel):
     email: str
-    assets: list[Asset2]
+    assets: list[AssetWithAsset]
     can_deposit: bool = Field(alias="canDeposit")
     can_trade: bool = Field(alias="canTrade")
     can_withdraw: bool = Field(alias="canWithdraw")
@@ -27,7 +27,7 @@ class FutureAccountResp(SdkBaseModel):
 
 class FutureAccountRespDict(TypedDict):
     email: str
-    assets: list[Asset2Dict]
+    assets: list[AssetWithAssetDict]
     can_deposit: bool
     can_trade: bool
     can_withdraw: bool

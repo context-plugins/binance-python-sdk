@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -264,7 +265,7 @@ class AsyncBlvt:
         self._with_raw_response = AsyncBlvtWithRawResponse(client, server, auth)
 
     async def blvt_info_market_data(
-        self, *, token_name: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, token_name: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[SapiV1BlvtTokenInfoResponse]:
         """Weight(IP): 1
 
@@ -289,7 +290,7 @@ class AsyncBlvt:
         *,
         token_name: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1BlvtUserLimitResponse]:
         """Weight(IP): 1
 
@@ -323,7 +324,7 @@ class AsyncBlvt:
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1BlvtSubscribeRecordResponse:
         """- Only the data of the latest 90 days is available
 
@@ -368,7 +369,7 @@ class AsyncBlvt:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1BlvtRedeemResponse:
         """Weight(IP): 1
 
@@ -403,7 +404,7 @@ class AsyncBlvt:
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1BlvtRedeemRecordResponse]:
         """- Only the data of the latest 90 days is available
 
@@ -448,7 +449,7 @@ class AsyncBlvt:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1BlvtSubscribeResponse:
         """Weight(IP): 1
 
@@ -719,7 +720,7 @@ class BlvtWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
 class AsyncBlvtWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def blvt_info_market_data(
-        self, *, token_name: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, token_name: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[SapiV1BlvtTokenInfoResponse], BlvtInfoMarketDataErrorBody]:
         """Weight(IP): 1
 
@@ -747,7 +748,7 @@ class AsyncBlvtWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         *,
         token_name: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1BlvtUserLimitResponse], BlvtUserLimitInfoUserDataErrorBody]:
         """Weight(IP): 1
 
@@ -787,7 +788,7 @@ class AsyncBlvtWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1BlvtSubscribeRecordResponse, QuerySubscriptionRecordUserDataErrorBody]:
         """- Only the data of the latest 90 days is available
 
@@ -834,7 +835,7 @@ class AsyncBlvtWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1BlvtRedeemResponse, RedeemBlvtUserDataErrorBody]:
         """Weight(IP): 1
 
@@ -877,7 +878,7 @@ class AsyncBlvtWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1BlvtRedeemRecordResponse], RedemptionRecordUserDataErrorBody]:
         """- Only the data of the latest 90 days is available
 
@@ -924,7 +925,7 @@ class AsyncBlvtWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1BlvtSubscribeResponse, SubscribeBlvtUserDataErrorBody]:
         """Weight(IP): 1
 

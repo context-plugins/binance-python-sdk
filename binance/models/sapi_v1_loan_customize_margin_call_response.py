@@ -3,14 +3,17 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .row24 import Row24, Row24Dict
+from .row_sapi_v1_loan_customize_margin_call_response import (
+    RowSapiV1LoanCustomizeMarginCallResponse,
+    RowSapiV1LoanCustomizeMarginCallResponseDict,
+)
 
 
 class SapiV1LoanCustomizeMarginCallResponse(SdkBaseModel):
-    rows: list[Row24]
+    rows: list[RowSapiV1LoanCustomizeMarginCallResponse]
     total: int
 
 
 class SapiV1LoanCustomizeMarginCallResponseDict(TypedDict):
-    rows: list[Row24Dict]
+    rows: list[RowSapiV1LoanCustomizeMarginCallResponseDict]
     total: int

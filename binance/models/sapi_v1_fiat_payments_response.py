@@ -3,13 +3,13 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .data8 import Data8, Data8Dict
+from .data_sapi_v1_fiat_payments_response import DataSapiV1FiatPaymentsResponse, DataSapiV1FiatPaymentsResponseDict
 
 
 class SapiV1FiatPaymentsResponse(SdkBaseModel):
     code: str
     message: str
-    data: list[Data8]
+    data: list[DataSapiV1FiatPaymentsResponse]
     total: int
     success: bool
 
@@ -17,6 +17,6 @@ class SapiV1FiatPaymentsResponse(SdkBaseModel):
 class SapiV1FiatPaymentsResponseDict(TypedDict):
     code: str
     message: str
-    data: list[Data8Dict]
+    data: list[DataSapiV1FiatPaymentsResponseDict]
     total: int
     success: bool

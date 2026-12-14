@@ -4,12 +4,13 @@
 
 Accessor: `client.margin` · Source: `binance/apis/margin.py` · 48 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.margin.adjust_cross_margin_max_leverage_user_data
 
 - **Route**: `POST /sapi/v1/margin/max-leverage`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def adjust_cross_margin_max_leverage_user_data(max_leverage: int, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `max_leverage`, `timestamp`, `signature`
 - **Params**: `max_leverage` — query `maxLeverage` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -28,6 +29,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/crossMarginCollateralRatio`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def cross_margin_collateral_ratio_market_data(*, request_options: RequestOptionsOrDict | None = None)`
 - **Returns (parsed)**: `list[SapiV1MarginCrossMarginCollateralRatioResponse]`
 - **Returns (raw)**: `ApiResult[list[SapiV1MarginCrossMarginCollateralRatioResponse], CrossMarginCollateralRatioMarketDataErrorBody]`
@@ -44,6 +46,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /sapi/v1/margin/isolated/account`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def disable_isolated_margin_account_trade(symbol: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -62,6 +65,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/margin/isolated/account`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def enable_isolated_margin_account_trade(symbol: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -80,6 +84,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/allPairs`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_all_cross_margin_pairs_market_data(symbol: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`
 - **Params**: `symbol` — query
@@ -98,6 +103,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/isolated/allPairs`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_all_isolated_margin_symbol_user_data(symbol: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -116,6 +122,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/allAssets`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_all_margin_assets_market_data(asset: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `asset`
 - **Params**: `asset` — query
@@ -134,6 +141,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/bnbBurn`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_bnb_burn_status_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -152,7 +160,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/transfer`
 - **Auth**: `api_key_auth`
-- **Signature**: `def get_cross_margin_transfer_history_user_data(timestamp: int, signature: str, *, asset: str | None = None, type_: Type2OrStr | None = None, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, isolated_symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Server**: `default`
+- **Signature**: `def get_cross_margin_transfer_history_user_data(timestamp: int, signature: str, *, asset: str | None = None, type_: TypeGetCrossMarginTransferHistoryUserDataOrStr | None = None, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, isolated_symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `asset` — query · `type_` — query `type` · `start_time` — query `startTime` · `end_time` — query `endTime` · `current` — query · `size` — query · `isolated_symbol` — query `isolatedSymbol` · `recv_window` — query `recvWindow`
 - **Returns (parsed)**: `SapiV1MarginTransferResponse`
@@ -162,7 +171,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Type2OrStr` | `binance/models/enums/type2.py` |
+| `TypeGetCrossMarginTransferHistoryUserDataOrStr` | `binance/models/enums/type_get_cross_margin_transfer_history_user_data.py` |
 | `SapiV1MarginTransferResponse` | `binance/models/sapi_v1_margin_transfer_response.py` |
 | `GetCrossMarginTransferHistoryUserDataErrorBody` | `binance/errors/get_cross_margin_transfer_history_user_data_error.py` |
 | `Error` | `binance/models/error.py` |
@@ -171,6 +180,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/forceLiquidationRec`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_force_liquidation_record_user_data(timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, isolated_symbol: str | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `isolated_symbol` — query `isolatedSymbol` · `current` — query · `size` — query · `recv_window` — query `recvWindow`
@@ -189,6 +199,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/interestHistory`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_interest_history_user_data(timestamp: int, signature: str, *, asset: str | None = None, isolated_symbol: str | None = None, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, archived: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `asset` — query · `isolated_symbol` — query `isolatedSymbol` · `start_time` — query `startTime` · `end_time` — query `endTime` · `current` — query · `size` — query · `archived` — query · `recv_window` — query `recvWindow`
@@ -207,6 +218,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/exchange-small-liability`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_small_liability_exchange_coin_list_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -225,6 +237,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/exchange-small-liability-history`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_small_liability_exchange_history_user_data(timestamp: int, signature: str, *, current: int | None = None, size: int | None = None, start_time: int | None = None, end_time: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `current` — query · `size` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `recv_window` — query `recvWindow`
@@ -243,6 +256,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/tradeCoeff`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_summary_of_margin_account_user_data(email: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `email`, `timestamp`, `signature`
 - **Params**: `email` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -261,6 +275,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/next-hourly-interest-rate`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_a_future_hourly_interest_rate_user_data(timestamp: int, signature: str, *, assets: str | None = None, is_isolated: IsIsolatedOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `assets` — query · `is_isolated` — query `isIsolated` · `recv_window` — query `recvWindow`
@@ -280,7 +295,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/capital-flow`
 - **Auth**: `api_key_auth`
-- **Signature**: `def get_cross_or_isolated_margin_capital_flow_user_data(timestamp: int, signature: str, *, asset: str | None = None, symbol: str | None = None, type_: Type3OrStr | None = None, start_time: int | None = None, end_time: int | None = None, from_id: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Server**: `default`
+- **Signature**: `def get_cross_or_isolated_margin_capital_flow_user_data(timestamp: int, signature: str, *, asset: str | None = None, symbol: str | None = None, type_: TypeGetCrossOrIsolatedMarginCapitalFlowUserDataOrStr | None = None, start_time: int | None = None, end_time: int | None = None, from_id: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `asset` — query · `symbol` — query · `type_` — query `type` · `start_time` — query `startTime` · `end_time` — query `endTime` · `from_id` — query `fromId` · `limit` — query · `recv_window` — query `recvWindow`
 - **Returns (parsed)**: `list[SapiV1MarginCapitalFlowResponse]`
@@ -290,7 +306,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Type3OrStr` | `binance/models/enums/type3.py` |
+| `TypeGetCrossOrIsolatedMarginCapitalFlowUserDataOrStr` | `binance/models/enums/type_get_cross_or_isolated_margin_capital_flow_user_data.py` |
 | `SapiV1MarginCapitalFlowResponse` | `binance/models/sapi_v1_margin_capital_flow_response.py` |
 | `GetCrossOrIsolatedMarginCapitalFlowUserDataErrorBody` | `binance/errors/get_cross_or_isolated_margin_capital_flow_user_data_error.py` |
 | `Error` | `binance/models/error.py` |
@@ -299,6 +315,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/delist-schedule`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_tokens_or_symbols_delist_schedule_for_cross_margin_and_isolated_margin_market_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -317,6 +334,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /sapi/v1/margin/orderList`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def margin_account_cancel_oco_trade(symbol: str, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, order_list_id: int | None = None, list_client_order_id: str | None = None, new_client_order_id: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `is_isolated` — query `isIsolated` · `order_list_id` — query `orderListId` · `list_client_order_id` — query `listClientOrderId` · `new_client_order_id` — query `newClientOrderId` · `recv_window` — query `recvWindow`
@@ -336,6 +354,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /sapi/v1/margin/order`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def margin_account_cancel_order_trade(symbol: str, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, order_id: int | None = None, orig_client_order_id: str | None = None, new_client_order_id: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `is_isolated` — query `isIsolated` · `order_id` — query `orderId` · `orig_client_order_id` — query `origClientOrderId` · `new_client_order_id` — query `newClientOrderId` · `recv_window` — query `recvWindow`
@@ -355,6 +374,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /sapi/v1/margin/openOrders`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def margin_account_cancel_all_open_orders_on_a_symbol_trade(symbol: str, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `is_isolated` — query `isIsolated` · `recv_window` — query `recvWindow`
@@ -374,6 +394,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/margin/order/oco`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def margin_account_new_oco_trade(symbol: str, side: SideOrStr, quantity: float, price: float, stop_price: float, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, list_client_order_id: str | None = None, limit_client_order_id: str | None = None, limit_iceberg_qty: float | None = None, stop_client_order_id: str | None = None, stop_limit_price: float | None = None, stop_iceberg_qty: float | None = None, stop_limit_time_in_force: StopLimitTimeInForceOrStr | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, side_effect_type: SideEffectTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `side`, `quantity`, `price`, `stop_price`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `side` — query · `quantity` — query · `price` — query · `stop_price` — query `stopPrice` · `timestamp` — query · `signature` — query · `is_isolated` — query `isIsolated` · `list_client_order_id` — query `listClientOrderId` · `limit_client_order_id` — query `limitClientOrderId` · `limit_iceberg_qty` — query `limitIcebergQty` · `stop_client_order_id` — query `stopClientOrderId` · `stop_limit_price` — query `stopLimitPrice` · `stop_iceberg_qty` — query `stopIcebergQty` · `stop_limit_time_in_force` — query `stopLimitTimeInForce` · `new_order_resp_type` — query `newOrderRespType` · `side_effect_type` — query `sideEffectType` · `self_trade_prevention_mode` — query `selfTradePreventionMode` · `recv_window` — query `recvWindow`
@@ -398,7 +419,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/margin/order/oto`
 - **Auth**: `api_key_auth`
-- **Signature**: `def margin_account_new_oto_trade(symbol: str, working_type: WorkingTypeOrStr, working_side: WorkingSideOrStr, working_price: float, working_quantity: float, working_iceberg_qty: float, pending_type: PendingTypeOrStr, pending_side: PendingSideOrStr, pending_quantity: float, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, list_client_order_id: str | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, side_effect_type: SideEffectType1OrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, auto_repay_at_cancel: bool | None = None, working_client_order_id: str | None = None, working_time_in_force: WorkingTimeInForceOrStr | None = None, pending_client_order_id: str | None = None, pending_price: float | None = None, pending_stop_price: float | None = None, pending_trailing_delta: float | None = None, pending_iceberg_qty: float | None = None, pending_time_in_force: PendingTimeInForceOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Server**: `default`
+- **Signature**: `def margin_account_new_oto_trade(symbol: str, working_type: WorkingTypeOrStr, working_side: WorkingSideOrStr, working_price: float, working_quantity: float, working_iceberg_qty: float, pending_type: PendingTypeOrStr, pending_side: PendingSideOrStr, pending_quantity: float, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, list_client_order_id: str | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, side_effect_type: SideEffectTypeWithoutAutorepayOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, auto_repay_at_cancel: bool | None = None, working_client_order_id: str | None = None, working_time_in_force: WorkingTimeInForceOrStr | None = None, pending_client_order_id: str | None = None, pending_price: float | None = None, pending_stop_price: float | None = None, pending_trailing_delta: float | None = None, pending_iceberg_qty: float | None = None, pending_time_in_force: PendingTimeInForceOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `working_type`, `working_side`, `working_price`, `working_quantity`, `working_iceberg_qty`, `pending_type`, `pending_side`, `pending_quantity`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `working_type` — query `workingType` · `working_side` — query `workingSide` · `working_price` — query `workingPrice` · `working_quantity` — query `workingQuantity` · `working_iceberg_qty` — query `workingIcebergQty` · `pending_type` — query `pendingType` · `pending_side` — query `pendingSide` · `pending_quantity` — query `pendingQuantity` · `timestamp` — query · `signature` — query · `is_isolated` — query `isIsolated` · `list_client_order_id` — query `listClientOrderId` · `new_order_resp_type` — query `newOrderRespType` · `side_effect_type` — query `sideEffectType` · `self_trade_prevention_mode` — query `selfTradePreventionMode` · `auto_repay_at_cancel` — query `autoRepayAtCancel` · `working_client_order_id` — query `workingClientOrderId` · `working_time_in_force` — query `workingTimeInForce` · `pending_client_order_id` — query `pendingClientOrderId` · `pending_price` — query `pendingPrice` · `pending_stop_price` — query `pendingStopPrice` · `pending_trailing_delta` — query `pendingTrailingDelta` · `pending_iceberg_qty` — query `pendingIcebergQty` · `pending_time_in_force` — query `pendingTimeInForce`
 - **Returns (parsed)**: `SapiV1MarginOrderOtoResponse`
@@ -414,7 +436,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `PendingSideOrStr` | `binance/models/enums/pending_side.py` |
 | `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
 | `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
-| `SideEffectType1OrStr` | `binance/models/enums/side_effect_type1.py` |
+| `SideEffectTypeWithoutAutorepayOrStr` | `binance/models/enums/side_effect_type_without_autorepay.py` |
 | `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
 | `WorkingTimeInForceOrStr` | `binance/models/enums/working_time_in_force.py` |
 | `PendingTimeInForceOrStr` | `binance/models/enums/pending_time_in_force.py` |
@@ -426,7 +448,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/margin/order/otoco`
 - **Auth**: `api_key_auth`
-- **Signature**: `def margin_account_new_otoco_trade(symbol: str, working_type: WorkingTypeOrStr, working_side: WorkingSideOrStr, working_price: float, working_quantity: float, working_iceberg_qty: float, pending_side: PendingSideOrStr, pending_quantity: float, pending_above_type: PendingAboveTypeOrStr, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, side_effect_type: SideEffectType1OrStr | None = None, auto_repay_at_cancel: bool | None = None, list_client_order_id: str | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, working_client_order_id: str | None = None, working_time_in_force: WorkingTimeInForceOrStr | None = None, pending_above_client_order_id: str | None = None, pending_above_price: float | None = None, pending_above_stop_price: float | None = None, pending_above_trailing_delta: float | None = None, pending_above_iceberg_qty: float | None = None, pending_above_time_in_force: PendingAboveTimeInForceOrStr | None = None, pending_below_type: PendingBelowTypeOrStr | None = None, pending_below_client_order_id: str | None = None, pending_below_price: float | None = None, pending_below_stop_price: float | None = None, pending_below_trailing_delta: float | None = None, pending_below_iceberg_qty: float | None = None, pending_below_time_in_force: PendingBelowTimeInForceOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Server**: `default`
+- **Signature**: `def margin_account_new_otoco_trade(symbol: str, working_type: WorkingTypeOrStr, working_side: WorkingSideOrStr, working_price: float, working_quantity: float, working_iceberg_qty: float, pending_side: PendingSideOrStr, pending_quantity: float, pending_above_type: PendingAboveTypeOrStr, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, side_effect_type: SideEffectTypeWithoutAutorepayOrStr | None = None, auto_repay_at_cancel: bool | None = None, list_client_order_id: str | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, working_client_order_id: str | None = None, working_time_in_force: WorkingTimeInForceOrStr | None = None, pending_above_client_order_id: str | None = None, pending_above_price: float | None = None, pending_above_stop_price: float | None = None, pending_above_trailing_delta: float | None = None, pending_above_iceberg_qty: float | None = None, pending_above_time_in_force: PendingAboveTimeInForceOrStr | None = None, pending_below_type: PendingBelowTypeOrStr | None = None, pending_below_client_order_id: str | None = None, pending_below_price: float | None = None, pending_below_stop_price: float | None = None, pending_below_trailing_delta: float | None = None, pending_below_iceberg_qty: float | None = None, pending_below_time_in_force: PendingBelowTimeInForceOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `working_type`, `working_side`, `working_price`, `working_quantity`, `working_iceberg_qty`, `pending_side`, `pending_quantity`, `pending_above_type`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `working_type` — query `workingType` · `working_side` — query `workingSide` · `working_price` — query `workingPrice` · `working_quantity` — query `workingQuantity` · `working_iceberg_qty` — query `workingIcebergQty` · `pending_side` — query `pendingSide` · `pending_quantity` — query `pendingQuantity` · `pending_above_type` — query `pendingAboveType` · `timestamp` — query · `signature` — query · `is_isolated` — query `isIsolated` · `side_effect_type` — query `sideEffectType` · `auto_repay_at_cancel` — query `autoRepayAtCancel` · `list_client_order_id` — query `listClientOrderId` · `new_order_resp_type` — query `newOrderRespType` · `self_trade_prevention_mode` — query `selfTradePreventionMode` · `working_client_order_id` — query `workingClientOrderId` · `working_time_in_force` — query `workingTimeInForce` · `pending_above_client_order_id` — query `pendingAboveClientOrderId` · `pending_above_price` — query `pendingAbovePrice` · `pending_above_stop_price` — query `pendingAboveStopPrice` · `pending_above_trailing_delta` — query `pendingAboveTrailingDelta` · `pending_above_iceberg_qty` — query `pendingAboveIcebergQty` · `pending_above_time_in_force` — query `pendingAboveTimeInForce` · `pending_below_type` — query `pendingBelowType` · `pending_below_client_order_id` — query `pendingBelowClientOrderId` · `pending_below_price` — query `pendingBelowPrice` · `pending_below_stop_price` — query `pendingBelowStopPrice` · `pending_below_trailing_delta` — query `pendingBelowTrailingDelta` · `pending_below_iceberg_qty` — query `pendingBelowIcebergQty` · `pending_below_time_in_force` — query `pendingBelowTimeInForce`
 - **Returns (parsed)**: `SapiV1MarginOrderOtocoResponse`
@@ -441,7 +464,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `PendingSideOrStr` | `binance/models/enums/pending_side.py` |
 | `PendingAboveTypeOrStr` | `binance/models/enums/pending_above_type.py` |
 | `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
-| `SideEffectType1OrStr` | `binance/models/enums/side_effect_type1.py` |
+| `SideEffectTypeWithoutAutorepayOrStr` | `binance/models/enums/side_effect_type_without_autorepay.py` |
 | `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
 | `SelfTradePreventionModeOrStr` | `binance/models/enums/self_trade_prevention_mode.py` |
 | `WorkingTimeInForceOrStr` | `binance/models/enums/working_time_in_force.py` |
@@ -456,7 +479,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/margin/order`
 - **Auth**: `api_key_auth`
-- **Signature**: `def margin_account_new_order_trade(symbol: str, side: SideOrStr, type_: Type1OrStr, quantity: float, auto_repay_at_cancel: bool, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, quote_order_qty: float | None = None, price: float | None = None, stop_price: float | None = None, new_client_order_id: str | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, side_effect_type: SideEffectTypeOrStr | None = None, time_in_force: TimeInForceOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Server**: `default`
+- **Signature**: `def margin_account_new_order_trade(symbol: str, side: SideOrStr, type_: TypeLimitOrStr, quantity: float, auto_repay_at_cancel: bool, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, quote_order_qty: float | None = None, price: float | None = None, stop_price: float | None = None, new_client_order_id: str | None = None, iceberg_qty: float | None = None, new_order_resp_type: NewOrderRespTypeOrStr | None = None, side_effect_type: SideEffectTypeOrStr | None = None, time_in_force: TimeInForceOrStr | None = None, self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `side`, `type_`, `quantity`, `auto_repay_at_cancel`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `side` — query · `type_` — query `type` · `quantity` — query · `auto_repay_at_cancel` — query `autoRepayAtCancel` · `timestamp` — query · `signature` — query · `is_isolated` — query `isIsolated` · `quote_order_qty` — query `quoteOrderQty` · `price` — query · `stop_price` — query `stopPrice` · `new_client_order_id` — query `newClientOrderId` · `iceberg_qty` — query `icebergQty` · `new_order_resp_type` — query `newOrderRespType` · `side_effect_type` — query `sideEffectType` · `time_in_force` — query `timeInForce` · `self_trade_prevention_mode` — query `selfTradePreventionMode` · `recv_window` — query `recvWindow`
 - **Returns (parsed)**: `SapiV1MarginOrderResponse`
@@ -467,7 +491,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | Type | Source |
 | --- | --- |
 | `SideOrStr` | `binance/models/enums/side.py` |
-| `Type1OrStr` | `binance/models/enums/type1.py` |
+| `TypeLimitOrStr` | `binance/models/enums/type_limit.py` |
 | `IsIsolatedOrStr` | `binance/models/enums/is_isolated.py` |
 | `NewOrderRespTypeOrStr` | `binance/models/enums/new_order_resp_type.py` |
 | `SideEffectTypeOrStr` | `binance/models/enums/side_effect_type.py` |
@@ -481,6 +505,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/interestRateHistory`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def margin_interest_rate_history_user_data(asset: str, timestamp: int, signature: str, *, vip_level: int | None = None, start_time: int | None = None, end_time: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `asset`, `timestamp`, `signature`
 - **Params**: `asset` — query · `timestamp` — query · `signature` — query · `vip_level` — query `vipLevel` · `start_time` — query `startTime` · `end_time` — query `endTime` · `recv_window` — query `recvWindow`
@@ -499,6 +524,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/margin/borrow-repay`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def margin_account_borrow_repay_margin(asset: str, is_isolated: str, symbol: str, amount: float, type_: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `asset`, `is_isolated`, `symbol`, `amount`, `type_`, `timestamp`, `signature`
 - **Params**: `asset` — query · `is_isolated` — query `isIsolated` · `symbol` — query · `amount` — query · `type_` — query `type` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -517,7 +543,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/margin/manual-liquidation`
 - **Auth**: `api_key_auth`
-- **Signature**: `def margin_manual_liquidation_margin(type_: Type4OrStr, timestamp: int, signature: str, *, symbol: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Server**: `default`
+- **Signature**: `def margin_manual_liquidation_margin(type_: TypeMarginOrStr, timestamp: int, signature: str, *, symbol: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `type_`, `timestamp`, `signature`
 - **Params**: `type_` — query `type` · `timestamp` — query · `signature` — query · `symbol` — query
 - **Returns (parsed)**: `list[SapiV1MarginManualLiquidationResponse]`
@@ -527,7 +554,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Type4OrStr` | `binance/models/enums/type4.py` |
+| `TypeMarginOrStr` | `binance/models/enums/type_margin.py` |
 | `SapiV1MarginManualLiquidationResponse` | `binance/models/sapi_v1_margin_manual_liquidation_response.py` |
 | `MarginManualLiquidationMarginErrorBody` | `binance/errors/margin_manual_liquidation_margin_error.py` |
 | `Error` | `binance/models/error.py` |
@@ -536,6 +563,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/account`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_cross_margin_account_details_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -554,6 +582,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/crossMarginData`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_cross_margin_fee_data_user_data(timestamp: int, signature: str, *, vip_level: int | None = None, coin: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `vip_level` — query `vipLevel` · `coin` — query · `recv_window` — query `recvWindow`
@@ -572,6 +601,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/rateLimit/order`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_current_margin_order_count_usage_trade(timestamp: int, signature: str, *, is_isolated: str | None = None, symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `is_isolated` — query `isIsolated` · `symbol` — query · `recv_window` — query `recvWindow`
@@ -590,6 +620,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/isolated/accountLimit`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_enabled_isolated_margin_account_limit_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -608,6 +639,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/isolated/account`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_isolated_margin_account_info_user_data(timestamp: int, signature: str, *, symbols: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `symbols` — query · `recv_window` — query `recvWindow`
@@ -626,6 +658,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/isolatedMarginData`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_isolated_margin_fee_data_user_data(timestamp: int, signature: str, *, vip_level: int | None = None, symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `vip_level` — query `vipLevel` · `symbol` — query · `recv_window` — query `recvWindow`
@@ -644,6 +677,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/isolatedMarginTier`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_isolated_margin_tier_data_user_data(symbol: str, timestamp: int, signature: str, *, tier: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `tier` — query · `recv_window` — query `recvWindow`
@@ -662,6 +696,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/leverageBracket`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_liability_coin_leverage_bracket_in_cross_margin_pro_mode_market_data(*, request_options: RequestOptionsOrDict | None = None)`
 - **Returns (parsed)**: `list[SapiV1MarginLeverageBracketResponse]`
 - **Returns (raw)**: `ApiResult[list[SapiV1MarginLeverageBracketResponse], QueryLiabilityCoinLeverageBracketInCrossMarginProModeMarketDataErrorBody]`
@@ -678,6 +713,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/allOrders`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_margin_account_s_all_orders_user_data(symbol: str, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, order_id: int | None = None, start_time: int | None = None, end_time: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `is_isolated` — query `isIsolated` · `order_id` — query `orderId` · `start_time` — query `startTime` · `end_time` — query `endTime` · `limit` — query · `recv_window` — query `recvWindow`
@@ -697,6 +733,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/orderList`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_margin_account_s_oco_user_data(timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, symbol: str | None = None, order_list_id: int | None = None, orig_client_order_id: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `is_isolated` — query `isIsolated` · `symbol` — query · `order_list_id` — query `orderListId` · `orig_client_order_id` — query `origClientOrderId` · `recv_window` — query `recvWindow`
@@ -716,6 +753,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/openOrderList`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_margin_account_s_open_oco_user_data(timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `is_isolated` — query `isIsolated` · `symbol` — query · `recv_window` — query `recvWindow`
@@ -735,6 +773,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/openOrders`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_margin_account_s_open_orders_user_data(timestamp: int, signature: str, *, symbol: str | None = None, is_isolated: IsIsolatedOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `symbol` — query · `is_isolated` — query `isIsolated` · `recv_window` — query `recvWindow`
@@ -754,6 +793,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/order`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_margin_account_s_order_user_data(symbol: str, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, order_id: int | None = None, orig_client_order_id: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `is_isolated` — query `isIsolated` · `order_id` — query `orderId` · `orig_client_order_id` — query `origClientOrderId` · `recv_window` — query `recvWindow`
@@ -773,6 +813,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/myTrades`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_margin_account_s_trade_list_user_data(symbol: str, timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, start_time: int | None = None, end_time: int | None = None, from_id: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `timestamp` — query · `signature` — query · `is_isolated` — query `isIsolated` · `start_time` — query `startTime` · `end_time` — query `endTime` · `from_id` — query `fromId` · `limit` — query · `recv_window` — query `recvWindow`
@@ -792,6 +833,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/allOrderList`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_margin_account_s_all_oco_user_data(timestamp: int, signature: str, *, is_isolated: IsIsolatedOrStr | None = None, symbol: str | None = None, from_id: str | None = None, start_time: int | None = None, end_time: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `is_isolated` — query `isIsolated` · `symbol` — query · `from_id` — query `fromId` · `start_time` — query `startTime` · `end_time` — query `endTime` · `limit` — query · `recv_window` — query `recvWindow`
@@ -811,7 +853,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/available-inventory`
 - **Auth**: `api_key_auth`
-- **Signature**: `def query_margin_available_inventory_user_data(type_: Type4OrStr, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None)`
+- **Server**: `default`
+- **Signature**: `def query_margin_available_inventory_user_data(type_: TypeMarginOrStr, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `type_`, `timestamp`, `signature`
 - **Params**: `type_` — query `type` · `timestamp` — query · `signature` — query
 - **Returns (parsed)**: `SapiV1MarginAvailableInventoryResponse`
@@ -821,7 +864,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Type4OrStr` | `binance/models/enums/type4.py` |
+| `TypeMarginOrStr` | `binance/models/enums/type_margin.py` |
 | `SapiV1MarginAvailableInventoryResponse` | `binance/models/sapi_v1_margin_available_inventory_response.py` |
 | `QueryMarginAvailableInventoryUserDataErrorBody` | `binance/errors/query_margin_available_inventory_user_data_error.py` |
 | `Error` | `binance/models/error.py` |
@@ -830,6 +873,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/priceIndex`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_margin_price_index_market_data(symbol: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`
 - **Params**: `symbol` — query
@@ -848,6 +892,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/maxBorrowable`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_max_borrow_user_data(asset: str, timestamp: int, signature: str, *, isolated_symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `asset`, `timestamp`, `signature`
 - **Params**: `asset` — query · `timestamp` — query · `signature` — query · `isolated_symbol` — query `isolatedSymbol` · `recv_window` — query `recvWindow`
@@ -866,6 +911,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/maxTransferable`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_max_transfer_out_amount_user_data(asset: str, timestamp: int, signature: str, *, isolated_symbol: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `asset`, `timestamp`, `signature`
 - **Params**: `asset` — query · `timestamp` — query · `signature` — query · `isolated_symbol` — query `isolatedSymbol` · `recv_window` — query `recvWindow`
@@ -884,17 +930,18 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/margin/borrow-repay`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_borrow_repay_records_in_margin_account_user_data(asset: str, type_: str, timestamp: int, signature: str, *, isolated_symbol: str | None = None, tx_id: int | None = None, start_time: int | None = None, end_time: int | None = None, current: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `asset`, `type_`, `timestamp`, `signature`
 - **Params**: `asset` — query · `type_` — query `type` · `timestamp` — query · `signature` — query · `isolated_symbol` — query `isolatedSymbol` · `tx_id` — query `txId` · `start_time` — query `startTime` · `end_time` — query `endTime` · `current` — query · `size` — query · `recv_window` — query `recvWindow`
-- **Returns (parsed)**: `SapiV1MarginBorrowRepayResponse1`
-- **Returns (raw)**: `ApiResult[SapiV1MarginBorrowRepayResponse1, QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody]`
+- **Returns (parsed)**: `SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData`
+- **Returns (raw)**: `ApiResult[SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData, QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody]`
 - **Error**: `QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody` — **Case A (typed)**
 - **Error arms**: `Error` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `SapiV1MarginBorrowRepayResponse1` | `binance/models/sapi_v1_margin_borrow_repay_response1.py` |
+| `SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData` | `binance/models/sapi_v1_margin_borrow_repay_response_query_borrow_repay_records_in_margin_account_user_data.py` |
 | `QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody` | `binance/errors/query_borrow_repay_records_in_margin_account_user_data_error.py` |
 | `Error` | `binance/models/error.py` |
 
@@ -902,7 +949,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/bnbBurn`
 - **Auth**: `api_key_auth`
-- **Signature**: `def toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data(timestamp: int, signature: str, *, spot_bnb_burn: SpotBnbburnOrStr | None = None, interest_bnb_burn: InterestBnbburnOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Server**: `default`
+- **Signature**: `def toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data(timestamp: int, signature: str, *, spot_bnb_burn: SpotBnbBurnOrStr | None = None, interest_bnb_burn: InterestBnbBurnOrStr | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `spot_bnb_burn` — query `spotBNBBurn` · `interest_bnb_burn` — query `interestBNBBurn` · `recv_window` — query `recvWindow`
 - **Returns (parsed)**: `BnbBurnStatus`
@@ -912,8 +960,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SpotBnbburnOrStr` | `binance/models/enums/spot_bnbburn.py` |
-| `InterestBnbburnOrStr` | `binance/models/enums/interest_bnbburn.py` |
+| `SpotBnbBurnOrStr` | `binance/models/enums/spot_bnb_burn.py` |
+| `InterestBnbBurnOrStr` | `binance/models/enums/interest_bnb_burn.py` |
 | `BnbBurnStatus` | `binance/models/bnb_burn_status.py` |
 | `ToggleBnbBurnOnSpotTradeAndMarginInterestUserDataErrorBody` | `binance/errors/toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data_error.py` |
 | `Error` | `binance/models/error.py` |

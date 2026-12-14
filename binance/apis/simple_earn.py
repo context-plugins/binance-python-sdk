@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -1175,7 +1176,7 @@ class AsyncSimpleEarn:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnFlexibleHistoryCollateralRecordResponse:
         """Weight(IP): 150
 
@@ -1217,7 +1218,7 @@ class AsyncSimpleEarn:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnFlexiblePersonalLeftQuotaResponse:
         """Weight(IP): 150
 
@@ -1250,7 +1251,7 @@ class AsyncSimpleEarn:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnFlexiblePositionResponse:
         """Weight(IP): 150
 
@@ -1293,7 +1294,7 @@ class AsyncSimpleEarn:
         end_time: int | None = None,
         current: int | None = None,
         size: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnFlexibleHistoryRedemptionRecordResponse:
         """Weight(IP): 150
 
@@ -1334,7 +1335,7 @@ class AsyncSimpleEarn:
         asset: str | None = None,
         start_time: int | None = None,
         end_time: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnFlexibleHistoryRewardsRecordResponse:
         """Weight(IP): 150
 
@@ -1371,7 +1372,7 @@ class AsyncSimpleEarn:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnFlexibleSubscriptionPreviewResponse:
         """Weight(IP): 150
 
@@ -1408,7 +1409,7 @@ class AsyncSimpleEarn:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnFlexibleHistorySubscriptionRecordResponse:
         """Weight(IP): 150
 
@@ -1454,7 +1455,7 @@ class AsyncSimpleEarn:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnLockedPersonalLeftQuotaResponse:
         """Weight(IP): 150
 
@@ -1488,7 +1489,7 @@ class AsyncSimpleEarn:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnLockedPositionResponse:
         """Weight(IP): 150
 
@@ -1536,7 +1537,7 @@ class AsyncSimpleEarn:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnLockedHistoryRedemptionRecordResponse:
         """Weight(IP): 150
 
@@ -1586,7 +1587,7 @@ class AsyncSimpleEarn:
         end_time: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnLockedHistoryRewardsRecordResponse:
         """Weight(IP): 150
 
@@ -1630,7 +1631,7 @@ class AsyncSimpleEarn:
         *,
         auto_subscribe: bool | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1SimpleEarnLockedSubscriptionPreviewResponse]:
         """Weight(IP): 150
 
@@ -1673,7 +1674,7 @@ class AsyncSimpleEarn:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnLockedHistorySubscriptionRecordResponse:
         """Weight(IP): 150
 
@@ -1721,7 +1722,7 @@ class AsyncSimpleEarn:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnFlexibleHistoryRateHistoryResponse:
         """Weight(IP): 150
 
@@ -1765,7 +1766,7 @@ class AsyncSimpleEarn:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnFlexibleListResponse:
         """Get available Simple Earn flexible product list
 
@@ -1807,7 +1808,7 @@ class AsyncSimpleEarn:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnLockedListResponse:
         """Weight(IP): 150
 
@@ -1848,7 +1849,7 @@ class AsyncSimpleEarn:
         amount: float | None = None,
         dest_account: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnFlexibleRedeemResponse:
         """Weight(IP): 1
 
@@ -1890,7 +1891,7 @@ class AsyncSimpleEarn:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnLockedRedeemResponse:
         """Weight(IP): 1
 
@@ -1923,7 +1924,7 @@ class AsyncSimpleEarn:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnFlexibleSetAutoSubscribeResponse:
         """Weight(IP): 150
 
@@ -1960,7 +1961,7 @@ class AsyncSimpleEarn:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnLockedSetAutoSubscribeResponse:
         """Weight(IP): 150
 
@@ -1997,7 +1998,7 @@ class AsyncSimpleEarn:
         *,
         redeem_to: RedeemToOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnLockedSetRedeemOptionResponse:
         """Set redeem option for Locked product
 
@@ -2034,7 +2035,7 @@ class AsyncSimpleEarn:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnAccountResponse:
         """Weight(IP): 150
 
@@ -2066,7 +2067,7 @@ class AsyncSimpleEarn:
         auto_subscribe: bool | None = None,
         source_account: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnFlexibleSubscribeResponse:
         """Weight(IP): 1
 
@@ -2112,7 +2113,7 @@ class AsyncSimpleEarn:
         source_account: str | None = None,
         redeem_to: RedeemToOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SimpleEarnLockedSubscribeResponse:
         """Weight(IP): 1
 
@@ -3237,7 +3238,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnFlexibleHistoryCollateralRecordResponse, GetCollateralRecordUserDataErrorBody]:
         """Weight(IP): 150
 
@@ -3281,7 +3282,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnFlexiblePersonalLeftQuotaResponse, GetFlexiblePersonalLeftQuotaUserDataErrorBody]:
         """Weight(IP): 150
 
@@ -3320,7 +3321,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnFlexiblePositionResponse, GetFlexibleProductPositionUserDataErrorBody]:
         """Weight(IP): 150
 
@@ -3365,7 +3366,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         end_time: int | None = None,
         current: int | None = None,
         size: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1SimpleEarnFlexibleHistoryRedemptionRecordResponse, GetFlexibleRedemptionRecordUserDataErrorBody
     ]:
@@ -3410,7 +3411,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         asset: str | None = None,
         start_time: int | None = None,
         end_time: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnFlexibleHistoryRewardsRecordResponse, GetFlexibleRewardsHistoryUserDataErrorBody]:
         """Weight(IP): 150
 
@@ -3449,7 +3450,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1SimpleEarnFlexibleSubscriptionPreviewResponse, GetFlexibleSubscriptionPreviewUserDataErrorBody
     ]:
@@ -3495,7 +3496,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1SimpleEarnFlexibleHistorySubscriptionRecordResponse, GetFlexibleSubscriptionRecordUserDataErrorBody
     ]:
@@ -3545,7 +3546,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnLockedPersonalLeftQuotaResponse, GetLockedPersonalLeftQuotaUserDataErrorBody]:
         """Weight(IP): 150
 
@@ -3585,7 +3586,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnLockedPositionResponse, GetLockedProductPositionUserDataErrorBody]:
         """Weight(IP): 150
 
@@ -3635,7 +3636,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnLockedHistoryRedemptionRecordResponse, GetLockedRedemptionRecordUserDataErrorBody]:
         """Weight(IP): 150
 
@@ -3687,7 +3688,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         end_time: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnLockedHistoryRewardsRecordResponse, GetLockedRewardsHistoryUserDataErrorBody]:
         """Weight(IP): 150
 
@@ -3733,7 +3734,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         auto_subscribe: bool | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[SapiV1SimpleEarnLockedSubscriptionPreviewResponse], GetLockedSubscriptionPreviewUserDataErrorBody
     ]:
@@ -3780,7 +3781,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1SimpleEarnLockedHistorySubscriptionRecordResponse, GetLockedSubscriptionRecordUserDataErrorBody
     ]:
@@ -3832,7 +3833,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnFlexibleHistoryRateHistoryResponse, GetRateHistoryUserDataErrorBody]:
         """Weight(IP): 150
 
@@ -3878,7 +3879,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnFlexibleListResponse, GetSimpleEarnFlexibleProductListUserDataErrorBody]:
         """Get available Simple Earn flexible product list
 
@@ -3922,7 +3923,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnLockedListResponse, GetSimpleEarnLockedProductListUserDataErrorBody]:
         """Weight(IP): 150
 
@@ -3965,7 +3966,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         amount: float | None = None,
         dest_account: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnFlexibleRedeemResponse, RedeemFlexibleProductTradeErrorBody]:
         """Weight(IP): 1
 
@@ -4010,7 +4011,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnLockedRedeemResponse, RedeemLockedProductTradeErrorBody]:
         """Weight(IP): 1
 
@@ -4050,7 +4051,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnFlexibleSetAutoSubscribeResponse, SetFlexibleAutoSubscribeUserDataErrorBody]:
         """Weight(IP): 150
 
@@ -4090,7 +4091,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnLockedSetAutoSubscribeResponse, SetLockedAutoSubscribeUserDataErrorBody]:
         """Weight(IP): 150
 
@@ -4130,7 +4131,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         redeem_to: RedeemToOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnLockedSetRedeemOptionResponse, SetLockedProductRedeemOptionUserDataErrorBody]:
         """Set redeem option for Locked product
 
@@ -4169,7 +4170,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnAccountResponse, SimpleAccountUserDataErrorBody]:
         """Weight(IP): 150
 
@@ -4206,7 +4207,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         auto_subscribe: bool | None = None,
         source_account: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnFlexibleSubscribeResponse, SubscribeFlexibleProductTradeErrorBody]:
         """Weight(IP): 1
 
@@ -4255,7 +4256,7 @@ class AsyncSimpleEarnWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         source_account: str | None = None,
         redeem_to: RedeemToOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SimpleEarnLockedSubscribeResponse, SubscribeLockedProductTradeErrorBody]:
         """Weight(IP): 1
 

@@ -4,12 +4,13 @@
 
 Accessor: `client.vip_loans` · Source: `binance/apis/vip_loans.py` · 10 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.vip_loans.check_locked_value_of_vip_collateral_account_user_data
 
 - **Route**: `GET /sapi/v1/loan/vip/collateral/account`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def check_locked_value_of_vip_collateral_account_user_data(timestamp: int, signature: str, *, order_id: int | None = None, collateral_account_id: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `order_id` — query `orderId` · `collateral_account_id` — query `collateralAccountId` · `recv_window` — query `recvWindow`
@@ -28,6 +29,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/loan/vip/request/interestRate`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_borrow_interest_rate_user_data(timestamp: int, signature: str, *, loan_coin: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `loan_coin` — query `loanCoin` · `recv_window` — query `recvWindow`
@@ -46,6 +48,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/loan/vip/collateral/data`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_collateral_asset_data_user_data(timestamp: int, signature: str, *, collateral_coin: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `collateral_coin` — query `collateralCoin` · `recv_window` — query `recvWindow`
@@ -64,6 +67,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/loan/vip/loanable/data`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_loanable_assets_data(timestamp: int, signature: str, *, loan_coin: str | None = None, vip_level: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `loan_coin` — query `loanCoin` · `vip_level` — query `vipLevel` · `recv_window` — query `recvWindow`
@@ -82,6 +86,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/loan/vip/ongoing/orders`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_vip_loan_ongoing_orders_user_data(timestamp: int, signature: str, *, order_id: int | None = None, collateral_account_id: int | None = None, loan_coin: str | None = None, collateral_coin: str | None = None, current: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `order_id` — query `orderId` · `collateral_account_id` — query `collateralAccountId` · `loan_coin` — query `loanCoin` · `collateral_coin` — query `collateralCoin` · `current` — query · `limit` — query · `recv_window` — query `recvWindow`
@@ -100,6 +105,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/loan/vip/repay/history`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_vip_loan_repayment_history_user_data(timestamp: int, signature: str, *, order_id: int | None = None, loan_coin: str | None = None, start_time: int | None = None, end_time: int | None = None, current: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `order_id` — query `orderId` · `loan_coin` — query `loanCoin` · `start_time` — query `startTime` · `end_time` — query `endTime` · `current` — query · `limit` — query · `recv_window` — query `recvWindow`
@@ -118,6 +124,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/loan/vip/request/data`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_application_status_user_data(timestamp: int, signature: str, *, current: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `current` — query · `limit` — query · `recv_window` — query `recvWindow`
@@ -136,6 +143,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/loan/vip/borrow`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def vip_loan_borrow(loan_account_id: int, loan_amount: float, collateral_account_id: str, collateral_coin: str, is_flexible_rate: IsFlexibleRateOrStr, timestamp: int, signature: str, *, loan_coin: str | None = None, loan_term: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `loan_account_id`, `loan_amount`, `collateral_account_id`, `collateral_coin`, `is_flexible_rate`, `timestamp`, `signature`
 - **Params**: `loan_account_id` — query `loanAccountId` · `loan_amount` — query `loanAmount` · `collateral_account_id` — query `collateralAccountId` · `collateral_coin` — query `collateralCoin` · `is_flexible_rate` — query `isFlexibleRate` · `timestamp` — query · `signature` — query · `loan_coin` — query `loanCoin` · `loan_term` — query `loanTerm` · `recv_window` — query `recvWindow`
@@ -155,6 +163,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/loan/vip/renew`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def vip_loan_renew(timestamp: int, signature: str, *, order_id: int | None = None, loan_term: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `order_id` — query `orderId` · `loan_term` — query `loanTerm` · `recv_window` — query `recvWindow`
@@ -173,6 +182,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/loan/vip/repay`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def vip_loan_repay_trade(amount: float, timestamp: int, signature: str, *, order_id: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `amount`, `timestamp`, `signature`
 - **Params**: `amount` — query · `timestamp` — query · `signature` — query · `order_id` — query `orderId` · `recv_window` — query `recvWindow`

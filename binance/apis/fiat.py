@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -145,7 +146,7 @@ class AsyncFiat:
         page: int | None = None,
         rows: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1FiatOrdersResponse:
         """- If beginTime and endTime are not sent, the recent 30-day data will be returned.
 
@@ -193,7 +194,7 @@ class AsyncFiat:
         page: int | None = None,
         rows: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1FiatPaymentsResponse:
         """- If beginTime and endTime are not sent, the recent 30-day data will be returned.
 
@@ -349,7 +350,7 @@ class AsyncFiatWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         page: int | None = None,
         rows: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1FiatOrdersResponse, FiatDepositWithdrawHistoryUserDataErrorBody]:
         """- If beginTime and endTime are not sent, the recent 30-day data will be returned.
 
@@ -399,7 +400,7 @@ class AsyncFiatWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         page: int | None = None,
         rows: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1FiatPaymentsResponse, FiatPaymentsHistoryUserDataErrorBody]:
         """- If beginTime and endTime are not sent, the recent 30-day data will be returned.
 

@@ -4,12 +4,13 @@
 
 Accessor: `client.futures_algo` · Source: `binance/apis/futures_algo.py` · 6 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.futures_algo.cancel_algo_order_trade
 
 - **Route**: `DELETE /sapi/v1/algo/futures/order`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def cancel_algo_order_trade(algo_id: int, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `algo_id`, `timestamp`, `signature`
 - **Params**: `algo_id` — query `algoId` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -28,6 +29,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/algo/futures/openOrders`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_current_algo_open_orders_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -46,6 +48,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/algo/futures/historicalOrders`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_historical_algo_orders_user_data(timestamp: int, signature: str, *, symbol: str | None = None, side: SideOrStr | None = None, start_time: int | None = None, end_time: int | None = None, page: int | None = None, page_size: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `symbol` — query · `side` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `page` — query · `page_size` — query `pageSize` · `recv_window` — query `recvWindow`
@@ -65,6 +68,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/algo/futures/subOrders`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_sub_orders_user_data(algo_id: int, timestamp: int, signature: str, *, page: int | None = None, page_size: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `algo_id`, `timestamp`, `signature`
 - **Params**: `algo_id` — query `algoId` · `timestamp` — query · `signature` — query · `page` — query · `page_size` — query `pageSize` · `recv_window` — query `recvWindow`
@@ -83,6 +87,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/algo/futures/newOrderTwap`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def time_weighted_average_price_twap_new_order_trade(symbol: str, side: SideOrStr, quantity: float, duration: int, timestamp: int, signature: str, *, position_side: PositionSideOrStr | None = None, client_algo_id: str | None = None, reduce_only: bool | None = None, limit_price: float | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `side`, `quantity`, `duration`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `side` — query · `quantity` — query · `duration` — query · `timestamp` — query · `signature` — query · `position_side` — query `positionSide` · `client_algo_id` — query `clientAlgoId` · `reduce_only` — query `reduceOnly` · `limit_price` — query `limitPrice` · `recv_window` — query `recvWindow`
@@ -103,6 +108,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/algo/futures/newOrderVp`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def volume_participation_vp_new_order_trade(symbol: str, side: SideOrStr, quantity: float, urgency: UrgencyOrStr, timestamp: int, signature: str, *, position_side: PositionSideOrStr | None = None, client_algo_id: str | None = None, reduce_only: bool | None = None, limit_price: float | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `symbol`, `side`, `quantity`, `urgency`, `timestamp`, `signature`
 - **Params**: `symbol` — query · `side` — query · `quantity` — query · `urgency` — query · `timestamp` — query · `signature` — query · `position_side` — query `positionSide` · `client_algo_id` — query `clientAlgoId` · `reduce_only` — query `reduceOnly` · `limit_price` — query `limitPrice` · `recv_window` — query `recvWindow`

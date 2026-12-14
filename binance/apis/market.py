@@ -5,6 +5,7 @@ from typing import Any
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     BaseRawResponse,
     RawClient,
     RawError,
@@ -38,7 +39,7 @@ from ..errors.symbol_order_book_ticker_error import (
 )
 from ..errors.symbol_price_ticker_error import SymbolPriceTickerErrorBody, symbol_price_ticker_error_mapper
 from ..errors.trading_day_ticker_error import TradingDayTickerErrorBody, trading_day_ticker_error_mapper
-from ..errors.uiklines_error import UiklinesErrorBody, uiklines_error_mapper
+from ..errors.ui_klines_error import UiKlinesErrorBody, ui_klines_error_mapper
 from ..models.agg_trade import AggTrade
 from ..models.api_v3_avg_price_response import ApiV3AvgPriceResponse
 from ..models.api_v3_depth_response import ApiV3DepthResponse
@@ -443,7 +444,7 @@ class Market:
             self._with_raw_response.symbol_price_ticker(symbol=symbol, symbols=symbols, request_options=request_options)
         )
 
-    def test_connectivity(self, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def test_connectivity(self, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Test connectivity to the Rest API.
 
         Weight(IP): 1
@@ -557,7 +558,7 @@ class AsyncMarket:
         symbol: str | None = None,
         symbols: str | None = None,
         type_: TypeOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV3Ticker24HrResponse:
         """24 hour rolling window price change statistics. Careful when accessing this with no symbol.
 
@@ -585,7 +586,7 @@ class AsyncMarket:
             ),
         )
 
-    async def check_server_time(self, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3TimeResponse:
+    async def check_server_time(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> ApiV3TimeResponse:
         """Test connectivity to the Rest API and get the current server time.
 
         Weight(IP): 1
@@ -609,7 +610,7 @@ class AsyncMarket:
         start_time: int | None = None,
         end_time: int | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[AggTrade]:
         """Get compressed, aggregate trades. Trades that fill at the time, from the same order, with the same price will
         have the quantity aggregated.
@@ -652,7 +653,7 @@ class AsyncMarket:
         )
 
     async def current_average_price(
-        self, symbol: str, *, request_options: RequestOptionsOrDict | None = None
+        self, symbol: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV3AvgPriceResponse:
         """Current average price for a symbol.
 
@@ -676,7 +677,7 @@ class AsyncMarket:
         symbol: str | None = None,
         symbols: str | None = None,
         permissions: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV3ExchangeInfoResponse:
         """Current exchange trading rules and symbol information
 
@@ -722,7 +723,7 @@ class AsyncMarket:
         end_time: int | None = None,
         time_zone: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[list[ApiV3KlinesResponse]]:
         """Kline/candlestick bars for a symbol. Klines are uniquely identified by their open time.
 
@@ -763,7 +764,7 @@ class AsyncMarket:
         *,
         limit: int | None = None,
         from_id: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[Trade]:
         """Get older market trades.
 
@@ -788,7 +789,7 @@ class AsyncMarket:
         )
 
     async def order_book(
-        self, symbol: str, *, limit: int | None = 100, request_options: RequestOptionsOrDict | None = None
+        self, symbol: str, *, limit: int | None = 100, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV3DepthResponse:
         """| Limit | Weight(IP) |
         |---------------------|-------------|
@@ -811,7 +812,7 @@ class AsyncMarket:
         return unwrap(await self._with_raw_response.order_book(symbol, limit=limit, request_options=request_options))
 
     async def recent_trades_list(
-        self, symbol: str, *, limit: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, symbol: str, *, limit: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[Trade]:
         """Get recent trades.
 
@@ -839,7 +840,7 @@ class AsyncMarket:
         symbols: str | None = None,
         window_size: str | None = None,
         type_: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV3TickerResponse:
         """The window used to compute statistics is typically slightly wider than requested windowSize.
 
@@ -878,7 +879,7 @@ class AsyncMarket:
         *,
         symbol: str | None = None,
         symbols: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV3TickerBookTickerResponse:
         """Best price/qty on the order book for a symbol or symbols.
 
@@ -910,7 +911,7 @@ class AsyncMarket:
         *,
         symbol: str | None = None,
         symbols: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV3TickerPriceResponse:
         """Latest price for a symbol or symbols.
 
@@ -937,7 +938,7 @@ class AsyncMarket:
             ),
         )
 
-    async def test_connectivity(self, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    async def test_connectivity(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Test connectivity to the Rest API.
 
         Weight(IP): 1
@@ -960,7 +961,7 @@ class AsyncMarket:
         symbols: str | None = None,
         time_zone: str | None = None,
         type_: TypeOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV3TickerTradingDayResponse:
         """Price change statistics for a trading day.
 
@@ -1001,7 +1002,7 @@ class AsyncMarket:
         end_time: int | None = None,
         time_zone: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[list[ApiV3UiKlinesResponse]]:
         """The request is similar to klines having the same parameters and response.
 
@@ -1292,7 +1293,9 @@ class MarketWithRawResponse(BaseRawResponse[RawClient, Server]):
             http_method="GET",
             url_template=self._server.default("/api/v3/historicalTrades"),
             query_params=[
-                param[str]("symbol", symbol), param[int | None]("limit", limit), param[int | None]("fromId", from_id)
+                param[str]("symbol", symbol),
+                param[int | None]("limit", limit),
+                param[int | None]("fromId", from_id),
             ],
             decoder=json_decoder[list[Trade]],
             error_mapper=raw_error_response,
@@ -1460,7 +1463,9 @@ class MarketWithRawResponse(BaseRawResponse[RawClient, Server]):
             request_options=request_options,
         )
 
-    def test_connectivity(self, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]:
+    def test_connectivity(
+        self, *, request_options: RequestOptionsOrDict | None = None
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Test connectivity to the Rest API.
 
         Weight(IP): 1
@@ -1474,7 +1479,7 @@ class MarketWithRawResponse(BaseRawResponse[RawClient, Server]):
         return self._client.execute(
             http_method="GET",
             url_template=self._server.default("/api/v3/ping"),
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1533,7 +1538,7 @@ class MarketWithRawResponse(BaseRawResponse[RawClient, Server]):
         time_zone: str | None = None,
         limit: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[list[ApiV3UiKlinesResponse]], UiklinesErrorBody]:
+    ) -> ApiResult[list[list[ApiV3UiKlinesResponse]], UiKlinesErrorBody]:
         """The request is similar to klines having the same parameters and response.
 
         uiKlines return modified kline data, optimized for presentation of candlestick charts.
@@ -1564,7 +1569,7 @@ class MarketWithRawResponse(BaseRawResponse[RawClient, Server]):
                 param[int | None]("limit", limit),
             ],
             decoder=json_decoder[list[list[ApiV3UiKlinesResponse]]],
-            error_mapper=uiklines_error_mapper,
+            error_mapper=ui_klines_error_mapper,
             request_options=request_options,
         )
 
@@ -1576,7 +1581,7 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         symbol: str | None = None,
         symbols: str | None = None,
         type_: TypeOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV3Ticker24HrResponse, HrTickerPriceChangeStatistics24ErrorBody]:
         """24 hour rolling window price change statistics. Careful when accessing this with no symbol.
 
@@ -1609,7 +1614,7 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         )
 
     async def check_server_time(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV3TimeResponse, RawError]:
         """Test connectivity to the Rest API and get the current server time.
 
@@ -1637,7 +1642,7 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         start_time: int | None = None,
         end_time: int | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[AggTrade], CompressedAggregateTradesListErrorBody]:
         """Get compressed, aggregate trades. Trades that fill at the time, from the same order, with the same price will
         have the quantity aggregated.
@@ -1681,7 +1686,7 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         )
 
     async def current_average_price(
-        self, symbol: str, *, request_options: RequestOptionsOrDict | None = None
+        self, symbol: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV3AvgPriceResponse, CurrentAveragePriceErrorBody]:
         """Current average price for a symbol.
 
@@ -1709,7 +1714,7 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         symbol: str | None = None,
         symbols: str | None = None,
         permissions: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV3ExchangeInfoResponse, ExchangeInformationErrorBody]:
         """Current exchange trading rules and symbol information
 
@@ -1759,7 +1764,7 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         end_time: int | None = None,
         time_zone: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[list[ApiV3KlinesResponse]], KlineCandlestickDataErrorBody]:
         """Kline/candlestick bars for a symbol. Klines are uniquely identified by their open time.
 
@@ -1801,7 +1806,7 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         *,
         limit: int | None = None,
         from_id: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[Trade], RawError]:
         """Get older market trades.
 
@@ -1820,7 +1825,9 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
             http_method="GET",
             url_template=self._server.default("/api/v3/historicalTrades"),
             query_params=[
-                param[str]("symbol", symbol), param[int | None]("limit", limit), param[int | None]("fromId", from_id)
+                param[str]("symbol", symbol),
+                param[int | None]("limit", limit),
+                param[int | None]("fromId", from_id),
             ],
             decoder=async_json_decoder[list[Trade]],
             error_mapper=raw_error_response,
@@ -1828,7 +1835,7 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         )
 
     async def order_book(
-        self, symbol: str, *, limit: int | None = 100, request_options: RequestOptionsOrDict | None = None
+        self, symbol: str, *, limit: int | None = 100, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV3DepthResponse, OrderBookErrorBody]:
         """| Limit | Weight(IP) |
         |---------------------|-------------|
@@ -1855,7 +1862,7 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         )
 
     async def recent_trades_list(
-        self, symbol: str, *, limit: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, symbol: str, *, limit: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[Trade], RecentTradesListErrorBody]:
         """Get recent trades.
 
@@ -1885,7 +1892,7 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         symbols: str | None = None,
         window_size: str | None = None,
         type_: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV3TickerResponse, RollingWindowPriceChangeStatisticsErrorBody]:
         """The window used to compute statistics is typically slightly wider than requested windowSize.
 
@@ -1929,7 +1936,7 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         *,
         symbol: str | None = None,
         symbols: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV3TickerBookTickerResponse, SymbolOrderBookTickerErrorBody]:
         """Best price/qty on the order book for a symbol or symbols.
 
@@ -1961,7 +1968,7 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         *,
         symbol: str | None = None,
         symbols: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV3TickerPriceResponse, SymbolPriceTickerErrorBody]:
         """Latest price for a symbol or symbols.
 
@@ -1989,8 +1996,8 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         )
 
     async def test_connectivity(
-        self, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Test connectivity to the Rest API.
 
         Weight(IP): 1
@@ -2004,7 +2011,7 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         return await self._client.execute(
             http_method="GET",
             url_template=self._server.default("/api/v3/ping"),
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -2016,7 +2023,7 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         symbols: str | None = None,
         time_zone: str | None = None,
         type_: TypeOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV3TickerTradingDayResponse, TradingDayTickerErrorBody]:
         """Price change statistics for a trading day.
 
@@ -2062,8 +2069,8 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         end_time: int | None = None,
         time_zone: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[list[ApiV3UiKlinesResponse]], UiklinesErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[list[ApiV3UiKlinesResponse]], UiKlinesErrorBody]:
         """The request is similar to klines having the same parameters and response.
 
         uiKlines return modified kline data, optimized for presentation of candlestick charts.
@@ -2094,6 +2101,6 @@ class AsyncMarketWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
                 param[int | None]("limit", limit),
             ],
             decoder=async_json_decoder[list[list[ApiV3UiKlinesResponse]]],
-            error_mapper=uiklines_error_mapper,
+            error_mapper=ui_klines_error_mapper,
             request_options=request_options,
         )

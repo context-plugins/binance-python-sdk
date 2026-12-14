@@ -1,20 +1,23 @@
 from __future__ import annotations
 
-from typing import TypeAlias
+from typing import Annotated, TypeAlias
 
-from ..sub_account_coinfutures_position_risk import (
-    SubAccountCoinfuturesPositionRisk,
-    SubAccountCoinfuturesPositionRiskDict,
+from pydantic import Field
+
+from ...core import Unknown
+from ..sub_account_coin_futures_position_risk import (
+    SubAccountCoinFuturesPositionRisk,
+    SubAccountCoinFuturesPositionRiskDict,
 )
-from ..sub_account_usdtfutures_position_risk import (
-    SubAccountUsdtfuturesPositionRisk,
-    SubAccountUsdtfuturesPositionRiskDict,
+from ..sub_account_usdt_futures_position_risk import (
+    SubAccountUsdtFuturesPositionRisk,
+    SubAccountUsdtFuturesPositionRiskDict,
 )
 
-SapiV2SubAccountFuturesPositionRiskResponse: TypeAlias = (
-    SubAccountUsdtfuturesPositionRisk | SubAccountCoinfuturesPositionRisk
-)
+SapiV2SubAccountFuturesPositionRiskResponse: TypeAlias = Annotated[
+    SubAccountUsdtFuturesPositionRisk | SubAccountCoinFuturesPositionRisk | Unknown, Field(union_mode="left_to_right")
+]
 
 SapiV2SubAccountFuturesPositionRiskResponseDict: TypeAlias = (
-    SubAccountUsdtfuturesPositionRiskDict | SubAccountCoinfuturesPositionRiskDict
+    SubAccountUsdtFuturesPositionRiskDict | SubAccountCoinFuturesPositionRiskDict
 )

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -375,7 +376,7 @@ class AsyncFuturesAlgo:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AlgoFuturesOrderResponse:
         """Cancel an active order.
         - You need to enable Futures Trading Permission for the api key which requests this endpoint.
@@ -408,7 +409,7 @@ class AsyncFuturesAlgo:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AlgoFuturesOpenOrdersResponse:
         """- You need to enable Futures Trading Permission for the api key which requests this endpoint.
         - Base URL: https://api.binance.com
@@ -445,7 +446,7 @@ class AsyncFuturesAlgo:
         page: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AlgoFuturesHistoricalOrdersResponse:
         """- You need to enable Futures Trading Permission for the api key which requests this endpoint.
         - Base URL: https://api.binance.com
@@ -494,7 +495,7 @@ class AsyncFuturesAlgo:
         page: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AlgoFuturesSubOrdersResponse:
         """- You need to enable Futures Trading Permission for the api key which requests this endpoint.
         - Base URL: https://api.binance.com
@@ -542,7 +543,7 @@ class AsyncFuturesAlgo:
         reduce_only: bool | None = None,
         limit_price: float | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AlgoFuturesNewOrderTwapResponse:
         """Send in a Twap new order. Only support on USDⓈ-M Contracts.
 
@@ -618,7 +619,7 @@ class AsyncFuturesAlgo:
         reduce_only: bool | None = None,
         limit_price: float | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AlgoFuturesNewOrderVpResponse:
         """Send in a VP new order. Only support on USDⓈ-M Contracts.
 
@@ -1021,7 +1022,7 @@ class AsyncFuturesAlgoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AlgoFuturesOrderResponse, CancelAlgoOrderTradeErrorBody]:
         """Cancel an active order.
         - You need to enable Futures Trading Permission for the api key which requests this endpoint.
@@ -1061,7 +1062,7 @@ class AsyncFuturesAlgoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AlgoFuturesOpenOrdersResponse, QueryCurrentAlgoOpenOrdersUserDataErrorBody]:
         """- You need to enable Futures Trading Permission for the api key which requests this endpoint.
         - Base URL: https://api.binance.com
@@ -1103,7 +1104,7 @@ class AsyncFuturesAlgoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         page: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AlgoFuturesHistoricalOrdersResponse, QueryHistoricalAlgoOrdersUserDataErrorBody]:
         """- You need to enable Futures Trading Permission for the api key which requests this endpoint.
         - Base URL: https://api.binance.com
@@ -1154,7 +1155,7 @@ class AsyncFuturesAlgoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         page: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AlgoFuturesSubOrdersResponse, QuerySubOrdersUserDataErrorBody]:
         """- You need to enable Futures Trading Permission for the api key which requests this endpoint.
         - Base URL: https://api.binance.com
@@ -1204,7 +1205,7 @@ class AsyncFuturesAlgoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         reduce_only: bool | None = None,
         limit_price: float | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AlgoFuturesNewOrderTwapResponse, TimeWeightedAveragePriceTwapNewOrderTradeErrorBody]:
         """Send in a Twap new order. Only support on USDⓈ-M Contracts.
 
@@ -1283,7 +1284,7 @@ class AsyncFuturesAlgoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         reduce_only: bool | None = None,
         limit_price: float | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AlgoFuturesNewOrderVpResponse, VolumeParticipationVpNewOrderTradeErrorBody]:
         """Send in a VP new order. Only support on USDⓈ-M Contracts.
 

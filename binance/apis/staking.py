@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -603,7 +604,7 @@ class AsyncStaking:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2EthStakingAccountResponse:
         """Weight(IP): 150
 
@@ -635,7 +636,7 @@ class AsyncStaking:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1EthStakingEthHistoryRewardsHistoryResponse:
         """- The time between startTime and endTime cannot be longer than 3 months.
         - If startTime and endTime are both not sent, then the last 30 days' data will be returned.
@@ -684,7 +685,7 @@ class AsyncStaking:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1EthStakingEthHistoryRedemptionHistoryResponse:
         """- The time between startTime and endTime cannot be longer than 3 months.
         - If startTime and endTime are both not sent, then the last 30 days' data will be returned.
@@ -733,7 +734,7 @@ class AsyncStaking:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1EthStakingEthHistoryStakingHistoryResponse:
         """- The time between startTime and endTime cannot be longer than 3 months.
         - If startTime and endTime are both not sent, then the last 30 days' data will be returned.
@@ -782,7 +783,7 @@ class AsyncStaking:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1EthStakingEthHistoryRateHistoryResponse:
         """- The time between startTime and endTime cannot be longer than 3 months.
         - If startTime and endTime are both not sent, then the last 30 days' data will be returned.
@@ -831,7 +832,7 @@ class AsyncStaking:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1EthStakingEthHistoryWbethRewardsHistoryResponse:
         """- The time between startTime and endTime cannot be longer than 3 months.
         - If startTime and endTime are both not sent, then the last 30 days' data will be returned.
@@ -880,7 +881,7 @@ class AsyncStaking:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1EthStakingWbethHistoryUnwrapHistoryResponse:
         """- The time between startTime and endTime cannot be longer than 3 months.
         - If startTime and endTime are both not sent, then the last 30 days' data will be returned.
@@ -929,7 +930,7 @@ class AsyncStaking:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1EthStakingWbethHistoryWrapHistoryResponse:
         """- The time between startTime and endTime cannot be longer than 3 months.
         - If startTime and endTime are both not sent, then the last 30 days' data will be returned.
@@ -974,7 +975,7 @@ class AsyncStaking:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1EthStakingEthQuotaResponse:
         """Weight(IP): 150
 
@@ -1004,7 +1005,7 @@ class AsyncStaking:
         *,
         asset: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1EthStakingEthRedeemResponse:
         """Redeem WBETH or BETH and get ETH
 
@@ -1039,7 +1040,7 @@ class AsyncStaking:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2EthStakingEthStakeResponse:
         """Stake ETH to get WBETH
 
@@ -1073,7 +1074,7 @@ class AsyncStaking:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1EthStakingWbethWrapResponse:
         """- You need to open Enable Spot & Margin Trading permission for the API Key which requests this endpoint.
 
@@ -1661,7 +1662,7 @@ class AsyncStakingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV2EthStakingAccountResponse, EthStakingAccountV2UserDataErrorBody]:
         """Weight(IP): 150
 
@@ -1698,7 +1699,7 @@ class AsyncStakingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1EthStakingEthHistoryRewardsHistoryResponse, GetBethRewardsDistributionHistoryUserDataErrorBody
     ]:
@@ -1751,7 +1752,7 @@ class AsyncStakingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1EthStakingEthHistoryRedemptionHistoryResponse, GetEthRedemptionHistoryUserDataErrorBody]:
         """- The time between startTime and endTime cannot be longer than 3 months.
         - If startTime and endTime are both not sent, then the last 30 days' data will be returned.
@@ -1802,7 +1803,7 @@ class AsyncStakingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1EthStakingEthHistoryStakingHistoryResponse, GetEthStakingHistoryUserDataErrorBody]:
         """- The time between startTime and endTime cannot be longer than 3 months.
         - If startTime and endTime are both not sent, then the last 30 days' data will be returned.
@@ -1853,7 +1854,7 @@ class AsyncStakingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1EthStakingEthHistoryRateHistoryResponse, GetWbethRateHistoryUserDataErrorBody]:
         """- The time between startTime and endTime cannot be longer than 3 months.
         - If startTime and endTime are both not sent, then the last 30 days' data will be returned.
@@ -1904,7 +1905,7 @@ class AsyncStakingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1EthStakingEthHistoryWbethRewardsHistoryResponse, GetWbethRewardsHistoryUserDataErrorBody]:
         """- The time between startTime and endTime cannot be longer than 3 months.
         - If startTime and endTime are both not sent, then the last 30 days' data will be returned.
@@ -1955,7 +1956,7 @@ class AsyncStakingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1EthStakingWbethHistoryUnwrapHistoryResponse, GetWbethUnwrapHistoryUserDataErrorBody]:
         """- The time between startTime and endTime cannot be longer than 3 months.
         - If startTime and endTime are both not sent, then the last 30 days' data will be returned.
@@ -2006,7 +2007,7 @@ class AsyncStakingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1EthStakingWbethHistoryWrapHistoryResponse, GetWbethWrapHistoryUserDataErrorBody]:
         """- The time between startTime and endTime cannot be longer than 3 months.
         - If startTime and endTime are both not sent, then the last 30 days' data will be returned.
@@ -2053,7 +2054,7 @@ class AsyncStakingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1EthStakingEthQuotaResponse, GetCurrentEthStakingQuotaUserDataErrorBody]:
         """Weight(IP): 150
 
@@ -2088,7 +2089,7 @@ class AsyncStakingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         *,
         asset: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1EthStakingEthRedeemResponse, RedeemEthTradeErrorBody]:
         """Redeem WBETH or BETH and get ETH
 
@@ -2131,7 +2132,7 @@ class AsyncStakingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV2EthStakingEthStakeResponse, SubscribeEthStakingV2TradeErrorBody]:
         """Stake ETH to get WBETH
 
@@ -2172,7 +2173,7 @@ class AsyncStakingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1EthStakingWbethWrapResponse, WrapBethTradeErrorBody]:
         """- You need to open Enable Spot & Margin Trading permission for the API Key which requests this endpoint.
 

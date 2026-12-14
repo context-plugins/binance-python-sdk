@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -207,7 +208,7 @@ from ..errors.toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data_error 
     toggle_bnb_burn_on_spot_trade_and_margin_interest_user_data_error_mapper,
 )
 from ..models.bnb_burn_status import BnbBurnStatus
-from ..models.enums.interest_bnbburn import InterestBnbburnOrStr
+from ..models.enums.interest_bnb_burn import InterestBnbBurnOrStr
 from ..models.enums.is_isolated import IsIsolatedOrStr
 from ..models.enums.new_order_resp_type import NewOrderRespTypeOrStr
 from ..models.enums.pending_above_time_in_force import PendingAboveTimeInForceOrStr
@@ -220,14 +221,18 @@ from ..models.enums.pending_type import PendingTypeOrStr
 from ..models.enums.self_trade_prevention_mode import SelfTradePreventionModeOrStr
 from ..models.enums.side import SideOrStr
 from ..models.enums.side_effect_type import SideEffectTypeOrStr
-from ..models.enums.side_effect_type1 import SideEffectType1OrStr
-from ..models.enums.spot_bnbburn import SpotBnbburnOrStr
+from ..models.enums.side_effect_type_without_autorepay import SideEffectTypeWithoutAutorepayOrStr
+from ..models.enums.spot_bnb_burn import SpotBnbBurnOrStr
 from ..models.enums.stop_limit_time_in_force import StopLimitTimeInForceOrStr
 from ..models.enums.time_in_force import TimeInForceOrStr
-from ..models.enums.type1 import Type1OrStr
-from ..models.enums.type2 import Type2OrStr
-from ..models.enums.type3 import Type3OrStr
-from ..models.enums.type4 import Type4OrStr
+from ..models.enums.type_get_cross_margin_transfer_history_user_data import (
+    TypeGetCrossMarginTransferHistoryUserDataOrStr,
+)
+from ..models.enums.type_get_cross_or_isolated_margin_capital_flow_user_data import (
+    TypeGetCrossOrIsolatedMarginCapitalFlowUserDataOrStr,
+)
+from ..models.enums.type_limit import TypeLimitOrStr
+from ..models.enums.type_margin import TypeMarginOrStr
 from ..models.enums.working_side import WorkingSideOrStr
 from ..models.enums.working_time_in_force import WorkingTimeInForceOrStr
 from ..models.enums.working_type import WorkingTypeOrStr
@@ -242,7 +247,9 @@ from ..models.sapi_v1_margin_all_order_list_response import SapiV1MarginAllOrder
 from ..models.sapi_v1_margin_all_pairs_response import SapiV1MarginAllPairsResponse
 from ..models.sapi_v1_margin_available_inventory_response import SapiV1MarginAvailableInventoryResponse
 from ..models.sapi_v1_margin_borrow_repay_response import SapiV1MarginBorrowRepayResponse
-from ..models.sapi_v1_margin_borrow_repay_response1 import SapiV1MarginBorrowRepayResponse1
+from ..models.sapi_v1_margin_borrow_repay_response_query_borrow_repay_records_in_margin_account_user_data import (
+    SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData,
+)
 from ..models.sapi_v1_margin_capital_flow_response import SapiV1MarginCapitalFlowResponse
 from ..models.sapi_v1_margin_cross_margin_collateral_ratio_response import (
     SapiV1MarginCrossMarginCollateralRatioResponse,
@@ -500,7 +507,7 @@ class Margin:
         signature: str,
         *,
         asset: str | None = None,
-        type_: Type2OrStr | None = None,
+        type_: TypeGetCrossMarginTransferHistoryUserDataOrStr | None = None,
         start_time: int | None = None,
         end_time: int | None = None,
         current: int | None = None,
@@ -812,7 +819,7 @@ class Margin:
         *,
         asset: str | None = None,
         symbol: str | None = None,
-        type_: Type3OrStr | None = None,
+        type_: TypeGetCrossOrIsolatedMarginCapitalFlowUserDataOrStr | None = None,
         start_time: int | None = None,
         end_time: int | None = None,
         from_id: int | None = None,
@@ -1139,7 +1146,7 @@ class Margin:
         is_isolated: IsIsolatedOrStr | None = None,
         list_client_order_id: str | None = None,
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
-        side_effect_type: SideEffectType1OrStr | None = None,
+        side_effect_type: SideEffectTypeWithoutAutorepayOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         auto_repay_at_cancel: bool | None = None,
         working_client_order_id: str | None = None,
@@ -1256,7 +1263,7 @@ class Margin:
         signature: str,
         *,
         is_isolated: IsIsolatedOrStr | None = None,
-        side_effect_type: SideEffectType1OrStr | None = None,
+        side_effect_type: SideEffectTypeWithoutAutorepayOrStr | None = None,
         auto_repay_at_cancel: bool | None = None,
         list_client_order_id: str | None = None,
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
@@ -1382,7 +1389,7 @@ class Margin:
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         quantity: float,
         auto_repay_at_cancel: bool,
         timestamp: int,
@@ -1552,7 +1559,7 @@ class Margin:
 
     def margin_manual_liquidation_margin(
         self,
-        type_: Type4OrStr,
+        type_: TypeMarginOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -2179,7 +2186,12 @@ class Margin:
         )
 
     def query_margin_available_inventory_user_data(
-        self, type_: Type4OrStr, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        type_: TypeMarginOrStr,
+        timestamp: int,
+        signature: str,
+        *,
+        request_options: RequestOptionsOrDict | None = None,
     ) -> SapiV1MarginAvailableInventoryResponse:
         """Margin available Inventory query
 
@@ -2316,7 +2328,7 @@ class Margin:
         size: int | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> SapiV1MarginBorrowRepayResponse1:
+    ) -> SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData:
         """Query borrow/repay records in Margin account
 
         - txId or startTime must be sent. txId takes precedence. Response in descending order
@@ -2369,8 +2381,8 @@ class Margin:
         timestamp: int,
         signature: str,
         *,
-        spot_bnb_burn: SpotBnbburnOrStr | None = None,
-        interest_bnb_burn: InterestBnbburnOrStr | None = None,
+        spot_bnb_burn: SpotBnbBurnOrStr | None = None,
+        interest_bnb_burn: InterestBnbBurnOrStr | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> BnbBurnStatus:
@@ -2419,7 +2431,7 @@ class AsyncMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginMaxLeverageResponse:
         """Adjust cross margin max leverage
 
@@ -2445,7 +2457,7 @@ class AsyncMargin:
         )
 
     async def cross_margin_collateral_ratio_market_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[SapiV1MarginCrossMarginCollateralRatioResponse]:
         """Weight(IP): 100
 
@@ -2469,7 +2481,7 @@ class AsyncMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginIsolatedAccountResponse:
         """Disable isolated margin account for a specific symbol. Each trading pair can only be deactivated once every
         24 hours .
@@ -2502,7 +2514,7 @@ class AsyncMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginIsolatedAccountResponse:
         """Enable isolated margin account for a specific symbol.
 
@@ -2528,7 +2540,7 @@ class AsyncMargin:
         )
 
     async def get_all_cross_margin_pairs_market_data(
-        self, symbol: str, *, request_options: RequestOptionsOrDict | None = None
+        self, symbol: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[SapiV1MarginAllPairsResponse]:
         """Weight(IP): 1
 
@@ -2555,7 +2567,7 @@ class AsyncMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1MarginIsolatedAllPairsResponse]:
         """Weight(IP): 10
 
@@ -2579,7 +2591,7 @@ class AsyncMargin:
         )
 
     async def get_all_margin_assets_market_data(
-        self, asset: str, *, request_options: RequestOptionsOrDict | None = None
+        self, asset: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[SapiV1MarginAllAssetsResponse]:
         """Weight(IP): 1
 
@@ -2603,7 +2615,7 @@ class AsyncMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BnbBurnStatus:
         """Weight(IP): 1
 
@@ -2631,14 +2643,14 @@ class AsyncMargin:
         signature: str,
         *,
         asset: str | None = None,
-        type_: Type2OrStr | None = None,
+        type_: TypeGetCrossMarginTransferHistoryUserDataOrStr | None = None,
         start_time: int | None = None,
         end_time: int | None = None,
         current: int | None = None,
         size: int | None = None,
         isolated_symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginTransferResponse:
         """- Response in descending order
         - Returns data for last 7 days by default
@@ -2692,7 +2704,7 @@ class AsyncMargin:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginForceLiquidationRecResponse:
         """- Response in descending order
 
@@ -2742,7 +2754,7 @@ class AsyncMargin:
         size: int | None = None,
         archived: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginInterestHistoryResponse:
         """- Response in descending order
         - If ``isolatedSymbol`` is not sent, crossed margin data will be returned
@@ -2796,7 +2808,7 @@ class AsyncMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1MarginExchangeSmallLiabilityResponse]:
         """Query the coins which can be small liability exchange
 
@@ -2830,7 +2842,7 @@ class AsyncMargin:
         start_time: int | None = None,
         end_time: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginExchangeSmallLiabilityHistoryResponse:
         """Get Small liability Exchange History
 
@@ -2872,7 +2884,7 @@ class AsyncMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginTradeCoeffResponse:
         """Get personal margin level information
 
@@ -2905,7 +2917,7 @@ class AsyncMargin:
         assets: str | None = None,
         is_isolated: IsIsolatedOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1MarginNextHourlyInterestRateResponse]:
         """Get user the next hourly estimate interest
 
@@ -2943,13 +2955,13 @@ class AsyncMargin:
         *,
         asset: str | None = None,
         symbol: str | None = None,
-        type_: Type3OrStr | None = None,
+        type_: TypeGetCrossOrIsolatedMarginCapitalFlowUserDataOrStr | None = None,
         start_time: int | None = None,
         end_time: int | None = None,
         from_id: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1MarginCapitalFlowResponse]:
         """Get cross or isolated margin capital flow
 
@@ -2997,7 +3009,7 @@ class AsyncMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1MarginDelistScheduleResponse]:
         """Get tokens or symbols delist schedule for cross margin and isolated margin
 
@@ -3032,7 +3044,7 @@ class AsyncMargin:
         list_client_order_id: str | None = None,
         new_client_order_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MarginOcoOrder:
         """Cancel an entire Order List for a margin account
 
@@ -3083,7 +3095,7 @@ class AsyncMargin:
         orig_client_order_id: str | None = None,
         new_client_order_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MarginOrder:
         """Cancel an active order for margin account.
 
@@ -3130,7 +3142,7 @@ class AsyncMargin:
         *,
         is_isolated: IsIsolatedOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1MarginOpenOrdersResponse]:
         """- Cancels all active orders on a symbol for margin account.
         - This includes OCO orders.
@@ -3184,7 +3196,7 @@ class AsyncMargin:
         side_effect_type: SideEffectTypeOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginOrderOcoResponse:
         """Send in a new OCO for a margin account
 
@@ -3270,7 +3282,7 @@ class AsyncMargin:
         is_isolated: IsIsolatedOrStr | None = None,
         list_client_order_id: str | None = None,
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
-        side_effect_type: SideEffectType1OrStr | None = None,
+        side_effect_type: SideEffectTypeWithoutAutorepayOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         auto_repay_at_cancel: bool | None = None,
         working_client_order_id: str | None = None,
@@ -3281,7 +3293,7 @@ class AsyncMargin:
         pending_trailing_delta: float | None = None,
         pending_iceberg_qty: float | None = None,
         pending_time_in_force: PendingTimeInForceOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginOrderOtoResponse:
         """Post a new ``OTO`` order for margin account:
         - An ``OTO`` (One-Triggers-the-Other) is an order list comprised of 2 orders
@@ -3387,7 +3399,7 @@ class AsyncMargin:
         signature: str,
         *,
         is_isolated: IsIsolatedOrStr | None = None,
-        side_effect_type: SideEffectType1OrStr | None = None,
+        side_effect_type: SideEffectTypeWithoutAutorepayOrStr | None = None,
         auto_repay_at_cancel: bool | None = None,
         list_client_order_id: str | None = None,
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
@@ -3407,7 +3419,7 @@ class AsyncMargin:
         pending_below_trailing_delta: float | None = None,
         pending_below_iceberg_qty: float | None = None,
         pending_below_time_in_force: PendingBelowTimeInForceOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginOrderOtocoResponse:
         """Post a new ``OTOCO`` order for margin account:
         - An ``OTOCO`` (One-Triggers-the-Other-Cancel-the-Other) is an order list comprised of 3 orders
@@ -3513,7 +3525,7 @@ class AsyncMargin:
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         quantity: float,
         auto_repay_at_cancel: bool,
         timestamp: int,
@@ -3530,7 +3542,7 @@ class AsyncMargin:
         time_in_force: TimeInForceOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginOrderResponse:
         """Post a new order for margin account.
 
@@ -3598,7 +3610,7 @@ class AsyncMargin:
         start_time: int | None = None,
         end_time: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1MarginInterestRateHistoryResponse]:
         """The max interval between startTime and endTime is 30 days.
 
@@ -3644,7 +3656,7 @@ class AsyncMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginBorrowRepayResponse:
         """Margin account borrow/repay(MARGIN)
 
@@ -3683,12 +3695,12 @@ class AsyncMargin:
 
     async def margin_manual_liquidation_margin(
         self,
-        type_: Type4OrStr,
+        type_: TypeMarginOrStr,
         timestamp: int,
         signature: str,
         *,
         symbol: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1MarginManualLiquidationResponse]:
         """Margin manual liquidation
 
@@ -3719,7 +3731,7 @@ class AsyncMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginAccountResponse:
         """Weight(IP): 10
 
@@ -3749,7 +3761,7 @@ class AsyncMargin:
         vip_level: int | None = None,
         coin: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1MarginCrossMarginDataResponse]:
         """Get cross margin fee data collection with any vip level or user's current specific data as
         https://www.binance.com/en/margin-fee
@@ -3789,7 +3801,7 @@ class AsyncMargin:
         is_isolated: str | None = None,
         symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1MarginRateLimitOrderResponse]:
         """Displays the user's current margin order count usage for all intervals.
 
@@ -3826,7 +3838,7 @@ class AsyncMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginIsolatedAccountLimitResponse:
         """Query enabled isolated margin account limit.
 
@@ -3857,7 +3869,7 @@ class AsyncMargin:
         *,
         symbols: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> IsolatedMarginAccountInfo:
         """- If "symbols" is not sent, all isolated assets will be returned.
         - If "symbols" is sent, only the isolated assets of the sent symbols will be returned.
@@ -3891,7 +3903,7 @@ class AsyncMargin:
         vip_level: int | None = None,
         symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1MarginIsolatedMarginDataResponse]:
         """Get isolated margin fee data collection with any vip level or user's current specific data as
         https://www.binance.com/en/margin-fee
@@ -3931,7 +3943,7 @@ class AsyncMargin:
         *,
         tier: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1MarginIsolatedMarginTierResponse]:
         """Get isolated margin tier data collection with any tier as https://www.binance.com/en/margin-data
 
@@ -3958,7 +3970,7 @@ class AsyncMargin:
         )
 
     async def query_liability_coin_leverage_bracket_in_cross_margin_pro_mode_market_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[SapiV1MarginLeverageBracketResponse]:
         """Liability Coin Leverage Bracket in Cross Margin Pro Mode
 
@@ -3991,7 +4003,7 @@ class AsyncMargin:
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[MarginOrderDetail]:
         """- If ``orderId`` is set, it will get orders >= that orderId. Otherwise most recent orders are returned.
         - For some historical orders ``cummulativeQuoteQty`` will be < 0, meaning the data is not available at this
@@ -4044,7 +4056,7 @@ class AsyncMargin:
         order_list_id: int | None = None,
         orig_client_order_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginOrderListResponse:
         """Retrieves a specific OCO based on provided optional parameters
 
@@ -4089,7 +4101,7 @@ class AsyncMargin:
         is_isolated: IsIsolatedOrStr | None = None,
         symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1MarginOpenOrderListResponse]:
         """Weight(IP): 10
 
@@ -4126,7 +4138,7 @@ class AsyncMargin:
         symbol: str | None = None,
         is_isolated: IsIsolatedOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[MarginOrderDetail]:
         """- If the ``symbol`` is not sent, orders for all symbols will be returned in an array.
         - When all symbols are returned, the number of requests counted against the rate limiter is equal to the number
@@ -4170,7 +4182,7 @@ class AsyncMargin:
         order_id: int | None = None,
         orig_client_order_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MarginOrderDetail:
         """- Either ``orderId`` or ``origClientOrderId`` must be sent.
         - For some historical orders ``cummulativeQuoteQty`` will be < 0, meaning the data is not available at this
@@ -4219,7 +4231,7 @@ class AsyncMargin:
         from_id: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[MarginTrade]:
         """- If ``fromId`` is set, it will get orders >= that ``fromId``. Otherwise most recent trades are returned.
 
@@ -4270,7 +4282,7 @@ class AsyncMargin:
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1MarginAllOrderListResponse]:
         """Retrieves all OCO for a specific margin account based on provided optional parameters
 
@@ -4310,7 +4322,12 @@ class AsyncMargin:
         )
 
     async def query_margin_available_inventory_user_data(
-        self, type_: Type4OrStr, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        type_: TypeMarginOrStr,
+        timestamp: int,
+        signature: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginAvailableInventoryResponse:
         """Margin available Inventory query
 
@@ -4335,7 +4352,7 @@ class AsyncMargin:
         )
 
     async def query_margin_price_index_market_data(
-        self, symbol: str, *, request_options: RequestOptionsOrDict | None = None
+        self, symbol: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SapiV1MarginPriceIndexResponse:
         """Weight(IP): 10
 
@@ -4361,7 +4378,7 @@ class AsyncMargin:
         *,
         isolated_symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginMaxBorrowableResponse:
         """- If ``isolatedSymbol`` is not sent, crossed margin data will be sent.
         - ``borrowLimit`` is also available from https://www.binance.com/en/margin-fee
@@ -4401,7 +4418,7 @@ class AsyncMargin:
         *,
         isolated_symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MarginMaxTransferableResponse:
         """- If ``isolatedSymbol`` is not sent, crossed margin data will be sent.
 
@@ -4446,8 +4463,8 @@ class AsyncMargin:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> SapiV1MarginBorrowRepayResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData:
         """Query borrow/repay records in Margin account
 
         - txId or startTime must be sent. txId takes precedence. Response in descending order
@@ -4500,10 +4517,10 @@ class AsyncMargin:
         timestamp: int,
         signature: str,
         *,
-        spot_bnb_burn: SpotBnbburnOrStr | None = None,
-        interest_bnb_burn: InterestBnbburnOrStr | None = None,
+        spot_bnb_burn: SpotBnbBurnOrStr | None = None,
+        interest_bnb_burn: InterestBnbBurnOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BnbBurnStatus:
         """- "spotBNBBurn" and "interestBNBBurn" should be sent at least one.
 
@@ -4797,7 +4814,7 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         signature: str,
         *,
         asset: str | None = None,
-        type_: Type2OrStr | None = None,
+        type_: TypeGetCrossMarginTransferHistoryUserDataOrStr | None = None,
         start_time: int | None = None,
         end_time: int | None = None,
         current: int | None = None,
@@ -4835,7 +4852,7 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[str | None]("asset", asset),
-                param[Type2OrStr | None]("type", type_),
+                param[TypeGetCrossMarginTransferHistoryUserDataOrStr | None]("type", type_),
                 param[int | None]("startTime", start_time),
                 param[int | None]("endTime", end_time),
                 param[int | None]("current", current),
@@ -5134,7 +5151,7 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         asset: str | None = None,
         symbol: str | None = None,
-        type_: Type3OrStr | None = None,
+        type_: TypeGetCrossOrIsolatedMarginCapitalFlowUserDataOrStr | None = None,
         start_time: int | None = None,
         end_time: int | None = None,
         from_id: int | None = None,
@@ -5171,7 +5188,7 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[str]("signature", signature),
                 param[str | None]("asset", asset),
                 param[str | None]("symbol", symbol),
-                param[Type3OrStr | None]("type", type_),
+                param[TypeGetCrossOrIsolatedMarginCapitalFlowUserDataOrStr | None]("type", type_),
                 param[int | None]("startTime", start_time),
                 param[int | None]("endTime", end_time),
                 param[int | None]("fromId", from_id),
@@ -5483,7 +5500,7 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         is_isolated: IsIsolatedOrStr | None = None,
         list_client_order_id: str | None = None,
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
-        side_effect_type: SideEffectType1OrStr | None = None,
+        side_effect_type: SideEffectTypeWithoutAutorepayOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         auto_repay_at_cancel: bool | None = None,
         working_client_order_id: str | None = None,
@@ -5569,7 +5586,7 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[IsIsolatedOrStr | None]("isIsolated", is_isolated),
                 param[str | None]("listClientOrderId", list_client_order_id),
                 param[NewOrderRespTypeOrStr | None]("newOrderRespType", new_order_resp_type),
-                param[SideEffectType1OrStr | None]("sideEffectType", side_effect_type),
+                param[SideEffectTypeWithoutAutorepayOrStr | None]("sideEffectType", side_effect_type),
                 param[SelfTradePreventionModeOrStr | None]("selfTradePreventionMode", self_trade_prevention_mode),
                 param[bool | None]("autoRepayAtCancel", auto_repay_at_cancel),
                 param[str | None]("workingClientOrderId", working_client_order_id),
@@ -5603,7 +5620,7 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         signature: str,
         *,
         is_isolated: IsIsolatedOrStr | None = None,
-        side_effect_type: SideEffectType1OrStr | None = None,
+        side_effect_type: SideEffectTypeWithoutAutorepayOrStr | None = None,
         auto_repay_at_cancel: bool | None = None,
         list_client_order_id: str | None = None,
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
@@ -5700,7 +5717,7 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[IsIsolatedOrStr | None]("isIsolated", is_isolated),
-                param[SideEffectType1OrStr | None]("sideEffectType", side_effect_type),
+                param[SideEffectTypeWithoutAutorepayOrStr | None]("sideEffectType", side_effect_type),
                 param[bool | None]("autoRepayAtCancel", auto_repay_at_cancel),
                 param[str | None]("listClientOrderId", list_client_order_id),
                 param[NewOrderRespTypeOrStr | None]("newOrderRespType", new_order_resp_type),
@@ -5732,7 +5749,7 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         quantity: float,
         auto_repay_at_cancel: bool,
         timestamp: int,
@@ -5786,7 +5803,7 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             query_params=[
                 param[str]("symbol", symbol),
                 param[SideOrStr]("side", side),
-                param[Type1OrStr]("type", type_),
+                param[TypeLimitOrStr]("type", type_),
                 param[float]("quantity", quantity),
                 param[bool]("autoRepayAtCancel", auto_repay_at_cancel),
                 param[int]("timestamp", timestamp),
@@ -5910,7 +5927,7 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def margin_manual_liquidation_margin(
         self,
-        type_: Type4OrStr,
+        type_: TypeMarginOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -5935,7 +5952,7 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="POST",
             url_template=self._server.default("/sapi/v1/margin/manual-liquidation"),
             query_params=[
-                param[Type4OrStr]("type", type_),
+                param[TypeMarginOrStr]("type", type_),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[str | None]("symbol", symbol),
@@ -6590,7 +6607,12 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         )
 
     def query_margin_available_inventory_user_data(
-        self, type_: Type4OrStr, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        type_: TypeMarginOrStr,
+        timestamp: int,
+        signature: str,
+        *,
+        request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginAvailableInventoryResponse, QueryMarginAvailableInventoryUserDataErrorBody]:
         """Margin available Inventory query
 
@@ -6609,7 +6631,9 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="GET",
             url_template=self._server.default("/sapi/v1/margin/available-inventory"),
             query_params=[
-                param[Type4OrStr]("type", type_), param[int]("timestamp", timestamp), param[str]("signature", signature)
+                param[TypeMarginOrStr]("type", type_),
+                param[int]("timestamp", timestamp),
+                param[str]("signature", signature),
             ],
             auth_scheme=self._auth.api_key_auth,
             decoder=json_decoder[SapiV1MarginAvailableInventoryResponse],
@@ -6737,7 +6761,10 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         size: int | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[SapiV1MarginBorrowRepayResponse1, QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody]:
+    ) -> ApiResult[
+        SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData,
+        QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody,
+    ]:
         """Query borrow/repay records in Margin account
 
         - txId or startTime must be sent. txId takes precedence. Response in descending order
@@ -6782,7 +6809,7 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[int | None]("recvWindow", recv_window),
             ],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[SapiV1MarginBorrowRepayResponse1],
+            decoder=json_decoder[SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData],
             error_mapper=query_borrow_repay_records_in_margin_account_user_data_error_mapper,
             request_options=request_options,
         )
@@ -6792,8 +6819,8 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         timestamp: int,
         signature: str,
         *,
-        spot_bnb_burn: SpotBnbburnOrStr | None = None,
-        interest_bnb_burn: InterestBnbburnOrStr | None = None,
+        spot_bnb_burn: SpotBnbBurnOrStr | None = None,
+        interest_bnb_burn: InterestBnbBurnOrStr | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[BnbBurnStatus, ToggleBnbBurnOnSpotTradeAndMarginInterestUserDataErrorBody]:
@@ -6818,8 +6845,8 @@ class MarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             query_params=[
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
-                param[SpotBnbburnOrStr | None]("spotBNBBurn", spot_bnb_burn),
-                param[InterestBnbburnOrStr | None]("interestBNBBurn", interest_bnb_burn),
+                param[SpotBnbBurnOrStr | None]("spotBNBBurn", spot_bnb_burn),
+                param[InterestBnbBurnOrStr | None]("interestBNBBurn", interest_bnb_burn),
                 param[int | None]("recvWindow", recv_window),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
@@ -6838,7 +6865,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginMaxLeverageResponse, AdjustCrossMarginMaxLeverageUserDataErrorBody]:
         """Adjust cross margin max leverage
 
@@ -6871,7 +6898,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def cross_margin_collateral_ratio_market_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[SapiV1MarginCrossMarginCollateralRatioResponse], CrossMarginCollateralRatioMarketDataErrorBody]:
         """Weight(IP): 100
 
@@ -6897,7 +6924,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginIsolatedAccountResponse, DisableIsolatedMarginAccountTradeErrorBody]:
         """Disable isolated margin account for a specific symbol. Each trading pair can only be deactivated once every
         24 hours .
@@ -6937,7 +6964,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginIsolatedAccountResponse, EnableIsolatedMarginAccountTradeErrorBody]:
         """Enable isolated margin account for a specific symbol.
 
@@ -6970,7 +6997,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def get_all_cross_margin_pairs_market_data(
-        self, symbol: str, *, request_options: RequestOptionsOrDict | None = None
+        self, symbol: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[SapiV1MarginAllPairsResponse], GetAllCrossMarginPairsMarketDataErrorBody]:
         """Weight(IP): 1
 
@@ -6998,7 +7025,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1MarginIsolatedAllPairsResponse], GetAllIsolatedMarginSymbolUserDataErrorBody]:
         """Weight(IP): 10
 
@@ -7028,7 +7055,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def get_all_margin_assets_market_data(
-        self, asset: str, *, request_options: RequestOptionsOrDict | None = None
+        self, asset: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[SapiV1MarginAllAssetsResponse], GetAllMarginAssetsMarketDataErrorBody]:
         """Weight(IP): 1
 
@@ -7055,7 +7082,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BnbBurnStatus, GetBnbBurnStatusUserDataErrorBody]:
         """Weight(IP): 1
 
@@ -7088,14 +7115,14 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         asset: str | None = None,
-        type_: Type2OrStr | None = None,
+        type_: TypeGetCrossMarginTransferHistoryUserDataOrStr | None = None,
         start_time: int | None = None,
         end_time: int | None = None,
         current: int | None = None,
         size: int | None = None,
         isolated_symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginTransferResponse, GetCrossMarginTransferHistoryUserDataErrorBody]:
         """- Response in descending order
         - Returns data for last 7 days by default
@@ -7126,7 +7153,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[str | None]("asset", asset),
-                param[Type2OrStr | None]("type", type_),
+                param[TypeGetCrossMarginTransferHistoryUserDataOrStr | None]("type", type_),
                 param[int | None]("startTime", start_time),
                 param[int | None]("endTime", end_time),
                 param[int | None]("current", current),
@@ -7151,7 +7178,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginForceLiquidationRecResponse, GetForceLiquidationRecordUserDataErrorBody]:
         """- Response in descending order
 
@@ -7203,7 +7230,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         size: int | None = None,
         archived: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginInterestHistoryResponse, GetInterestHistoryUserDataErrorBody]:
         """- Response in descending order
         - If ``isolatedSymbol`` is not sent, crossed margin data will be returned
@@ -7259,7 +7286,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[SapiV1MarginExchangeSmallLiabilityResponse], GetSmallLiabilityExchangeCoinListUserDataErrorBody
     ]:
@@ -7300,7 +7327,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         start_time: int | None = None,
         end_time: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1MarginExchangeSmallLiabilityHistoryResponse, GetSmallLiabilityExchangeHistoryUserDataErrorBody
     ]:
@@ -7346,7 +7373,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginTradeCoeffResponse, GetSummaryOfMarginAccountUserDataErrorBody]:
         """Get personal margin level information
 
@@ -7385,7 +7412,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         assets: str | None = None,
         is_isolated: IsIsolatedOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1MarginNextHourlyInterestRateResponse], GetAFutureHourlyInterestRateUserDataErrorBody]:
         """Get user the next hourly estimate interest
 
@@ -7425,13 +7452,13 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         asset: str | None = None,
         symbol: str | None = None,
-        type_: Type3OrStr | None = None,
+        type_: TypeGetCrossOrIsolatedMarginCapitalFlowUserDataOrStr | None = None,
         start_time: int | None = None,
         end_time: int | None = None,
         from_id: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1MarginCapitalFlowResponse], GetCrossOrIsolatedMarginCapitalFlowUserDataErrorBody]:
         """Get cross or isolated margin capital flow
 
@@ -7462,7 +7489,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
                 param[str]("signature", signature),
                 param[str | None]("asset", asset),
                 param[str | None]("symbol", symbol),
-                param[Type3OrStr | None]("type", type_),
+                param[TypeGetCrossOrIsolatedMarginCapitalFlowUserDataOrStr | None]("type", type_),
                 param[int | None]("startTime", start_time),
                 param[int | None]("endTime", end_time),
                 param[int | None]("fromId", from_id),
@@ -7481,7 +7508,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[SapiV1MarginDelistScheduleResponse],
         GetTokensOrSymbolsDelistScheduleForCrossMarginAndIsolatedMarginMarketDataErrorBody,
@@ -7524,7 +7551,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         list_client_order_id: str | None = None,
         new_client_order_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MarginOcoOrder, MarginAccountCancelOcoTradeErrorBody]:
         """Cancel an entire Order List for a margin account
 
@@ -7578,7 +7605,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         orig_client_order_id: str | None = None,
         new_client_order_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MarginOrder, MarginAccountCancelOrderTradeErrorBody]:
         """Cancel an active order for margin account.
 
@@ -7628,7 +7655,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         is_isolated: IsIsolatedOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1MarginOpenOrdersResponse], MarginAccountCancelAllOpenOrdersOnASymbolTradeErrorBody]:
         """- Cancels all active orders on a symbol for margin account.
         - This includes OCO orders.
@@ -7685,7 +7712,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         side_effect_type: SideEffectTypeOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginOrderOcoResponse, MarginAccountNewOcoTradeErrorBody]:
         """Send in a new OCO for a margin account
 
@@ -7774,7 +7801,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         is_isolated: IsIsolatedOrStr | None = None,
         list_client_order_id: str | None = None,
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
-        side_effect_type: SideEffectType1OrStr | None = None,
+        side_effect_type: SideEffectTypeWithoutAutorepayOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         auto_repay_at_cancel: bool | None = None,
         working_client_order_id: str | None = None,
@@ -7785,7 +7812,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         pending_trailing_delta: float | None = None,
         pending_iceberg_qty: float | None = None,
         pending_time_in_force: PendingTimeInForceOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginOrderOtoResponse, MarginAccountNewOtoTradeErrorBody]:
         """Post a new ``OTO`` order for margin account:
         - An ``OTO`` (One-Triggers-the-Other) is an order list comprised of 2 orders
@@ -7860,7 +7887,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
                 param[IsIsolatedOrStr | None]("isIsolated", is_isolated),
                 param[str | None]("listClientOrderId", list_client_order_id),
                 param[NewOrderRespTypeOrStr | None]("newOrderRespType", new_order_resp_type),
-                param[SideEffectType1OrStr | None]("sideEffectType", side_effect_type),
+                param[SideEffectTypeWithoutAutorepayOrStr | None]("sideEffectType", side_effect_type),
                 param[SelfTradePreventionModeOrStr | None]("selfTradePreventionMode", self_trade_prevention_mode),
                 param[bool | None]("autoRepayAtCancel", auto_repay_at_cancel),
                 param[str | None]("workingClientOrderId", working_client_order_id),
@@ -7894,7 +7921,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         is_isolated: IsIsolatedOrStr | None = None,
-        side_effect_type: SideEffectType1OrStr | None = None,
+        side_effect_type: SideEffectTypeWithoutAutorepayOrStr | None = None,
         auto_repay_at_cancel: bool | None = None,
         list_client_order_id: str | None = None,
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
@@ -7914,7 +7941,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         pending_below_trailing_delta: float | None = None,
         pending_below_iceberg_qty: float | None = None,
         pending_below_time_in_force: PendingBelowTimeInForceOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginOrderOtocoResponse, MarginAccountNewOtocoTradeErrorBody]:
         """Post a new ``OTOCO`` order for margin account:
         - An ``OTOCO`` (One-Triggers-the-Other-Cancel-the-Other) is an order list comprised of 3 orders
@@ -7991,7 +8018,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[IsIsolatedOrStr | None]("isIsolated", is_isolated),
-                param[SideEffectType1OrStr | None]("sideEffectType", side_effect_type),
+                param[SideEffectTypeWithoutAutorepayOrStr | None]("sideEffectType", side_effect_type),
                 param[bool | None]("autoRepayAtCancel", auto_repay_at_cancel),
                 param[str | None]("listClientOrderId", list_client_order_id),
                 param[NewOrderRespTypeOrStr | None]("newOrderRespType", new_order_resp_type),
@@ -8023,7 +8050,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         quantity: float,
         auto_repay_at_cancel: bool,
         timestamp: int,
@@ -8040,7 +8067,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         time_in_force: TimeInForceOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginOrderResponse, MarginAccountNewOrderTradeErrorBody]:
         """Post a new order for margin account.
 
@@ -8077,7 +8104,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             query_params=[
                 param[str]("symbol", symbol),
                 param[SideOrStr]("side", side),
-                param[Type1OrStr]("type", type_),
+                param[TypeLimitOrStr]("type", type_),
                 param[float]("quantity", quantity),
                 param[bool]("autoRepayAtCancel", auto_repay_at_cancel),
                 param[int]("timestamp", timestamp),
@@ -8111,7 +8138,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         start_time: int | None = None,
         end_time: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1MarginInterestRateHistoryResponse], MarginInterestRateHistoryUserDataErrorBody]:
         """The max interval between startTime and endTime is 30 days.
 
@@ -8159,7 +8186,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginBorrowRepayResponse, MarginAccountBorrowRepayMarginErrorBody]:
         """Margin account borrow/repay(MARGIN)
 
@@ -8201,12 +8228,12 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
 
     async def margin_manual_liquidation_margin(
         self,
-        type_: Type4OrStr,
+        type_: TypeMarginOrStr,
         timestamp: int,
         signature: str,
         *,
         symbol: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1MarginManualLiquidationResponse], MarginManualLiquidationMarginErrorBody]:
         """Margin manual liquidation
 
@@ -8226,7 +8253,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             http_method="POST",
             url_template=self._server.default("/sapi/v1/margin/manual-liquidation"),
             query_params=[
-                param[Type4OrStr]("type", type_),
+                param[TypeMarginOrStr]("type", type_),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[str | None]("symbol", symbol),
@@ -8244,7 +8271,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginAccountResponse, QueryCrossMarginAccountDetailsUserDataErrorBody]:
         """Weight(IP): 10
 
@@ -8279,7 +8306,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         vip_level: int | None = None,
         coin: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1MarginCrossMarginDataResponse], QueryCrossMarginFeeDataUserDataErrorBody]:
         """Get cross margin fee data collection with any vip level or user's current specific data as
         https://www.binance.com/en/margin-fee
@@ -8321,7 +8348,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         is_isolated: str | None = None,
         symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1MarginRateLimitOrderResponse], QueryCurrentMarginOrderCountUsageTradeErrorBody]:
         """Displays the user's current margin order count usage for all intervals.
 
@@ -8360,7 +8387,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginIsolatedAccountLimitResponse, QueryEnabledIsolatedMarginAccountLimitUserDataErrorBody]:
         """Query enabled isolated margin account limit.
 
@@ -8396,7 +8423,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         symbols: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[IsolatedMarginAccountInfo, QueryIsolatedMarginAccountInfoUserDataErrorBody]:
         """- If "symbols" is not sent, all isolated assets will be returned.
         - If "symbols" is sent, only the isolated assets of the sent symbols will be returned.
@@ -8436,7 +8463,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         vip_level: int | None = None,
         symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1MarginIsolatedMarginDataResponse], QueryIsolatedMarginFeeDataUserDataErrorBody]:
         """Get isolated margin fee data collection with any vip level or user's current specific data as
         https://www.binance.com/en/margin-fee
@@ -8478,7 +8505,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         tier: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1MarginIsolatedMarginTierResponse], QueryIsolatedMarginTierDataUserDataErrorBody]:
         """Get isolated margin tier data collection with any tier as https://www.binance.com/en/margin-data
 
@@ -8512,7 +8539,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def query_liability_coin_leverage_bracket_in_cross_margin_pro_mode_market_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[
         list[SapiV1MarginLeverageBracketResponse],
         QueryLiabilityCoinLeverageBracketInCrossMarginProModeMarketDataErrorBody,
@@ -8548,7 +8575,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[MarginOrderDetail], QueryMarginAccountSAllOrdersUserDataErrorBody]:
         """- If ``orderId`` is set, it will get orders >= that orderId. Otherwise most recent orders are returned.
         - For some historical orders ``cummulativeQuoteQty`` will be < 0, meaning the data is not available at this
@@ -8603,7 +8630,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         order_list_id: int | None = None,
         orig_client_order_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginOrderListResponse, QueryMarginAccountSOcoUserDataErrorBody]:
         """Retrieves a specific OCO based on provided optional parameters
 
@@ -8650,7 +8677,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         is_isolated: IsIsolatedOrStr | None = None,
         symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1MarginOpenOrderListResponse], QueryMarginAccountSOpenOcoUserDataErrorBody]:
         """Weight(IP): 10
 
@@ -8689,7 +8716,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         symbol: str | None = None,
         is_isolated: IsIsolatedOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[MarginOrderDetail], QueryMarginAccountSOpenOrdersUserDataErrorBody]:
         """- If the ``symbol`` is not sent, orders for all symbols will be returned in an array.
         - When all symbols are returned, the number of requests counted against the rate limiter is equal to the number
@@ -8735,7 +8762,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         order_id: int | None = None,
         orig_client_order_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MarginOrderDetail, QueryMarginAccountSOrderUserDataErrorBody]:
         """- Either ``orderId`` or ``origClientOrderId`` must be sent.
         - For some historical orders ``cummulativeQuoteQty`` will be < 0, meaning the data is not available at this
@@ -8786,7 +8813,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         from_id: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[MarginTrade], QueryMarginAccountSTradeListUserDataErrorBody]:
         """- If ``fromId`` is set, it will get orders >= that ``fromId``. Otherwise most recent trades are returned.
 
@@ -8839,7 +8866,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1MarginAllOrderListResponse], QueryMarginAccountSAllOcoUserDataErrorBody]:
         """Retrieves all OCO for a specific margin account based on provided optional parameters
 
@@ -8881,7 +8908,12 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def query_margin_available_inventory_user_data(
-        self, type_: Type4OrStr, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        type_: TypeMarginOrStr,
+        timestamp: int,
+        signature: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginAvailableInventoryResponse, QueryMarginAvailableInventoryUserDataErrorBody]:
         """Margin available Inventory query
 
@@ -8900,7 +8932,9 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             http_method="GET",
             url_template=self._server.default("/sapi/v1/margin/available-inventory"),
             query_params=[
-                param[Type4OrStr]("type", type_), param[int]("timestamp", timestamp), param[str]("signature", signature)
+                param[TypeMarginOrStr]("type", type_),
+                param[int]("timestamp", timestamp),
+                param[str]("signature", signature),
             ],
             auth_scheme=self._auth.api_key_auth,
             decoder=async_json_decoder[SapiV1MarginAvailableInventoryResponse],
@@ -8909,7 +8943,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def query_margin_price_index_market_data(
-        self, symbol: str, *, request_options: RequestOptionsOrDict | None = None
+        self, symbol: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SapiV1MarginPriceIndexResponse, QueryMarginPriceIndexMarketDataErrorBody]:
         """Weight(IP): 10
 
@@ -8938,7 +8972,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         isolated_symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginMaxBorrowableResponse, QueryMaxBorrowUserDataErrorBody]:
         """- If ``isolatedSymbol`` is not sent, crossed margin data will be sent.
         - ``borrowLimit`` is also available from https://www.binance.com/en/margin-fee
@@ -8980,7 +9014,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         isolated_symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MarginMaxTransferableResponse, QueryMaxTransferOutAmountUserDataErrorBody]:
         """- If ``isolatedSymbol`` is not sent, crossed margin data will be sent.
 
@@ -9027,8 +9061,11 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[SapiV1MarginBorrowRepayResponse1, QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[
+        SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData,
+        QueryBorrowRepayRecordsInMarginAccountUserDataErrorBody,
+    ]:
         """Query borrow/repay records in Margin account
 
         - txId or startTime must be sent. txId takes precedence. Response in descending order
@@ -9073,7 +9110,7 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
                 param[int | None]("recvWindow", recv_window),
             ],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[SapiV1MarginBorrowRepayResponse1],
+            decoder=async_json_decoder[SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData],
             error_mapper=query_borrow_repay_records_in_margin_account_user_data_error_mapper,
             request_options=request_options,
         )
@@ -9083,10 +9120,10 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         timestamp: int,
         signature: str,
         *,
-        spot_bnb_burn: SpotBnbburnOrStr | None = None,
-        interest_bnb_burn: InterestBnbburnOrStr | None = None,
+        spot_bnb_burn: SpotBnbBurnOrStr | None = None,
+        interest_bnb_burn: InterestBnbBurnOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BnbBurnStatus, ToggleBnbBurnOnSpotTradeAndMarginInterestUserDataErrorBody]:
         """- "spotBNBBurn" and "interestBNBBurn" should be sent at least one.
 
@@ -9109,8 +9146,8 @@ class AsyncMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             query_params=[
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
-                param[SpotBnbburnOrStr | None]("spotBNBBurn", spot_bnb_burn),
-                param[InterestBnbburnOrStr | None]("interestBNBBurn", interest_bnb_burn),
+                param[SpotBnbBurnOrStr | None]("spotBNBBurn", spot_bnb_burn),
+                param[InterestBnbBurnOrStr | None]("interestBNBBurn", interest_bnb_burn),
                 param[int | None]("recvWindow", recv_window),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],

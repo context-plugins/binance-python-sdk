@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+from collections.abc import Awaitable, Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -39,34 +41,42 @@ from .base_client import DEFAULT_TIMEOUT, BaseBinanceClient
 from .core import (
     OPERATING_SYSTEM,
     PYTHON_RUNTIME,
-    ApiKeyHeaderScheme,
+    AsyncApiKeyHeaderScheme,
     AsyncHttpClient,
     AsyncHttpx2Client,
     AsyncRawClient,
+    AsyncSdkHook,
+    AsyncSdkHooksDict,
+    LoggingOptionsOrDict,
     RetryOptionsOrDict,
-    no_auth,
+    UnconfiguredAuthScheme,
     param,
 )
-from .server.environment import Environment
+from .server.server_config import ServerConfigOrDict
 
 
 class AsyncBinanceClient(BaseBinanceClient[AsyncRawClient]):
     def __init__(
         self,
         *,
-        environment: Environment = "production",
-        base_url: str | None = None,
+        server_config: ServerConfigOrDict | None = None,
         timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
+        logging_options: LoggingOptionsOrDict | None = None,
+        hooks: Sequence[AsyncSdkHook] | AsyncSdkHooksDict | None = None,
         custom_async_http_client: AsyncHttpClient | None = None,
-        api_key_auth: str | None = None,
+        api_key_auth: str | Callable[[], Awaitable[str]] | None = None,
     ) -> None:
-        super().__init__(environment=environment, base_url=base_url, timeout=timeout, retry_options=retry_options)
+        super().__init__(
+            server_config=server_config, timeout=timeout, retry_options=retry_options, logging_options=logging_options
+        )
         self._raw_client = AsyncRawClient(
             http_client=(
                 custom_async_http_client if custom_async_http_client is not None else AsyncHttpx2Client(timeout=timeout)
             ),
             retry_options=self._retry_options,
+            logging_options=self._logging_options,
+            hooks=hooks if hooks is not None else [],
             global_headers=[
                 param[str]("User-Agent", "BinanceClient/1.0 Python"),
                 param[str]("X-APIMatic-Lang", "Python"),
@@ -76,8 +86,14 @@ class AsyncBinanceClient(BaseBinanceClient[AsyncRawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if api_key_auth is None:
+            api_key_auth = os.environ.get("BINANCE_API_KEY_AUTH", "").strip() or None
         self._auth = AsyncAuthSchemes(
-            api_key_auth=ApiKeyHeaderScheme("X-MBX-APIKEY", api_key_auth) if api_key_auth is not None else no_auth
+            api_key_auth=(
+                AsyncApiKeyHeaderScheme("X-MBX-APIKEY", api_key_auth)
+                if api_key_auth is not None
+                else UnconfiguredAuthScheme("api_key_auth")
+            ),
         )
 
     @cached_property

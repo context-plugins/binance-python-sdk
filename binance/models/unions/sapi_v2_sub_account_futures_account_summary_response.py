@@ -1,12 +1,17 @@
 from __future__ import annotations
 
-from typing import TypeAlias
+from typing import Annotated, TypeAlias
 
-from ..sub_account_coinfutures_summary import SubAccountCoinfuturesSummary, SubAccountCoinfuturesSummaryDict
-from ..sub_account_usdtfutures_summary import SubAccountUsdtfuturesSummary, SubAccountUsdtfuturesSummaryDict
+from pydantic import Field
 
-SapiV2SubAccountFuturesAccountSummaryResponse: TypeAlias = SubAccountUsdtfuturesSummary | SubAccountCoinfuturesSummary
+from ...core import Unknown
+from ..sub_account_coin_futures_summary import SubAccountCoinFuturesSummary, SubAccountCoinFuturesSummaryDict
+from ..sub_account_usdt_futures_summary import SubAccountUsdtFuturesSummary, SubAccountUsdtFuturesSummaryDict
+
+SapiV2SubAccountFuturesAccountSummaryResponse: TypeAlias = Annotated[
+    SubAccountUsdtFuturesSummary | SubAccountCoinFuturesSummary | Unknown, Field(union_mode="left_to_right")
+]
 
 SapiV2SubAccountFuturesAccountSummaryResponseDict: TypeAlias = (
-    SubAccountUsdtfuturesSummaryDict | SubAccountCoinfuturesSummaryDict
+    SubAccountUsdtFuturesSummaryDict | SubAccountCoinFuturesSummaryDict
 )

@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -98,7 +99,7 @@ from ..models.enums.pending_type import PendingTypeOrStr
 from ..models.enums.self_trade_prevention_mode import SelfTradePreventionModeOrStr
 from ..models.enums.side import SideOrStr
 from ..models.enums.time_in_force import TimeInForceOrStr
-from ..models.enums.type1 import Type1OrStr
+from ..models.enums.type_limit import TypeLimitOrStr
 from ..models.enums.working_side import WorkingSideOrStr
 from ..models.enums.working_time_in_force import WorkingTimeInForceOrStr
 from ..models.enums.working_type import WorkingTypeOrStr
@@ -401,7 +402,7 @@ class TradeApi:
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         cancel_replace_mode: str,
         timestamp: int,
         signature: str,
@@ -538,7 +539,7 @@ class TradeApi:
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -1040,7 +1041,7 @@ class TradeApi:
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         quantity: float,
         timestamp: int,
         signature: str,
@@ -1441,7 +1442,7 @@ class TradeApi:
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -1459,7 +1460,7 @@ class TradeApi:
         recv_window: int | None = None,
         compute_commission_rates: bool | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Test new order creation and signature/recvWindow long. Creates and validates a new order but does not send it
         into the matching engine.
 
@@ -1523,7 +1524,7 @@ class TradeApi:
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         quantity: float,
         timestamp: int,
         signature: str,
@@ -1539,7 +1540,7 @@ class TradeApi:
         compute_commission_rates: bool | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Test new order creation and signature/recvWindow using smart order routing (SOR). Creates and validates a new
         order but does not send it into the matching engine.
 
@@ -1611,7 +1612,7 @@ class AsyncTradeApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Account:
         """Get current account information.
 
@@ -1647,7 +1648,7 @@ class AsyncTradeApi:
         from_id: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[MyTrade]:
         """Get trades for a specific account and symbol.
 
@@ -1716,7 +1717,7 @@ class AsyncTradeApi:
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[OrderDetails]:
         """Get all account orders; active, canceled, or filled..
 
@@ -1768,7 +1769,7 @@ class AsyncTradeApi:
         list_client_order_id: str | None = None,
         new_client_order_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> OcoOrder:
         """Cancel an entire Order List
 
@@ -1816,7 +1817,7 @@ class AsyncTradeApi:
         new_client_order_id: str | None = None,
         cancel_restrictions: CancelRestrictionsOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Order:
         """Cancel an active order.
 
@@ -1862,7 +1863,7 @@ class AsyncTradeApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[ApiV3OpenOrdersResponse]:
         """Cancels all active orders on a symbol. This includes OCO orders.
 
@@ -1891,7 +1892,7 @@ class AsyncTradeApi:
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         cancel_replace_mode: str,
         timestamp: int,
         signature: str,
@@ -1913,7 +1914,7 @@ class AsyncTradeApi:
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV3OrderCancelReplaceResponse:
         """Cancels an existing order and places a new order on the same symbol.
 
@@ -1997,7 +1998,7 @@ class AsyncTradeApi:
         *,
         symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[OrderDetails]:
         """Get all open orders on a symbol. Careful when accessing this with no symbol.
 
@@ -2028,7 +2029,7 @@ class AsyncTradeApi:
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -2045,7 +2046,7 @@ class AsyncTradeApi:
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV3OrderResponse:
         """Send in a new order.
 
@@ -2153,7 +2154,7 @@ class AsyncTradeApi:
         pending_time_in_force: PendingTimeInForceOrStr | None = None,
         pending_strategy_id: float | None = None,
         pending_strategy_type: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV3OrderListOtoResponse:
         """Places an ``OTO``.
         - An ``OTO`` (One-Triggers-the-Other) is an order list comprised of 2 orders.
@@ -2286,7 +2287,7 @@ class AsyncTradeApi:
         pending_below_strategy_id: float | None = None,
         pending_below_strategy_type: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV3OrderListOtocoResponse:
         """Place an ``OTOCO``.
         - An ``OTOCO`` (One-Triggers-One-Cancels-the-Other) is an order list comprised of 3 orders.
@@ -2430,7 +2431,7 @@ class AsyncTradeApi:
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV3OrderListOcoResponse:
         """Send in an one-cancels-the-other (OCO) pair, where activation of one order immediately cancels the other.
 
@@ -2530,7 +2531,7 @@ class AsyncTradeApi:
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         quantity: float,
         timestamp: int,
         signature: str,
@@ -2544,7 +2545,7 @@ class AsyncTradeApi:
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV3SorOrderResponse:
         """Weight(IP): 6
 
@@ -2607,7 +2608,7 @@ class AsyncTradeApi:
         limit: int | None = None,
         order_id: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[ApiV3MyAllocationsResponse]:
         """Retrieves allocations resulting from SOR order placement.
 
@@ -2655,7 +2656,7 @@ class AsyncTradeApi:
         )
 
     async def query_commission_rates_user_data(
-        self, symbol: str, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None
+        self, symbol: str, timestamp: int, signature: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV3AccountCommissionResponse:
         """Get current account commission rates.
 
@@ -2685,7 +2686,7 @@ class AsyncTradeApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[ApiV3RateLimitOrderResponse]:
         """Displays the user's current order count usage for all intervals.
 
@@ -2717,7 +2718,7 @@ class AsyncTradeApi:
         order_list_id: int | None = None,
         orig_client_order_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV3OrderListResponse:
         """Retrieves a specific OCO based on provided optional parameters
 
@@ -2754,7 +2755,7 @@ class AsyncTradeApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[ApiV3OpenOrderListResponse]:
         """Weight(IP): 6
 
@@ -2785,7 +2786,7 @@ class AsyncTradeApi:
         order_id: int | None = None,
         orig_client_order_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> OrderDetails:
         """Check an order's status.
 
@@ -2833,7 +2834,7 @@ class AsyncTradeApi:
         from_prevented_match_id: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[ApiV3MyPreventedMatchesResponse]:
         """Displays the list of orders that were expired because of STP.
 
@@ -2892,7 +2893,7 @@ class AsyncTradeApi:
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[ApiV3AllOrderListResponse]:
         """Retrieves all OCO based on provided optional parameters
 
@@ -2931,7 +2932,7 @@ class AsyncTradeApi:
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -2948,8 +2949,8 @@ class AsyncTradeApi:
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
         recv_window: int | None = None,
         compute_commission_rates: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> dict[str, Any]:
         """Test new order creation and signature/recvWindow long. Creates and validates a new order but does not send it
         into the matching engine.
 
@@ -3013,7 +3014,7 @@ class AsyncTradeApi:
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         quantity: float,
         timestamp: int,
         signature: str,
@@ -3028,8 +3029,8 @@ class AsyncTradeApi:
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         compute_commission_rates: bool | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> dict[str, Any]:
         """Test new order creation and signature/recvWindow using smart order routing (SOR). Creates and validates a new
         order but does not send it into the matching engine.
 
@@ -3400,7 +3401,7 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         cancel_replace_mode: str,
         timestamp: int,
         signature: str,
@@ -3473,7 +3474,7 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             query_params=[
                 param[str]("symbol", symbol),
                 param[SideOrStr]("side", side),
-                param[Type1OrStr]("type", type_),
+                param[TypeLimitOrStr]("type", type_),
                 param[str]("cancelReplaceMode", cancel_replace_mode),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
@@ -3546,7 +3547,7 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -3621,7 +3622,7 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             query_params=[
                 param[str]("symbol", symbol),
                 param[SideOrStr]("side", side),
-                param[Type1OrStr]("type", type_),
+                param[TypeLimitOrStr]("type", type_),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[TimeInForceOrStr | None]("timeInForce", time_in_force),
@@ -4060,7 +4061,7 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         quantity: float,
         timestamp: int,
         signature: str,
@@ -4107,7 +4108,7 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             query_params=[
                 param[str]("symbol", symbol),
                 param[SideOrStr]("side", side),
-                param[Type1OrStr]("type", type_),
+                param[TypeLimitOrStr]("type", type_),
                 param[float]("quantity", quantity),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
@@ -4209,7 +4210,9 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             http_method="GET",
             url_template=self._server.default("/api/v3/account/commission"),
             query_params=[
-                param[str]("symbol", symbol), param[int]("timestamp", timestamp), param[str]("signature", signature)
+                param[str]("symbol", symbol),
+                param[int]("timestamp", timestamp),
+                param[str]("signature", signature),
             ],
             auth_scheme=self._auth.api_key_auth,
             decoder=json_decoder[ApiV3AccountCommissionResponse],
@@ -4487,7 +4490,7 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -4505,7 +4508,7 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         recv_window: int | None = None,
         compute_commission_rates: bool | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, TestNewOrderTradeErrorBody]:
+    ) -> ApiResult[dict[str, Any], TestNewOrderTradeErrorBody]:
         """Test new order creation and signature/recvWindow long. Creates and validates a new order but does not send it
         into the matching engine.
 
@@ -4544,7 +4547,7 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             query_params=[
                 param[str]("symbol", symbol),
                 param[SideOrStr]("side", side),
-                param[Type1OrStr]("type", type_),
+                param[TypeLimitOrStr]("type", type_),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[TimeInForceOrStr | None]("timeInForce", time_in_force),
@@ -4563,7 +4566,7 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=test_new_order_trade_error_mapper,
             request_options=request_options,
         )
@@ -4572,7 +4575,7 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         quantity: float,
         timestamp: int,
         signature: str,
@@ -4588,7 +4591,7 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         compute_commission_rates: bool | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, TestNewOrderUsingSorTradeErrorBody]:
+    ) -> ApiResult[dict[str, Any], TestNewOrderUsingSorTradeErrorBody]:
         """Test new order creation and signature/recvWindow using smart order routing (SOR). Creates and validates a new
         order but does not send it into the matching engine.
 
@@ -4626,7 +4629,7 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             query_params=[
                 param[str]("symbol", symbol),
                 param[SideOrStr]("side", side),
-                param[Type1OrStr]("type", type_),
+                param[TypeLimitOrStr]("type", type_),
                 param[float]("quantity", quantity),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
@@ -4643,7 +4646,7 @@ class TradeApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=test_new_order_using_sor_trade_error_mapper,
             request_options=request_options,
         )
@@ -4656,7 +4659,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Account, AccountInformationUserDataErrorBody]:
         """Get current account information.
 
@@ -4697,7 +4700,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         from_id: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[MyTrade], AccountTradeListUserDataErrorBody]:
         """Get trades for a specific account and symbol.
 
@@ -4768,7 +4771,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[OrderDetails], AllOrdersUserDataErrorBody]:
         """Get all account orders; active, canceled, or filled..
 
@@ -4822,7 +4825,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         list_client_order_id: str | None = None,
         new_client_order_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[OcoOrder, CancelOcoTradeErrorBody]:
         """Cancel an entire Order List
 
@@ -4873,7 +4876,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         new_client_order_id: str | None = None,
         cancel_restrictions: CancelRestrictionsOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Order, CancelOrderTradeErrorBody]:
         """Cancel an active order.
 
@@ -4922,7 +4925,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[ApiV3OpenOrdersResponse], CancelAllOpenOrdersOnASymbolTradeErrorBody]:
         """Cancels all active orders on a symbol. This includes OCO orders.
 
@@ -4958,7 +4961,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         cancel_replace_mode: str,
         timestamp: int,
         signature: str,
@@ -4980,7 +4983,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV3OrderCancelReplaceResponse, CancelAnExistingOrderAndSendANewOrderTradeErrorBody]:
         """Cancels an existing order and places a new order on the same symbol.
 
@@ -5031,7 +5034,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             query_params=[
                 param[str]("symbol", symbol),
                 param[SideOrStr]("side", side),
-                param[Type1OrStr]("type", type_),
+                param[TypeLimitOrStr]("type", type_),
                 param[str]("cancelReplaceMode", cancel_replace_mode),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
@@ -5067,7 +5070,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         *,
         symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[OrderDetails], CurrentOpenOrdersUserDataErrorBody]:
         """Get all open orders on a symbol. Careful when accessing this with no symbol.
 
@@ -5104,7 +5107,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -5121,7 +5124,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV3OrderResponse, NewOrderTradeErrorBody]:
         """Send in a new order.
 
@@ -5179,7 +5182,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             query_params=[
                 param[str]("symbol", symbol),
                 param[SideOrStr]("side", side),
-                param[Type1OrStr]("type", type_),
+                param[TypeLimitOrStr]("type", type_),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[TimeInForceOrStr | None]("timeInForce", time_in_force),
@@ -5232,7 +5235,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         pending_time_in_force: PendingTimeInForceOrStr | None = None,
         pending_strategy_id: float | None = None,
         pending_strategy_type: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV3OrderListOtoResponse, NewOrderListOtoTradeErrorBody]:
         """Places an ``OTO``.
         - An ``OTO`` (One-Triggers-the-Other) is an order list comprised of 2 orders.
@@ -5368,7 +5371,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         pending_below_strategy_id: float | None = None,
         pending_below_strategy_type: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV3OrderListOtocoResponse, NewOrderListOtocoTradeErrorBody]:
         """Place an ``OTOCO``.
         - An ``OTOCO`` (One-Triggers-One-Cancels-the-Other) is an order list comprised of 3 orders.
@@ -5515,7 +5518,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV3OrderListOcoResponse, NewOrderListOcoTradeErrorBody]:
         """Send in an one-cancels-the-other (OCO) pair, where activation of one order immediately cancels the other.
 
@@ -5618,7 +5621,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         quantity: float,
         timestamp: int,
         signature: str,
@@ -5632,7 +5635,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV3SorOrderResponse, NewOrderUsingSorTradeErrorBody]:
         """Weight(IP): 6
 
@@ -5665,7 +5668,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             query_params=[
                 param[str]("symbol", symbol),
                 param[SideOrStr]("side", side),
-                param[Type1OrStr]("type", type_),
+                param[TypeLimitOrStr]("type", type_),
                 param[float]("quantity", quantity),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
@@ -5698,7 +5701,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         limit: int | None = None,
         order_id: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[ApiV3MyAllocationsResponse], QueryAllocationsUserDataErrorBody]:
         """Retrieves allocations resulting from SOR order placement.
 
@@ -5748,7 +5751,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def query_commission_rates_user_data(
-        self, symbol: str, timestamp: int, signature: str, *, request_options: RequestOptionsOrDict | None = None
+        self, symbol: str, timestamp: int, signature: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV3AccountCommissionResponse, QueryCommissionRatesUserDataErrorBody]:
         """Get current account commission rates.
 
@@ -5767,7 +5770,9 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             http_method="GET",
             url_template=self._server.default("/api/v3/account/commission"),
             query_params=[
-                param[str]("symbol", symbol), param[int]("timestamp", timestamp), param[str]("signature", signature)
+                param[str]("symbol", symbol),
+                param[int]("timestamp", timestamp),
+                param[str]("signature", signature),
             ],
             auth_scheme=self._auth.api_key_auth,
             decoder=async_json_decoder[ApiV3AccountCommissionResponse],
@@ -5781,7 +5786,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[ApiV3RateLimitOrderResponse], QueryCurrentOrderCountUsageTradeErrorBody]:
         """Displays the user's current order count usage for all intervals.
 
@@ -5818,7 +5823,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         order_list_id: int | None = None,
         orig_client_order_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV3OrderListResponse, QueryOcoUserDataErrorBody]:
         """Retrieves a specific OCO based on provided optional parameters
 
@@ -5857,7 +5862,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[ApiV3OpenOrderListResponse], QueryOpenOcoUserDataErrorBody]:
         """Weight(IP): 6
 
@@ -5893,7 +5898,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         order_id: int | None = None,
         orig_client_order_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[OrderDetails, QueryOrderUserDataErrorBody]:
         """Check an order's status.
 
@@ -5943,7 +5948,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         from_prevented_match_id: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[ApiV3MyPreventedMatchesResponse], QueryPreventedMatchesErrorBody]:
         """Displays the list of orders that were expired because of STP.
 
@@ -6004,7 +6009,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[ApiV3AllOrderListResponse], QueryAllOcoUserDataErrorBody]:
         """Retrieves all OCO based on provided optional parameters
 
@@ -6045,7 +6050,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -6062,8 +6067,8 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         new_order_resp_type: NewOrderRespTypeOrStr | None = None,
         recv_window: int | None = None,
         compute_commission_rates: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, TestNewOrderTradeErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[dict[str, Any], TestNewOrderTradeErrorBody]:
         """Test new order creation and signature/recvWindow long. Creates and validates a new order but does not send it
         into the matching engine.
 
@@ -6102,7 +6107,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             query_params=[
                 param[str]("symbol", symbol),
                 param[SideOrStr]("side", side),
-                param[Type1OrStr]("type", type_),
+                param[TypeLimitOrStr]("type", type_),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[TimeInForceOrStr | None]("timeInForce", time_in_force),
@@ -6121,7 +6126,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=test_new_order_trade_error_mapper,
             request_options=request_options,
         )
@@ -6130,7 +6135,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         symbol: str,
         side: SideOrStr,
-        type_: Type1OrStr,
+        type_: TypeLimitOrStr,
         quantity: float,
         timestamp: int,
         signature: str,
@@ -6145,8 +6150,8 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self_trade_prevention_mode: SelfTradePreventionModeOrStr | None = None,
         compute_commission_rates: bool | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, TestNewOrderUsingSorTradeErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[dict[str, Any], TestNewOrderUsingSorTradeErrorBody]:
         """Test new order creation and signature/recvWindow using smart order routing (SOR). Creates and validates a new
         order but does not send it into the matching engine.
 
@@ -6184,7 +6189,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             query_params=[
                 param[str]("symbol", symbol),
                 param[SideOrStr]("side", side),
-                param[Type1OrStr]("type", type_),
+                param[TypeLimitOrStr]("type", type_),
                 param[float]("quantity", quantity),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
@@ -6201,7 +6206,7 @@ class AsyncTradeApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=test_new_order_using_sor_trade_error_mapper,
             request_options=request_options,
         )

@@ -4,12 +4,13 @@
 
 Accessor: `client.gift_card` · Source: `binance/apis/gift_card.py` · 6 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.gift_card.buy_a_binance_code_trade
 
 - **Route**: `POST /sapi/v1/giftcard/buyCode`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def buy_a_binance_code_trade(base_token: str, face_token: str, base_token_amount: float, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `base_token`, `face_token`, `base_token_amount`, `timestamp`, `signature`
 - **Params**: `base_token` — query `baseToken` · `face_token` — query `faceToken` · `base_token_amount` — query `baseTokenAmount` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -28,6 +29,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/giftcard/createCode`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def create_a_binance_code_user_data(token: str, amount: float, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `token`, `amount`, `timestamp`, `signature`
 - **Params**: `token` — query · `amount` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -46,6 +48,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/giftcard/cryptography/rsa-public-key`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def fetch_rsa_public_key_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -64,6 +67,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/giftcard/buyCode/token-limit`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def fetch_token_limit_user_data(base_token: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `base_token`, `timestamp`, `signature`
 - **Params**: `base_token` — query `baseToken` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -82,6 +86,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/giftcard/redeemCode`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def redeem_a_binance_code_user_data(code: str, timestamp: int, signature: str, *, external_uid: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `code`, `timestamp`, `signature`
 - **Params**: `code` — query · `timestamp` — query · `signature` — query · `external_uid` — query `externalUid` · `recv_window` — query `recvWindow`
@@ -100,6 +105,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/giftcard/verify`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def verify_a_binance_code_user_data(reference_no: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `reference_no`, `timestamp`, `signature`
 - **Params**: `reference_no` — query `referenceNo` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`

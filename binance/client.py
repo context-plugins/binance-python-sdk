@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+from collections.abc import Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -42,29 +44,37 @@ from .core import (
     ApiKeyHeaderScheme,
     HttpClient,
     Httpx2Client,
+    LoggingOptionsOrDict,
     RawClient,
     RetryOptionsOrDict,
-    no_auth,
+    SdkHook,
+    SdkHooksDict,
+    UnconfiguredAuthScheme,
     param,
 )
-from .server.environment import Environment
+from .server.server_config import ServerConfigOrDict
 
 
 class BinanceClient(BaseBinanceClient[RawClient]):
     def __init__(
         self,
         *,
-        environment: Environment = "production",
-        base_url: str | None = None,
+        server_config: ServerConfigOrDict | None = None,
         timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
+        logging_options: LoggingOptionsOrDict | None = None,
+        hooks: Sequence[SdkHook] | SdkHooksDict | None = None,
         custom_http_client: HttpClient | None = None,
-        api_key_auth: str | None = None,
+        api_key_auth: str | Callable[[], str] | None = None,
     ) -> None:
-        super().__init__(environment=environment, base_url=base_url, timeout=timeout, retry_options=retry_options)
+        super().__init__(
+            server_config=server_config, timeout=timeout, retry_options=retry_options, logging_options=logging_options
+        )
         self._raw_client = RawClient(
             http_client=custom_http_client if custom_http_client is not None else Httpx2Client(timeout=timeout),
             retry_options=self._retry_options,
+            logging_options=self._logging_options,
+            hooks=hooks if hooks is not None else [],
             global_headers=[
                 param[str]("User-Agent", "BinanceClient/1.0 Python"),
                 param[str]("X-APIMatic-Lang", "Python"),
@@ -74,8 +84,14 @@ class BinanceClient(BaseBinanceClient[RawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if api_key_auth is None:
+            api_key_auth = os.environ.get("BINANCE_API_KEY_AUTH", "").strip() or None
         self._auth = AuthSchemes(
-            api_key_auth=ApiKeyHeaderScheme("X-MBX-APIKEY", api_key_auth) if api_key_auth is not None else no_auth
+            api_key_auth=(
+                ApiKeyHeaderScheme("X-MBX-APIKEY", api_key_auth)
+                if api_key_auth is not None
+                else UnconfiguredAuthScheme("api_key_auth")
+            ),
         )
 
     @cached_property

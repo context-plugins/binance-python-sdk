@@ -4,14 +4,17 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .list7 import List7, List7Dict
+from .list_sapi_v1_dci_product_list_response import (
+    ListSapiV1DciProductListResponse,
+    ListSapiV1DciProductListResponseDict,
+)
 
 
 class SapiV1DciProductListResponse(SdkBaseModel):
     total: int
-    list_: list[List7] = Field(alias="list")
+    list_: list[ListSapiV1DciProductListResponse] = Field(alias="list")
 
 
 class SapiV1DciProductListResponseDict(TypedDict):
     total: int
-    list_: list[List7Dict]
+    list_: list[ListSapiV1DciProductListResponseDict]

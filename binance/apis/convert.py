@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -421,7 +422,7 @@ class AsyncConvert:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ConvertAcceptQuoteResponse:
         """Accept the offered quote by quote ID.
 
@@ -453,7 +454,7 @@ class AsyncConvert:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ConvertLimitCancelOrderResponse:
         """Enable users to cancel a limit order
 
@@ -487,7 +488,7 @@ class AsyncConvert:
         *,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ConvertTradeFlowResponse:
         """- The max interval between startTime and endTime is 30 days.
 
@@ -525,7 +526,7 @@ class AsyncConvert:
         *,
         from_asset: str | None = None,
         to_asset: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1ConvertExchangeInfoResponse]:
         """Query for all convertible token pairs and the tokens’ respective upper/lower limits
 
@@ -556,7 +557,7 @@ class AsyncConvert:
         order_id: str | None = None,
         quote_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ConvertOrderStatusResponse:
         """Query order status by order ID.
 
@@ -601,7 +602,7 @@ class AsyncConvert:
         wallet_type: WalletTypeOrStr | None = None,
         expired_type: ExpiredTypeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ConvertLimitPlaceOrderResponse:
         """Enable users to place a limit order
 
@@ -654,7 +655,7 @@ class AsyncConvert:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ConvertLimitQueryOpenOrdersResponse:
         """Enable users to query for all existing limit orders
 
@@ -684,7 +685,7 @@ class AsyncConvert:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1ConvertAssetInfoResponse]:
         """Query for supported asset precision information
 
@@ -720,7 +721,7 @@ class AsyncConvert:
         valid_time: str | None = None,
         wallet_type: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ConvertGetQuoteResponse:
         """Request a quote for the requested token pairs
 
@@ -1153,7 +1154,7 @@ class AsyncConvertWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1ConvertAcceptQuoteResponse, AcceptQuoteTradeErrorBody]:
         """Accept the offered quote by quote ID.
 
@@ -1192,7 +1193,7 @@ class AsyncConvertWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1ConvertLimitCancelOrderResponse, CancelLimitOrderUserDataErrorBody]:
         """Enable users to cancel a limit order
 
@@ -1233,7 +1234,7 @@ class AsyncConvertWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         *,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1ConvertTradeFlowResponse, GetConvertTradeHistoryUserDataErrorBody]:
         """- The max interval between startTime and endTime is 30 days.
 
@@ -1273,7 +1274,7 @@ class AsyncConvertWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         *,
         from_asset: str | None = None,
         to_asset: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1ConvertExchangeInfoResponse], ListAllConvertPairsErrorBody]:
         """Query for all convertible token pairs and the tokens’ respective upper/lower limits
 
@@ -1304,7 +1305,7 @@ class AsyncConvertWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         order_id: str | None = None,
         quote_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1ConvertOrderStatusResponse, OrderStatusUserDataErrorBody]:
         """Query order status by order ID.
 
@@ -1351,7 +1352,7 @@ class AsyncConvertWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         wallet_type: WalletTypeOrStr | None = None,
         expired_type: ExpiredTypeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1ConvertLimitPlaceOrderResponse, PlaceLimitOrderUserDataErrorBody]:
         """Enable users to place a limit order
 
@@ -1407,7 +1408,7 @@ class AsyncConvertWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1ConvertLimitQueryOpenOrdersResponse, QueryLimitOpenOrdersUserDataErrorBody]:
         """Enable users to query for all existing limit orders
 
@@ -1442,7 +1443,7 @@ class AsyncConvertWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1ConvertAssetInfoResponse], QueryOrderQuantityPrecisionPerAssetUserDataErrorBody]:
         """Query for supported asset precision information
 
@@ -1483,7 +1484,7 @@ class AsyncConvertWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         valid_time: str | None = None,
         wallet_type: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1ConvertGetQuoteResponse, SendQuoteRequestUserDataErrorBody]:
         """Request a quote for the requested token pairs
 

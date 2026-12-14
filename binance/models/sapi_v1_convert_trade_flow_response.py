@@ -4,11 +4,14 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .list2 import List2, List2Dict
+from .list_sapi_v1_convert_trade_flow_response import (
+    ListSapiV1ConvertTradeFlowResponse,
+    ListSapiV1ConvertTradeFlowResponseDict,
+)
 
 
 class SapiV1ConvertTradeFlowResponse(SdkBaseModel):
-    list_: list[List2] = Field(alias="list")
+    list_: list[ListSapiV1ConvertTradeFlowResponse] = Field(alias="list")
     start_time: int = Field(alias="startTime")
     end_time: int = Field(alias="endTime")
     limit: int
@@ -16,7 +19,7 @@ class SapiV1ConvertTradeFlowResponse(SdkBaseModel):
 
 
 class SapiV1ConvertTradeFlowResponseDict(TypedDict):
-    list_: list[List2Dict]
+    list_: list[ListSapiV1ConvertTradeFlowResponseDict]
     start_time: int
     end_time: int
     limit: int

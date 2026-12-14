@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -313,7 +314,7 @@ class AsyncGiftCard:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1GiftcardBuyCodeResponse:
         """This API is for buying a fixed-value Binance Code, which means your Binance Code will be redeemable to a
         token that is different to the token that you are paying in. If the token you’re paying and the redeemable token
@@ -367,7 +368,7 @@ class AsyncGiftCard:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1GiftcardCreateCodeResponse:
         """This API is for creating a Binance Code. To get started with, please make sure:
 
@@ -406,7 +407,7 @@ class AsyncGiftCard:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1GiftcardCryptographyRsaPublicKeyResponse:
         """This API is for fetching the RSA Public Key. This RSA Public key will be used to encrypt the card code.
         Please note that the RSA Public key fetched is valid only for the current day.
@@ -438,7 +439,7 @@ class AsyncGiftCard:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1GiftcardBuyCodeTokenLimitResponse:
         """This API is to help you verify which tokens are available for you to purchase fixed-value gift cards as
         mentioned in section 2 and it's limitation.
@@ -472,7 +473,7 @@ class AsyncGiftCard:
         *,
         external_uid: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1GiftcardRedeemCodeResponse:
         """This API is for redeeming the Binance Code. Once redeemed, the coins will be deposited in your funding
         wallet.
@@ -520,7 +521,7 @@ class AsyncGiftCard:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1GiftcardVerifyResponse:
         """This API is for verifying whether the Binance Code is valid or not by entering Binance Code or reference
         number.
@@ -842,7 +843,7 @@ class AsyncGiftCardWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1GiftcardBuyCodeResponse, BuyABinanceCodeTradeErrorBody]:
         """This API is for buying a fixed-value Binance Code, which means your Binance Code will be redeemable to a
         token that is different to the token that you are paying in. If the token you’re paying and the redeemable token
@@ -899,7 +900,7 @@ class AsyncGiftCardWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1GiftcardCreateCodeResponse, CreateABinanceCodeUserDataErrorBody]:
         """This API is for creating a Binance Code. To get started with, please make sure:
 
@@ -946,7 +947,7 @@ class AsyncGiftCardWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1GiftcardCryptographyRsaPublicKeyResponse, FetchRsaPublicKeyUserDataErrorBody]:
         """This API is for fetching the RSA Public Key. This RSA Public key will be used to encrypt the card code.
         Please note that the RSA Public key fetched is valid only for the current day.
@@ -983,7 +984,7 @@ class AsyncGiftCardWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1GiftcardBuyCodeTokenLimitResponse, FetchTokenLimitUserDataErrorBody]:
         """This API is to help you verify which tokens are available for you to purchase fixed-value gift cards as
         mentioned in section 2 and it's limitation.
@@ -1023,7 +1024,7 @@ class AsyncGiftCardWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         *,
         external_uid: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1GiftcardRedeemCodeResponse, RedeemABinanceCodeUserDataErrorBody]:
         """This API is for redeeming the Binance Code. Once redeemed, the coins will be deposited in your funding
         wallet.
@@ -1074,7 +1075,7 @@ class AsyncGiftCardWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1GiftcardVerifyResponse, VerifyABinanceCodeUserDataErrorBody]:
         """This API is for verifying whether the Binance Code is valid or not by entering Binance Code or reference
         number.

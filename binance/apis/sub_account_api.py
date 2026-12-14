@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -226,8 +227,8 @@ from ..models.sapi_v1_sub_account_futures_enable_response import SapiV1SubAccoun
 from ..models.sapi_v1_sub_account_futures_internal_transfer_response import (
     SapiV1SubAccountFuturesInternalTransferResponse,
 )
-from ..models.sapi_v1_sub_account_futures_internal_transfer_response1 import (
-    SapiV1SubAccountFuturesInternalTransferResponse1,
+from ..models.sapi_v1_sub_account_futures_internal_transfer_response_variant_vfyznh import (
+    SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh,
 )
 from ..models.sapi_v1_sub_account_futures_position_risk_response import SapiV1SubAccountFuturesPositionRiskResponse
 from ..models.sapi_v1_sub_account_futures_transfer_response import SapiV1SubAccountFuturesTransferResponse
@@ -252,7 +253,9 @@ from ..models.sapi_v1_sub_account_transfer_sub_user_history_response import (
     SapiV1SubAccountTransferSubUserHistoryResponse,
 )
 from ..models.sapi_v1_sub_account_universal_transfer_response import SapiV1SubAccountUniversalTransferResponse
-from ..models.sapi_v1_sub_account_universal_transfer_response1 import SapiV1SubAccountUniversalTransferResponse1
+from ..models.sapi_v1_sub_account_universal_transfer_response_universal_transfer_for_master_account import (
+    SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount,
+)
 from ..models.sapi_v1_sub_account_virtual_sub_account_response import SapiV1SubAccountVirtualSubAccountResponse
 from ..models.sapi_v2_sub_account_sub_account_api_ip_restriction_response import (
     SapiV2SubAccountSubAccountApiIpRestrictionResponse,
@@ -1337,7 +1340,7 @@ class SubAccountApi:
         *,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> SapiV1SubAccountFuturesInternalTransferResponse1:
+    ) -> SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh:
         """- Master account can transfer max 2000 times a minute
 
         Weight(IP): 1
@@ -1862,7 +1865,7 @@ class SubAccountApi:
         symbol: str | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> SapiV1SubAccountUniversalTransferResponse1:
+    ) -> SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount:
         """- You need to enable "internal transfer" option for the api key which requests this endpoint.
         - Transfer from master account by default if fromEmail is not sent.
         - Transfer to master account by default if toEmail is not sent.
@@ -2073,7 +2076,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountVirtualSubAccountResponse:
         """- This request will generate a virtual sub account under your master account.
         - You need to enable "trade" option for the api key which requests this endpoint.
@@ -2110,7 +2113,7 @@ class AsyncSubAccountApi:
         ip_address: str | None = None,
         third_party_name: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountSubAccountApiIpRestrictionIpListResponse:
         """Weight(UID): 3000
 
@@ -2152,7 +2155,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ManagedSubaccountDepositResponse:
         """Weight(IP): 1
 
@@ -2184,7 +2187,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountFuturesAccountResponse:
         """Weight(IP): 10
 
@@ -2215,7 +2218,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2SubAccountFuturesAccountResponse:
         """Weight(IP): 1
 
@@ -2246,7 +2249,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountMarginAccountResponse:
         """Weight(IP): 10
 
@@ -2276,7 +2279,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountFuturesEnableResponse:
         """Weight(IP): 1
 
@@ -2307,7 +2310,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountBlvtEnableResponse:
         """Weight(IP): 1
 
@@ -2338,7 +2341,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountMarginEnableResponse:
         """Weight(IP): 1
 
@@ -2368,7 +2371,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountEoptionsEnableResponse:
         """Enable Options for Sub-account (For Master Account).
 
@@ -2400,7 +2403,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1SubAccountFuturesPositionRiskResponse]:
         """Weight(IP): 10
 
@@ -2431,7 +2434,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2SubAccountFuturesPositionRiskResponse:
         """Weight(IP): 1
 
@@ -2463,7 +2466,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountSubAccountApiIpRestrictionResponse:
         """Weight(UID): 3000
 
@@ -2501,7 +2504,7 @@ class AsyncSubAccountApi:
         *,
         network: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ManagedSubaccountDepositAddressResponse:
         """Get investor's managed sub-account deposit address
 
@@ -2541,7 +2544,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1ManagedSubaccountAssetResponse]:
         """Weight(IP): 1
 
@@ -2575,7 +2578,7 @@ class AsyncSubAccountApi:
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ManagedSubaccountAccountSnapshotResponse:
         """- The query time period must be less then 30 days
         - Support query within the last one month only
@@ -2624,7 +2627,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountMarginTransferResponse:
         """Weight(IP): 1
 
@@ -2671,7 +2674,7 @@ class AsyncSubAccountApi:
         transfers: str | None = None,
         transfer_function_account_type: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ManagedSubaccountQueryTransLogForInvestorResponse:
         """Investor can use this api to query managed sub account transfer log. This endpoint is available for investor
         of Managed Sub-Account. A Managed Sub-Account is an account type for investors who value flexibility in asset
@@ -2728,7 +2731,7 @@ class AsyncSubAccountApi:
         transfers: str | None = None,
         transfer_function_account_type: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ManagedSubaccountQueryTransLogForTradeParentResponse:
         """Trading team can use this api to query managed sub account transfer log. This endpoint is available for
         trading team of Managed Sub-Account. A Managed Sub-Account is an account type for investors who value
@@ -2784,7 +2787,7 @@ class AsyncSubAccountApi:
         page: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ManagedSubaccountQueryTransLogResponse:
         """Query Managed Sub Account Transfer Log (For Trading Team Sub Account)
 
@@ -2830,7 +2833,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ManagedSubaccountFetchFutureAssetResponse:
         """Investor can use this api to query managed sub account futures asset details
 
@@ -2862,7 +2865,7 @@ class AsyncSubAccountApi:
         page: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ManagedSubaccountInfoResponse:
         """Get investor's managed sub-account list.
 
@@ -2902,7 +2905,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ManagedSubaccountMarginAssetResponse:
         """Investor can use this api to query managed sub account margin asset details
 
@@ -2932,7 +2935,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV4SubAccountAssetsResponse:
         """Fetch sub-account assets
 
@@ -2967,7 +2970,7 @@ class AsyncSubAccountApi:
         page: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountListResponse:
         """Weight(IP): 1
 
@@ -3007,7 +3010,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountTransactionStatisticsResponse:
         """Query Sub-account Transaction statistics (For Master Account).
 
@@ -3039,7 +3042,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV3SubAccountAssetsResponse:
         """Fetch sub-account assets
 
@@ -3077,7 +3080,7 @@ class AsyncSubAccountApi:
         limit: int | None = None,
         offset: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1CapitalDepositSubHisrecResponse]:
         """Fetch sub-account deposit history
 
@@ -3129,8 +3132,8 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> SapiV1SubAccountFuturesInternalTransferResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh:
         """- Master account can transfer max 2000 times a minute
 
         Weight(IP): 1
@@ -3178,7 +3181,7 @@ class AsyncSubAccountApi:
         page: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountFuturesInternalTransferResponse:
         """Weight(IP): 1
 
@@ -3227,7 +3230,7 @@ class AsyncSubAccountApi:
         page: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1SubAccountSubTransferHistoryResponse]:
         """- fromEmail and toEmail cannot be sent at the same time.
         - Return fromEmail equal master account email by default.
@@ -3276,7 +3279,7 @@ class AsyncSubAccountApi:
         page: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountSpotSummaryResponse:
         """Get BTC valued asset summary of subaccounts.
 
@@ -3318,7 +3321,7 @@ class AsyncSubAccountApi:
         *,
         network: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1CapitalDepositSubAddressResponse:
         """Fetch sub-account deposit address
 
@@ -3362,7 +3365,7 @@ class AsyncSubAccountApi:
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1SubAccountTransferSubUserHistoryResponse]:
         """- If ``type`` is not sent, the records of type 2: transfer out will be returned by default.
         - If ``startTime`` and ``endTime`` are not sent, the recent 30-day data will be returned.
@@ -3407,7 +3410,7 @@ class AsyncSubAccountApi:
         *,
         email: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1SubAccountStatusResponse]:
         """- If no ``email`` sent, all sub-accounts' information will be returned.
 
@@ -3438,7 +3441,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountFuturesAccountSummaryResponse:
         """Weight(IP): 1
 
@@ -3469,7 +3472,7 @@ class AsyncSubAccountApi:
         page: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2SubAccountFuturesAccountSummaryResponse:
         """Weight(IP): 10
 
@@ -3506,7 +3509,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountMarginAccountSummaryResponse:
         """Weight(IP): 10
 
@@ -3538,7 +3541,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountFuturesTransferResponse:
         """Weight(IP): 1
 
@@ -3582,7 +3585,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountTransferSubToMasterResponse:
         """Weight(IP): 1
 
@@ -3615,7 +3618,7 @@ class AsyncSubAccountApi:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1SubAccountTransferSubToSubResponse:
         """Weight(IP): 1
 
@@ -3654,8 +3657,8 @@ class AsyncSubAccountApi:
         client_tran_id: str | None = None,
         symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> SapiV1SubAccountUniversalTransferResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount:
         """- You need to enable "internal transfer" option for the api key which requests this endpoint.
         - Transfer from master account by default if fromEmail is not sent.
         - Transfer to master account by default if toEmail is not sent.
@@ -3716,7 +3719,7 @@ class AsyncSubAccountApi:
         page: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1SubAccountUniversalTransferResponse]:
         """- ``fromEmail`` and ``toEmail`` cannot be sent at the same time.
         - Return ``fromEmail`` equal master account email by default.
@@ -3770,7 +3773,7 @@ class AsyncSubAccountApi:
         *,
         third_party_name: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV2SubAccountSubAccountApiIpRestrictionResponse:
         """Update IP Restriction for Sub-Account API key
 
@@ -3816,7 +3819,7 @@ class AsyncSubAccountApi:
         *,
         transfer_date: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1ManagedSubaccountWithdrawResponse:
         """Weight(IP): 1
 
@@ -5095,7 +5098,8 @@ class SubAccountApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSch
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[
-        SapiV1SubAccountFuturesInternalTransferResponse1, SubAccountFuturesAssetTransferForMasterAccountErrorBody
+        SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh,
+        SubAccountFuturesAssetTransferForMasterAccountErrorBody,
     ]:
         """- Master account can transfer max 2000 times a minute
 
@@ -5130,7 +5134,7 @@ class SubAccountApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSch
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[SapiV1SubAccountFuturesInternalTransferResponse1],
+            decoder=json_decoder[SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh],
             error_mapper=sub_account_futures_asset_transfer_for_master_account_error_mapper,
             request_options=request_options,
         )
@@ -5684,7 +5688,10 @@ class SubAccountApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSch
         symbol: str | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[SapiV1SubAccountUniversalTransferResponse1, UniversalTransferForMasterAccountErrorBody]:
+    ) -> ApiResult[
+        SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount,
+        UniversalTransferForMasterAccountErrorBody,
+    ]:
         """- You need to enable "internal transfer" option for the api key which requests this endpoint.
         - Transfer from master account by default if fromEmail is not sent.
         - Transfer to master account by default if toEmail is not sent.
@@ -5730,7 +5737,7 @@ class SubAccountApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSch
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[SapiV1SubAccountUniversalTransferResponse1],
+            decoder=json_decoder[SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount],
             error_mapper=universal_transfer_for_master_account_error_mapper,
             request_options=request_options,
         )
@@ -5905,7 +5912,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SubAccountVirtualSubAccountResponse, CreateAVirtualSubAccountForMasterAccountErrorBody]:
         """- This request will generate a virtual sub account under your master account.
         - You need to enable "trade" option for the api key which requests this endpoint.
@@ -5949,7 +5956,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         ip_address: str | None = None,
         third_party_name: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1SubAccountSubAccountApiIpRestrictionIpListResponse,
         DeleteIpListForASubAccountApiKeyForMasterAccountErrorBody,
@@ -5997,7 +6004,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1ManagedSubaccountDepositResponse, DepositAssetsIntoTheManagedSubAccountForInvestorMasterAccountErrorBody
     ]:
@@ -6040,7 +6047,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SubAccountFuturesAccountResponse, DetailOnSubAccountSFuturesAccountForMasterAccountErrorBody]:
         """Weight(IP): 10
 
@@ -6077,7 +6084,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV2SubAccountFuturesAccountResponse, DetailOnSubAccountSFuturesAccountV2ForMasterAccountErrorBody
     ]:
@@ -6117,7 +6124,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SubAccountMarginAccountResponse, DetailOnSubAccountSMarginAccountForMasterAccountErrorBody]:
         """Weight(IP): 10
 
@@ -6153,7 +6160,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SubAccountFuturesEnableResponse, EnableFuturesForSubAccountForMasterAccountErrorBody]:
         """Weight(IP): 1
 
@@ -6191,7 +6198,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SubAccountBlvtEnableResponse, EnableLeverageTokenForSubAccountForMasterAccountErrorBody]:
         """Weight(IP): 1
 
@@ -6230,7 +6237,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SubAccountMarginEnableResponse, EnableMarginForSubAccountForMasterAccountErrorBody]:
         """Weight(IP): 1
 
@@ -6267,7 +6274,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SubAccountEoptionsEnableResponse, EnableOptionsForSubAccountForMasterAccountUserDataErrorBody]:
         """Enable Options for Sub-account (For Master Account).
 
@@ -6306,7 +6313,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[SapiV1SubAccountFuturesPositionRiskResponse], FuturesPositionRiskOfSubAccountForMasterAccountErrorBody
     ]:
@@ -6345,7 +6352,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV2SubAccountFuturesPositionRiskResponse, FuturesPositionRiskOfSubAccountV2ForMasterAccountErrorBody
     ]:
@@ -6386,7 +6393,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1SubAccountSubAccountApiIpRestrictionResponse,
         GetIpRestrictionForASubAccountApiKeyForMasterAccountErrorBody,
@@ -6429,7 +6436,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         *,
         network: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1ManagedSubaccountDepositAddressResponse,
         GetManagedSubAccountDepositAddressForInvestorMasterAccountErrorBody,
@@ -6474,7 +6481,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[SapiV1ManagedSubaccountAssetResponse], ManagedSubAccountAssetDetailsForInvestorMasterAccountErrorBody
     ]:
@@ -6516,7 +6523,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1ManagedSubaccountAccountSnapshotResponse, ManagedSubAccountSnapshotForInvestorMasterAccountErrorBody
     ]:
@@ -6568,7 +6575,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SubAccountMarginTransferResponse, MarginTransferForSubAccountForMasterAccountErrorBody]:
         """Weight(IP): 1
 
@@ -6618,7 +6625,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         transfers: str | None = None,
         transfer_function_account_type: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1ManagedSubaccountQueryTransLogForInvestorResponse,
         QueryManagedSubAccountTransferLogForInvestorMasterAccountErrorBody,
@@ -6680,7 +6687,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         transfers: str | None = None,
         transfer_function_account_type: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1ManagedSubaccountQueryTransLogForTradeParentResponse,
         QueryManagedSubAccountTransferLogForTradingTeamMasterAccountErrorBody,
@@ -6741,7 +6748,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         page: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1ManagedSubaccountQueryTransLogResponse,
         QueryManagedSubAccountTransferLogForTradingTeamSubAccountUserDataErrorBody,
@@ -6792,7 +6799,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1ManagedSubaccountFetchFutureAssetResponse,
         QueryManagedSubAccountFuturesAssetDetailsForInvestorMasterAccountErrorBody,
@@ -6833,7 +6840,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         page: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1ManagedSubaccountInfoResponse, QueryManagedSubAccountListForInvestorErrorBody]:
         """Get investor's managed sub-account list.
 
@@ -6875,7 +6882,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1ManagedSubaccountMarginAssetResponse,
         QueryManagedSubAccountMarginAssetDetailsForInvestorMasterAccountErrorBody,
@@ -6914,7 +6921,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV4SubAccountAssetsResponse, QuerySubAccountAssetsForMasterAccountErrorBody]:
         """Fetch sub-account assets
 
@@ -6955,7 +6962,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         page: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SubAccountListResponse, QuerySubAccountListForMasterAccountErrorBody]:
         """Weight(IP): 1
 
@@ -6997,7 +7004,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1SubAccountTransactionStatisticsResponse, QuerySubAccountTransactionStatisticsForMasterAccountErrorBody
     ]:
@@ -7037,7 +7044,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV3SubAccountAssetsResponse, SubAccountAssetsForMasterAccountErrorBody]:
         """Fetch sub-account assets
 
@@ -7081,7 +7088,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         limit: int | None = None,
         offset: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1CapitalDepositSubHisrecResponse], SubAccountDepositHistoryForMasterAccountErrorBody]:
         """Fetch sub-account deposit history
 
@@ -7135,9 +7142,10 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
-        SapiV1SubAccountFuturesInternalTransferResponse1, SubAccountFuturesAssetTransferForMasterAccountErrorBody
+        SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh,
+        SubAccountFuturesAssetTransferForMasterAccountErrorBody,
     ]:
         """- Master account can transfer max 2000 times a minute
 
@@ -7172,7 +7180,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[SapiV1SubAccountFuturesInternalTransferResponse1],
+            decoder=async_json_decoder[SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh],
             error_mapper=sub_account_futures_asset_transfer_for_master_account_error_mapper,
             request_options=request_options,
         )
@@ -7189,7 +7197,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         page: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1SubAccountFuturesInternalTransferResponse, SubAccountFuturesAssetTransferHistoryForMasterAccountErrorBody
     ]:
@@ -7242,7 +7250,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         page: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[SapiV1SubAccountSubTransferHistoryResponse], SubAccountSpotAssetTransferHistoryForMasterAccountErrorBody
     ]:
@@ -7295,7 +7303,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         page: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SubAccountSpotSummaryResponse, SubAccountSpotAssetsSummaryForMasterAccountErrorBody]:
         """Get BTC valued asset summary of subaccounts.
 
@@ -7339,7 +7347,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         *,
         network: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1CapitalDepositSubAddressResponse, SubAccountSpotAssetsSummaryForMasterAccount2ErrorBody]:
         """Fetch sub-account deposit address
 
@@ -7385,7 +7393,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[SapiV1SubAccountTransferSubUserHistoryResponse], SubAccountTransferHistoryForSubAccountErrorBody
     ]:
@@ -7434,7 +7442,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         *,
         email: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1SubAccountStatusResponse], SubAccountSStatusOnMarginFuturesForMasterAccountErrorBody]:
         """- If no ``email`` sent, all sub-accounts' information will be returned.
 
@@ -7471,7 +7479,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1SubAccountFuturesAccountSummaryResponse, SummaryOfSubAccountSFuturesAccountForMasterAccountErrorBody
     ]:
@@ -7509,7 +7517,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         page: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV2SubAccountFuturesAccountSummaryResponse, SummaryOfSubAccountSFuturesAccountV2ForMasterAccountErrorBody
     ]:
@@ -7550,7 +7558,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1SubAccountMarginAccountSummaryResponse, SummaryOfSubAccountSMarginAccountForMasterAccountErrorBody
     ]:
@@ -7589,7 +7597,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SubAccountFuturesTransferResponse, TransferForSubAccountForMasterAccountErrorBody]:
         """Weight(IP): 1
 
@@ -7636,7 +7644,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SubAccountTransferSubToMasterResponse, TransferToMasterForSubAccountErrorBody]:
         """Weight(IP): 1
 
@@ -7677,7 +7685,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1SubAccountTransferSubToSubResponse, TransferToSubAccountOfSameMasterForSubAccountErrorBody]:
         """Weight(IP): 1
 
@@ -7725,8 +7733,11 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         client_tran_id: str | None = None,
         symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[SapiV1SubAccountUniversalTransferResponse1, UniversalTransferForMasterAccountErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[
+        SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount,
+        UniversalTransferForMasterAccountErrorBody,
+    ]:
         """- You need to enable "internal transfer" option for the api key which requests this endpoint.
         - Transfer from master account by default if fromEmail is not sent.
         - Transfer to master account by default if toEmail is not sent.
@@ -7772,7 +7783,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[SapiV1SubAccountUniversalTransferResponse1],
+            decoder=async_json_decoder[SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount],
             error_mapper=universal_transfer_for_master_account_error_mapper,
             request_options=request_options,
         )
@@ -7790,7 +7801,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         page: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1SubAccountUniversalTransferResponse], UniversalTransferHistoryForMasterAccountErrorBody]:
         """- ``fromEmail`` and ``toEmail`` cannot be sent at the same time.
         - Return ``fromEmail`` equal master account email by default.
@@ -7846,7 +7857,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         *,
         third_party_name: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV2SubAccountSubAccountApiIpRestrictionResponse,
         UpdateIpRestrictionForSubAccountApiKeyForMasterAccountErrorBody,
@@ -7898,7 +7909,7 @@ class AsyncSubAccountApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         *,
         transfer_date: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1ManagedSubaccountWithdrawResponse,
         WithdrawlAssetsFromTheManagedSubAccountForInvestorMasterAccountErrorBody,

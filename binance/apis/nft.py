@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -226,7 +227,7 @@ class AsyncNft:
         limit: int | None = None,
         page: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1NftUserGetAssetResponse:
         """Weight(UID): 3000
 
@@ -260,7 +261,7 @@ class AsyncNft:
         limit: int | None = None,
         page: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1NftHistoryDepositResponse:
         """- The max interval between startTime and endTime is 90 days.
         - If startTime and endTime are not sent, the recent 7 days' data will be returned.
@@ -307,7 +308,7 @@ class AsyncNft:
         limit: int | None = None,
         page: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1NftHistoryTransactionsResponse:
         """- The max interval between startTime and endTime is 90 days.
         - If startTime and endTime are not sent, the recent 7 days' data will be returned.
@@ -355,7 +356,7 @@ class AsyncNft:
         limit: int | None = None,
         page: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1NftHistoryWithdrawResponse:
         """- The max interval between startTime and endTime is 90 days.
         - If startTime and endTime are not sent, the recent 7 days' data will be returned.
@@ -593,7 +594,7 @@ class AsyncNftWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         limit: int | None = None,
         page: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1NftUserGetAssetResponse, GetNftAssetUserDataErrorBody]:
         """Weight(UID): 3000
 
@@ -634,7 +635,7 @@ class AsyncNftWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         limit: int | None = None,
         page: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1NftHistoryDepositResponse, GetNftDepositHistoryUserDataErrorBody]:
         """- The max interval between startTime and endTime is 90 days.
         - If startTime and endTime are not sent, the recent 7 days' data will be returned.
@@ -683,7 +684,7 @@ class AsyncNftWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         limit: int | None = None,
         page: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1NftHistoryTransactionsResponse, GetNftTransactionHistoryUserDataErrorBody]:
         """- The max interval between startTime and endTime is 90 days.
         - If startTime and endTime are not sent, the recent 7 days' data will be returned.
@@ -733,7 +734,7 @@ class AsyncNftWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         limit: int | None = None,
         page: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1NftHistoryWithdrawResponse, GetNftWithdrawHistoryUserDataErrorBody]:
         """- The max interval between startTime and endTime is 90 days.
         - If startTime and endTime are not sent, the recent 7 days' data will be returned.

@@ -4,8 +4,11 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .order1 import Order1, Order1Dict
-from .order_report5 import OrderReport5, OrderReport5Dict
+from .order_report_sapi_v1_margin_order_oco_response import (
+    OrderReportSapiV1MarginOrderOcoResponse,
+    OrderReportSapiV1MarginOrderOcoResponseDict,
+)
+from .order_without_orig_client_order_id import OrderWithoutOrigClientOrderId, OrderWithoutOrigClientOrderIdDict
 
 
 class SapiV1MarginOrderOcoResponse(SdkBaseModel):
@@ -23,8 +26,8 @@ class SapiV1MarginOrderOcoResponse(SdkBaseModel):
     """will not return if no margin trade happens"""
 
     is_isolated: bool = Field(alias="isIsolated")
-    orders: list[Order1]
-    order_reports: list[OrderReport5] = Field(alias="orderReports")
+    orders: list[OrderWithoutOrigClientOrderId]
+    order_reports: list[OrderReportSapiV1MarginOrderOcoResponse] = Field(alias="orderReports")
 
 
 class SapiV1MarginOrderOcoResponseDict(TypedDict):
@@ -38,5 +41,5 @@ class SapiV1MarginOrderOcoResponseDict(TypedDict):
     margin_buy_borrow_amount: str
     margin_buy_borrow_asset: str
     is_isolated: bool
-    orders: list[Order1Dict]
-    order_reports: list[OrderReport5Dict]
+    orders: list[OrderWithoutOrigClientOrderIdDict]
+    order_reports: list[OrderReportSapiV1MarginOrderOcoResponseDict]

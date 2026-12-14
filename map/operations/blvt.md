@@ -4,12 +4,13 @@
 
 Accessor: `client.blvt` · Source: `binance/apis/blvt.py` · 6 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.blvt.blvt_info_market_data
 
 - **Route**: `GET /sapi/v1/blvt/tokenInfo`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def blvt_info_market_data(*, token_name: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `token_name` — query `tokenName`
 - **Returns (parsed)**: `list[SapiV1BlvtTokenInfoResponse]`
@@ -27,6 +28,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/blvt/userLimit`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def blvt_user_limit_info_user_data(timestamp: int, signature: str, *, token_name: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `token_name` — query `tokenName` · `recv_window` — query `recvWindow`
@@ -45,6 +47,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/blvt/subscribe/record`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_subscription_record_user_data(timestamp: int, signature: str, *, token_name: str | None = None, id_: int | None = None, start_time: int | None = None, end_time: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `token_name` — query `tokenName` · `id_` — query `id` · `start_time` — query `startTime` · `end_time` — query `endTime` · `limit` — query · `recv_window` — query `recvWindow`
@@ -63,6 +66,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/blvt/redeem`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def redeem_blvt_user_data(token_name: str, amount: float, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `token_name`, `amount`, `timestamp`, `signature`
 - **Params**: `token_name` — query `tokenName` · `amount` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -81,6 +85,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/blvt/redeem/record`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def redemption_record_user_data(timestamp: int, signature: str, *, token_name: str | None = None, id_: int | None = None, start_time: int | None = None, end_time: int | None = None, limit: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `token_name` — query `tokenName` · `id_` — query `id` · `start_time` — query `startTime` · `end_time` — query `endTime` · `limit` — query · `recv_window` — query `recvWindow`
@@ -99,6 +104,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/blvt/subscribe`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def subscribe_blvt_user_data(token_name: str, cost: float, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `token_name`, `cost`, `timestamp`, `signature`
 - **Params**: `token_name` — query `tokenName` · `cost` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`

@@ -4,8 +4,11 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .order1 import Order1, Order1Dict
-from .order_report6 import OrderReport6, OrderReport6Dict
+from .order_report_without_orig_client_order_id import (
+    OrderReportWithoutOrigClientOrderId,
+    OrderReportWithoutOrigClientOrderIdDict,
+)
+from .order_without_orig_client_order_id import OrderWithoutOrigClientOrderId, OrderWithoutOrigClientOrderIdDict
 
 
 class SapiV1MarginOrderOtocoResponse(SdkBaseModel):
@@ -17,8 +20,8 @@ class SapiV1MarginOrderOtocoResponse(SdkBaseModel):
     transaction_time: int = Field(alias="transactionTime")
     symbol: str
     is_isolated: bool = Field(alias="isIsolated")
-    orders: list[Order1]
-    order_reports: list[OrderReport6] = Field(alias="orderReports")
+    orders: list[OrderWithoutOrigClientOrderId]
+    order_reports: list[OrderReportWithoutOrigClientOrderId] = Field(alias="orderReports")
 
 
 class SapiV1MarginOrderOtocoResponseDict(TypedDict):
@@ -30,5 +33,5 @@ class SapiV1MarginOrderOtocoResponseDict(TypedDict):
     transaction_time: int
     symbol: str
     is_isolated: bool
-    orders: list[Order1Dict]
-    order_reports: list[OrderReport6Dict]
+    orders: list[OrderWithoutOrigClientOrderIdDict]
+    order_reports: list[OrderReportWithoutOrigClientOrderIdDict]

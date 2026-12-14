@@ -3,14 +3,17 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .row48 import Row48, Row48Dict
+from .row_sapi_v1_simple_earn_flexible_history_rate_history_response import (
+    RowSapiV1SimpleEarnFlexibleHistoryRateHistoryResponse,
+    RowSapiV1SimpleEarnFlexibleHistoryRateHistoryResponseDict,
+)
 
 
 class SapiV1SimpleEarnFlexibleHistoryRateHistoryResponse(SdkBaseModel):
-    rows: list[Row48]
+    rows: list[RowSapiV1SimpleEarnFlexibleHistoryRateHistoryResponse]
     total: int
 
 
 class SapiV1SimpleEarnFlexibleHistoryRateHistoryResponseDict(TypedDict):
-    rows: list[Row48Dict]
+    rows: list[RowSapiV1SimpleEarnFlexibleHistoryRateHistoryResponseDict]
     total: int

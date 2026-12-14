@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -81,7 +82,9 @@ from ..models.sapi_v1_portfolio_repay_futures_negative_balance_response import (
     SapiV1PortfolioRepayFuturesNegativeBalanceResponse,
 )
 from ..models.sapi_v1_portfolio_repay_futures_switch_response import SapiV1PortfolioRepayFuturesSwitchResponse
-from ..models.sapi_v1_portfolio_repay_futures_switch_response1 import SapiV1PortfolioRepayFuturesSwitchResponse1
+from ..models.sapi_v1_portfolio_repay_futures_switch_response_get_auto_repay_futures_status_user_data import (
+    SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData,
+)
 from ..models.sapi_v1_portfolio_repay_response import SapiV1PortfolioRepayResponse
 from ..models.sapi_v2_portfolio_collateral_rate_response import SapiV2PortfolioCollateralRateResponse
 from ..server.server import Server
@@ -226,7 +229,7 @@ class PortfolioMargin:
         *,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> SapiV1PortfolioRepayFuturesSwitchResponse1:
+    ) -> SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData:
         """Query Auto-repay-futures Status
 
         Weight(IP): 30
@@ -526,7 +529,7 @@ class AsyncPortfolioMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1PortfolioBnbTransferResponse:
         """BNB transfer can be between Margin Account and USDM Account
 
@@ -559,7 +562,7 @@ class AsyncPortfolioMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1PortfolioRepayFuturesSwitchResponse:
         """Change Auto-repay-futures Status
 
@@ -590,7 +593,7 @@ class AsyncPortfolioMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1PortfolioAutoCollectionResponse:
         """Transfers all assets from Futures Account to Margin account
 
@@ -621,7 +624,7 @@ class AsyncPortfolioMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1PortfolioAssetCollectionResponse:
         """Transfers specific asset from Futures Account to Margin account
 
@@ -652,8 +655,8 @@ class AsyncPortfolioMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> SapiV1PortfolioRepayFuturesSwitchResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData:
         """Query Auto-repay-futures Status
 
         Weight(IP): 30
@@ -677,7 +680,7 @@ class AsyncPortfolioMargin:
         )
 
     async def get_portfolio_margin_asset_leverage_user_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[SapiV1PortfolioMarginAssetLeverageResponse]:
         """Weight(IP): 50
 
@@ -700,7 +703,7 @@ class AsyncPortfolioMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1PortfolioAccountResponse:
         """Get the account info
 
@@ -730,7 +733,7 @@ class AsyncPortfolioMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1PortfolioPmLoanResponse:
         """Query Portfolio Margin Bankruptcy Loan Amount.
 
@@ -761,7 +764,7 @@ class AsyncPortfolioMargin:
         *,
         from_: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1PortfolioRepayResponse:
         """Repay Portfolio Margin Bankruptcy Loan.
 
@@ -787,7 +790,7 @@ class AsyncPortfolioMargin:
         )
 
     async def portfolio_margin_collateral_rate_market_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[SapiV1PortfolioCollateralRateResponse]:
         """Portfolio Margin Collateral Rate.
 
@@ -812,7 +815,7 @@ class AsyncPortfolioMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV2PortfolioCollateralRateResponse]:
         """Portfolio Margin PRO Tiered Collateral Rate
 
@@ -846,7 +849,7 @@ class AsyncPortfolioMargin:
         end_time: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1PortfolioInterestHistoryResponse]:
         """Query interest history of negative balance for portfolio margin.
 
@@ -882,7 +885,7 @@ class AsyncPortfolioMargin:
         )
 
     async def query_portfolio_margin_asset_index_price_market_data(
-        self, *, asset: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, asset: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[SapiV1PortfolioAssetIndexPriceResponse]:
         """Query Portfolio Margin Asset Index Price
 
@@ -912,7 +915,7 @@ class AsyncPortfolioMargin:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1PortfolioRepayFuturesNegativeBalanceResponse:
         """Repay futures Negative Balance
 
@@ -1105,7 +1108,10 @@ class PortfolioMarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
         *,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[SapiV1PortfolioRepayFuturesSwitchResponse1, GetAutoRepayFuturesStatusUserDataErrorBody]:
+    ) -> ApiResult[
+        SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData,
+        GetAutoRepayFuturesStatusUserDataErrorBody,
+    ]:
         """Query Auto-repay-futures Status
 
         Weight(IP): 30
@@ -1128,7 +1134,7 @@ class PortfolioMarginWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
                 param[int | None]("recvWindow", recv_window),
             ],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[SapiV1PortfolioRepayFuturesSwitchResponse1],
+            decoder=json_decoder[SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData],
             error_mapper=get_auto_repay_futures_status_user_data_error_mapper,
             request_options=request_options,
         )
@@ -1444,7 +1450,7 @@ class AsyncPortfolioMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1PortfolioBnbTransferResponse, BnbTransferUserDataErrorBody]:
         """BNB transfer can be between Margin Account and USDM Account
 
@@ -1485,7 +1491,7 @@ class AsyncPortfolioMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1PortfolioRepayFuturesSwitchResponse, ChangeAutoRepayFuturesStatusUserDataErrorBody]:
         """Change Auto-repay-futures Status
 
@@ -1523,7 +1529,7 @@ class AsyncPortfolioMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1PortfolioAutoCollectionResponse, FundAutoCollectionUserDataErrorBody]:
         """Transfers all assets from Futures Account to Margin account
 
@@ -1560,7 +1566,7 @@ class AsyncPortfolioMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1PortfolioAssetCollectionResponse, FundCollectionByAssetUserDataErrorBody]:
         """Transfers specific asset from Futures Account to Margin account
 
@@ -1598,8 +1604,11 @@ class AsyncPortfolioMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[SapiV1PortfolioRepayFuturesSwitchResponse1, GetAutoRepayFuturesStatusUserDataErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[
+        SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData,
+        GetAutoRepayFuturesStatusUserDataErrorBody,
+    ]:
         """Query Auto-repay-futures Status
 
         Weight(IP): 30
@@ -1622,13 +1631,13 @@ class AsyncPortfolioMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
                 param[int | None]("recvWindow", recv_window),
             ],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[SapiV1PortfolioRepayFuturesSwitchResponse1],
+            decoder=async_json_decoder[SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData],
             error_mapper=get_auto_repay_futures_status_user_data_error_mapper,
             request_options=request_options,
         )
 
     async def get_portfolio_margin_asset_leverage_user_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[SapiV1PortfolioMarginAssetLeverageResponse], GetPortfolioMarginAssetLeverageUserDataErrorBody]:
         """Weight(IP): 50
 
@@ -1652,7 +1661,7 @@ class AsyncPortfolioMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1PortfolioAccountResponse, PortfolioMarginAccountUserDataErrorBody]:
         """Get the account info
 
@@ -1687,7 +1696,7 @@ class AsyncPortfolioMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1PortfolioPmLoanResponse, PortfolioMarginBankruptcyLoanAmountUserDataErrorBody]:
         """Query Portfolio Margin Bankruptcy Loan Amount.
 
@@ -1723,7 +1732,7 @@ class AsyncPortfolioMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         *,
         from_: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1PortfolioRepayResponse, PortfolioMarginBankruptcyLoanRepayUserDataErrorBody]:
         """Repay Portfolio Margin Bankruptcy Loan.
 
@@ -1756,7 +1765,7 @@ class AsyncPortfolioMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         )
 
     async def portfolio_margin_collateral_rate_market_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[SapiV1PortfolioCollateralRateResponse], PortfolioMarginCollateralRateMarketDataErrorBody]:
         """Portfolio Margin Collateral Rate.
 
@@ -1783,7 +1792,7 @@ class AsyncPortfolioMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[SapiV2PortfolioCollateralRateResponse], PortfolioMarginProTieredCollateralRateUserDataErrorBody
     ]:
@@ -1824,7 +1833,7 @@ class AsyncPortfolioMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         end_time: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[SapiV1PortfolioInterestHistoryResponse],
         QueryClassicPortfolioMarginNegativeBalanceInterestHistoryUserDataErrorBody,
@@ -1865,7 +1874,7 @@ class AsyncPortfolioMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         )
 
     async def query_portfolio_margin_asset_index_price_market_data(
-        self, *, asset: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, asset: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[
         list[SapiV1PortfolioAssetIndexPriceResponse], QueryPortfolioMarginAssetIndexPriceMarketDataErrorBody
     ]:
@@ -1898,7 +1907,7 @@ class AsyncPortfolioMarginWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1PortfolioRepayFuturesNegativeBalanceResponse, RepayFuturesNegativeBalanceUserDataErrorBody]:
         """Repay futures Negative Balance
 

@@ -1,6 +1,9 @@
 from .above_time_in_force import AboveTimeInForce, AboveTimeInForceOrStr
 from .account_type import AccountType, AccountTypeOrStr
-from .account_type3 import AccountType3, AccountType3OrStr
+from .account_type_query_convert_transfer_user_data import (
+    AccountTypeQueryConvertTransferUserData,
+    AccountTypeQueryConvertTransferUserDataOrStr,
+)
 from .auto_compound_plan import AutoCompoundPlan, AutoCompoundPlanOrStr
 from .below_time_in_force import BelowTimeInForce, BelowTimeInForceOrStr
 from .cancel_restrictions import CancelRestrictions, CancelRestrictionsOrStr
@@ -8,7 +11,7 @@ from .data_type import DataType, DataTypeOrStr
 from .direction import Direction, DirectionOrStr
 from .expired_type import ExpiredType, ExpiredTypeOrStr
 from .from_account_type import FromAccountType, FromAccountTypeOrStr
-from .interest_bnbburn import InterestBnbburn, InterestBnbburnOrStr
+from .interest_bnb_burn import InterestBnbBurn, InterestBnbBurnOrStr
 from .interval import Interval, IntervalOrStr
 from .is_flexible_rate import IsFlexibleRate, IsFlexibleRateOrStr
 from .is_freeze import IsFreeze, IsFreezeOrStr
@@ -24,19 +27,25 @@ from .pending_side import PendingSide, PendingSideOrStr
 from .pending_time_in_force import PendingTimeInForce, PendingTimeInForceOrStr
 from .pending_type import PendingType, PendingTypeOrStr
 from .plan_type import PlanType, PlanTypeOrStr
-from .plan_type1 import PlanType1, PlanType1OrStr
+from .plan_type_query_subscription_transaction_history import (
+    PlanTypeQuerySubscriptionTransactionHistory,
+    PlanTypeQuerySubscriptionTransactionHistoryOrStr,
+)
 from .position_side import PositionSide, PositionSideOrStr
 from .redeem_to import RedeemTo, RedeemToOrStr
 from .self_trade_prevention_mode import SelfTradePreventionMode, SelfTradePreventionModeOrStr
 from .side import Side, SideOrStr
 from .side_effect_type import SideEffectType, SideEffectTypeOrStr
-from .side_effect_type1 import SideEffectType1, SideEffectType1OrStr
+from .side_effect_type_without_autorepay import SideEffectTypeWithoutAutorepay, SideEffectTypeWithoutAutorepayOrStr
 from .sort_by import SortBy, SortByOrStr
 from .source_type import SourceType, SourceTypeOrStr
-from .spot_bnbburn import SpotBnbburn, SpotBnbburnOrStr
+from .spot_bnb_burn import SpotBnbBurn, SpotBnbBurnOrStr
 from .status import Status, StatusOrStr
-from .status1 import Status1, Status1OrStr
-from .status2 import Status2, Status2OrStr
+from .status_change_plan_status import StatusChangePlanStatus, StatusChangePlanStatusOrStr
+from .status_get_dual_investment_positions_user_data import (
+    StatusGetDualInvestmentPositionsUserData,
+    StatusGetDualInvestmentPositionsUserDataOrStr,
+)
 from .stop_limit_time_in_force import StopLimitTimeInForce, StopLimitTimeInForceOrStr
 from .subscription_cycle import SubscriptionCycle, SubscriptionCycleOrStr
 from .subscription_start_weekday import SubscriptionStartWeekday, SubscriptionStartWeekdayOrStr
@@ -47,14 +56,29 @@ from .transfer_function_account_type import TransferFunctionAccountType, Transfe
 from .transfer_side import TransferSide, TransferSideOrStr
 from .transfers import Transfers, TransfersOrStr
 from .type import Type, TypeOrStr
-from .type1 import Type1, Type1OrStr
-from .type2 import Type2, Type2OrStr
-from .type3 import Type3, Type3OrStr
-from .type4 import Type4, Type4OrStr
-from .type6 import Type6, Type6OrStr
-from .type7 import Type7, Type7OrStr
-from .type8 import Type8, Type8OrStr
-from .type9 import Type9, Type9OrStr
+from .type_daily_account_snapshot_user_data import (
+    TypeDailyAccountSnapshotUserData,
+    TypeDailyAccountSnapshotUserDataOrStr,
+)
+from .type_get_cross_margin_transfer_history_user_data import (
+    TypeGetCrossMarginTransferHistoryUserData,
+    TypeGetCrossMarginTransferHistoryUserDataOrStr,
+)
+from .type_get_cross_or_isolated_margin_capital_flow_user_data import (
+    TypeGetCrossOrIsolatedMarginCapitalFlowUserData,
+    TypeGetCrossOrIsolatedMarginCapitalFlowUserDataOrStr,
+)
+from .type_get_crypto_loans_income_history_user_data import (
+    TypeGetCryptoLoansIncomeHistoryUserData,
+    TypeGetCryptoLoansIncomeHistoryUserDataOrStr,
+)
+from .type_get_fixed_activity_project_list_user_data import (
+    TypeGetFixedActivityProjectListUserData,
+    TypeGetFixedActivityProjectListUserDataOrStr,
+)
+from .type_limit import TypeLimit, TypeLimitOrStr
+from .type_mainc2_c import TypeMainc2C, TypeMainc2COrStr
+from .type_margin import TypeMargin, TypeMarginOrStr
 from .urgency import Urgency, UrgencyOrStr
 from .wallet_type import WalletType, WalletTypeOrStr
 from .working_side import WorkingSide, WorkingSideOrStr
@@ -65,9 +89,9 @@ __all__ = [
     "AboveTimeInForce",
     "AboveTimeInForceOrStr",
     "AccountType",
-    "AccountType3",
-    "AccountType3OrStr",
     "AccountTypeOrStr",
+    "AccountTypeQueryConvertTransferUserData",
+    "AccountTypeQueryConvertTransferUserDataOrStr",
     "AutoCompoundPlan",
     "AutoCompoundPlanOrStr",
     "BelowTimeInForce",
@@ -82,8 +106,8 @@ __all__ = [
     "ExpiredTypeOrStr",
     "FromAccountType",
     "FromAccountTypeOrStr",
-    "InterestBnbburn",
-    "InterestBnbburnOrStr",
+    "InterestBnbBurn",
+    "InterestBnbBurnOrStr",
     "Interval",
     "IntervalOrStr",
     "IsFlexibleRate",
@@ -113,9 +137,9 @@ __all__ = [
     "PendingType",
     "PendingTypeOrStr",
     "PlanType",
-    "PlanType1",
-    "PlanType1OrStr",
     "PlanTypeOrStr",
+    "PlanTypeQuerySubscriptionTransactionHistory",
+    "PlanTypeQuerySubscriptionTransactionHistoryOrStr",
     "PositionSide",
     "PositionSideOrStr",
     "RedeemTo",
@@ -124,21 +148,21 @@ __all__ = [
     "SelfTradePreventionModeOrStr",
     "Side",
     "SideEffectType",
-    "SideEffectType1",
-    "SideEffectType1OrStr",
     "SideEffectTypeOrStr",
+    "SideEffectTypeWithoutAutorepay",
+    "SideEffectTypeWithoutAutorepayOrStr",
     "SideOrStr",
     "SortBy",
     "SortByOrStr",
     "SourceType",
     "SourceTypeOrStr",
-    "SpotBnbburn",
-    "SpotBnbburnOrStr",
+    "SpotBnbBurn",
+    "SpotBnbBurnOrStr",
     "Status",
-    "Status1",
-    "Status1OrStr",
-    "Status2",
-    "Status2OrStr",
+    "StatusChangePlanStatus",
+    "StatusChangePlanStatusOrStr",
+    "StatusGetDualInvestmentPositionsUserData",
+    "StatusGetDualInvestmentPositionsUserDataOrStr",
     "StatusOrStr",
     "StopLimitTimeInForce",
     "StopLimitTimeInForceOrStr",
@@ -159,22 +183,22 @@ __all__ = [
     "Transfers",
     "TransfersOrStr",
     "Type",
-    "Type1",
-    "Type1OrStr",
-    "Type2",
-    "Type2OrStr",
-    "Type3",
-    "Type3OrStr",
-    "Type4",
-    "Type4OrStr",
-    "Type6",
-    "Type6OrStr",
-    "Type7",
-    "Type7OrStr",
-    "Type8",
-    "Type8OrStr",
-    "Type9",
-    "Type9OrStr",
+    "TypeDailyAccountSnapshotUserData",
+    "TypeDailyAccountSnapshotUserDataOrStr",
+    "TypeGetCrossMarginTransferHistoryUserData",
+    "TypeGetCrossMarginTransferHistoryUserDataOrStr",
+    "TypeGetCrossOrIsolatedMarginCapitalFlowUserData",
+    "TypeGetCrossOrIsolatedMarginCapitalFlowUserDataOrStr",
+    "TypeGetCryptoLoansIncomeHistoryUserData",
+    "TypeGetCryptoLoansIncomeHistoryUserDataOrStr",
+    "TypeGetFixedActivityProjectListUserData",
+    "TypeGetFixedActivityProjectListUserDataOrStr",
+    "TypeLimit",
+    "TypeLimitOrStr",
+    "TypeMainc2C",
+    "TypeMainc2COrStr",
+    "TypeMargin",
+    "TypeMarginOrStr",
     "TypeOrStr",
     "Urgency",
     "UrgencyOrStr",

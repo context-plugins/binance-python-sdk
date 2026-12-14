@@ -3,14 +3,17 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .row14 import Row14, Row14Dict
+from .row_sapi_v1_loan_vip_collateral_account_response import (
+    RowSapiV1LoanVipCollateralAccountResponse,
+    RowSapiV1LoanVipCollateralAccountResponseDict,
+)
 
 
 class SapiV1LoanVipCollateralAccountResponse(SdkBaseModel):
-    rows: list[Row14]
+    rows: list[RowSapiV1LoanVipCollateralAccountResponse]
     total: int
 
 
 class SapiV1LoanVipCollateralAccountResponseDict(TypedDict):
-    rows: list[Row14Dict]
+    rows: list[RowSapiV1LoanVipCollateralAccountResponseDict]
     total: int

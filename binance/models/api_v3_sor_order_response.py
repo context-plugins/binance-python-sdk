@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .fill2 import Fill2, Fill2Dict
+from .fill_api_v3_sor_order_response import FillApiV3SorOrderResponse, FillApiV3SorOrderResponseDict
 
 
 class ApiV3SorOrderResponse(SdkBaseModel):
@@ -22,7 +22,7 @@ class ApiV3SorOrderResponse(SdkBaseModel):
     type_: str = Field(alias="type")
     side: str
     working_time: int = Field(alias="workingTime")
-    fills: list[Fill2]
+    fills: list[FillApiV3SorOrderResponse]
     working_floor: str = Field(alias="workingFloor")
     self_trade_prevention_mode: str = Field(alias="selfTradePreventionMode")
     used_sor: bool = Field(alias="usedSor")
@@ -43,7 +43,7 @@ class ApiV3SorOrderResponseDict(TypedDict):
     type_: str
     side: str
     working_time: int
-    fills: list[Fill2Dict]
+    fills: list[FillApiV3SorOrderResponseDict]
     working_floor: str
     self_trade_prevention_mode: str
     used_sor: bool

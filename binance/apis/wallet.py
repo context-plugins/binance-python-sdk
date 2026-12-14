@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -129,10 +130,10 @@ from ..errors.withdraw_history_supporting_network_user_data_error import (
 )
 from ..errors.withdraw_user_data_error import WithdrawUserDataErrorBody, withdraw_user_data_error_mapper
 from ..models.enums.account_type import AccountTypeOrStr
-from ..models.enums.account_type3 import AccountType3OrStr
+from ..models.enums.account_type_query_convert_transfer_user_data import AccountTypeQueryConvertTransferUserDataOrStr
 from ..models.enums.need_btc_valuation import NeedBtcValuationOrStr
-from ..models.enums.type6 import Type6OrStr
-from ..models.enums.type7 import Type7OrStr
+from ..models.enums.type_daily_account_snapshot_user_data import TypeDailyAccountSnapshotUserDataOrStr
+from ..models.enums.type_mainc2_c import TypeMainc2COrStr
 from ..models.sapi_v1_account_api_restrictions_response import SapiV1AccountApiRestrictionsResponse
 from ..models.sapi_v1_account_api_trading_status_response import SapiV1AccountApiTradingStatusResponse
 from ..models.sapi_v1_account_info_response import SapiV1AccountInfoResponse
@@ -151,7 +152,9 @@ from ..models.sapi_v1_asset_ledger_transfer_cloud_mining_query_by_page_response 
 )
 from ..models.sapi_v1_asset_trade_fee_response import SapiV1AssetTradeFeeResponse
 from ..models.sapi_v1_asset_transfer_response import SapiV1AssetTransferResponse
-from ..models.sapi_v1_asset_transfer_response1 import SapiV1AssetTransferResponse1
+from ..models.sapi_v1_asset_transfer_response_user_universal_transfer_user_data import (
+    SapiV1AssetTransferResponseUserUniversalTransferUserData,
+)
 from ..models.sapi_v1_asset_wallet_balance_response import SapiV1AssetWalletBalanceResponse
 from ..models.sapi_v1_capital_config_getall_response import SapiV1CapitalConfigGetallResponse
 from ..models.sapi_v1_capital_contract_convertible_coins_response import SapiV1CapitalContractConvertibleCoinsResponse
@@ -420,7 +423,7 @@ class Wallet:
 
     def daily_account_snapshot_user_data(
         self,
-        type_: Type6OrStr,
+        type_: TypeDailyAccountSnapshotUserDataOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -565,7 +568,7 @@ class Wallet:
         *,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """- This request will disable fastwithdraw switch under your account.
         - You need to enable "trade" option for the api key which requests this endpoint.
 
@@ -675,7 +678,7 @@ class Wallet:
         *,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """- This request will enable fastwithdraw switch under your account. You need to enable "trade" option for the
             api key which requests this endpoint.
         - When Fast Withdraw Switch is on, transferring funds to a Binance account will be done instantly. There is no
@@ -993,7 +996,7 @@ class Wallet:
         *,
         tran_id: int | None = None,
         asset: str | None = None,
-        account_type: AccountType3OrStr | None = None,
+        account_type: AccountTypeQueryConvertTransferUserDataOrStr | None = None,
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
@@ -1093,7 +1096,7 @@ class Wallet:
 
     def query_user_universal_transfer_history_user_data(
         self,
-        type_: Type7OrStr,
+        type_: TypeMainc2COrStr,
         timestamp: int,
         signature: str,
         *,
@@ -1200,7 +1203,7 @@ class Wallet:
 
     def switch_on_off_busd_and_stable_coins_conversion_user_data_user_data(
         self, coin: str, enable: bool, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """User can use it to turn on or turn off the BUSD auto-conversion from/to a specific stable coin.
 
         Weight(UID): 600'
@@ -1313,7 +1316,7 @@ class Wallet:
 
     def user_universal_transfer_user_data(
         self,
-        type_: Type7OrStr,
+        type_: TypeMainc2COrStr,
         asset: str,
         amount: float,
         timestamp: int,
@@ -1323,7 +1326,7 @@ class Wallet:
         to_symbol: str | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> SapiV1AssetTransferResponse1:
+    ) -> SapiV1AssetTransferResponseUserUniversalTransferUserData:
         """You need to enable ``Permits Universal Transfer`` option for the api key which requests this endpoint.
 
         - ``fromSymbol`` must be sent when type are ISOLATEDMARGIN_MARGIN and ISOLATEDMARGIN_ISOLATEDMARGIN
@@ -1543,7 +1546,7 @@ class AsyncWallet:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AccountApiTradingStatusResponse:
         """Fetch account API trading status with details.
 
@@ -1573,7 +1576,7 @@ class AsyncWallet:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AccountStatusResponse:
         """Fetch account status detail.
 
@@ -1603,7 +1606,7 @@ class AsyncWallet:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AccountInfoResponse:
         """Fetch account info detail.
 
@@ -1633,7 +1636,7 @@ class AsyncWallet:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1CapitalConfigGetallResponse]:
         """Get information of coins (available for deposit and withdraw) for user.
 
@@ -1664,7 +1667,7 @@ class AsyncWallet:
         *,
         asset: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AssetAssetDetailResponse:
         """Fetch details of assets supported on Binance.
 
@@ -1701,7 +1704,7 @@ class AsyncWallet:
         end_time: int | None = None,
         limit: int | None = 20,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AssetAssetDividendResponse:
         """Query asset Dividend Record
 
@@ -1746,7 +1749,7 @@ class AsyncWallet:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AssetConvertTransferResponse:
         """Convert transfer, convert between BUSD and stablecoins. If the clientId has been used before, will not do the
         convert transfer, the original transfer will be returned.
@@ -1784,7 +1787,7 @@ class AsyncWallet:
 
     async def daily_account_snapshot_user_data(
         self,
-        type_: Type6OrStr,
+        type_: TypeDailyAccountSnapshotUserDataOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -1792,7 +1795,7 @@ class AsyncWallet:
         end_time: int | None = None,
         limit: int | None = 7,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AccountSnapshotResponse:
         """- The query time period must be less than 30 days
         - Support query within the last one month only
@@ -1837,7 +1840,7 @@ class AsyncWallet:
         *,
         network: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1CapitalDepositAddressResponse:
         """Fetch deposit address with network.
 
@@ -1879,7 +1882,7 @@ class AsyncWallet:
         offset: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1CapitalDepositHisrecResponse]:
         """Fetch deposit history.
 
@@ -1928,8 +1931,8 @@ class AsyncWallet:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> dict[str, Any]:
         """- This request will disable fastwithdraw switch under your account.
         - You need to enable "trade" option for the api key which requests this endpoint.
 
@@ -1961,7 +1964,7 @@ class AsyncWallet:
         *,
         account_type: AccountTypeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AssetDustResponse:
         """Convert dust assets to BNB.
 
@@ -2001,7 +2004,7 @@ class AsyncWallet:
         start_time: int | None = None,
         end_time: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AssetDribbletResponse:
         """Weight(IP): 1
 
@@ -2038,8 +2041,8 @@ class AsyncWallet:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> dict[str, Any]:
         """- This request will enable fastwithdraw switch under your account. You need to enable "trade" option for the
             api key which requests this endpoint.
         - When Fast Withdraw Switch is on, transferring funds to a Binance account will be done instantly. There is no
@@ -2073,7 +2076,7 @@ class AsyncWallet:
         *,
         network: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1CapitalDepositAddressListResponse]:
         """Fetch deposit address list with network.
 
@@ -2100,7 +2103,7 @@ class AsyncWallet:
         )
 
     async def fetch_withdraw_address_list_user_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[SapiV1CapitalWithdrawAddressListResponse]:
         """Fetch withdraw address list
 
@@ -2127,7 +2130,7 @@ class AsyncWallet:
         asset: str | None = None,
         need_btc_valuation: NeedBtcValuationOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1AssetGetFundingAssetResponse]:
         """- Currently supports querying the following business assets：Binance Pay, Binance Card, Binance Gift Card,
             Stock Token
@@ -2165,7 +2168,7 @@ class AsyncWallet:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AccountApiRestrictionsResponse:
         """Weight(IP): 1
 
@@ -2194,7 +2197,7 @@ class AsyncWallet:
         *,
         account_type: AccountTypeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AssetDustBtcResponse:
         """Weight(IP): 1
 
@@ -2234,7 +2237,7 @@ class AsyncWallet:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AssetLedgerTransferCloudMiningQueryByPageResponse:
         """The query of Cloud-Mining payment and refund history
 
@@ -2281,7 +2284,7 @@ class AsyncWallet:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1SpotDelistScheduleResponse]:
         """Get symbols delist schedule for spot
 
@@ -2315,7 +2318,7 @@ class AsyncWallet:
         sub_account_id: int | None = None,
         sub_user_id: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1CapitalDepositCreditApplyResponse:
         """Apply deposit credit for expired address (One click arrival)
 
@@ -2359,11 +2362,11 @@ class AsyncWallet:
         *,
         tran_id: int | None = None,
         asset: str | None = None,
-        account_type: AccountType3OrStr | None = None,
+        account_type: AccountTypeQueryConvertTransferUserDataOrStr | None = None,
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AssetConvertTransferQueryByPageResponse:
         """Weight(UID): 5
 
@@ -2416,7 +2419,7 @@ class AsyncWallet:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AssetCustodyTransferHistoryResponse:
         """Query User Delegation History
 
@@ -2459,7 +2462,7 @@ class AsyncWallet:
 
     async def query_user_universal_transfer_history_user_data(
         self,
-        type_: Type7OrStr,
+        type_: TypeMainc2COrStr,
         timestamp: int,
         signature: str,
         *,
@@ -2470,7 +2473,7 @@ class AsyncWallet:
         from_symbol: str | None = None,
         to_symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AssetTransferResponse:
         """- ``fromSymbol`` must be sent when type are ISOLATEDMARGIN_MARGIN and ISOLATEDMARGIN_ISOLATEDMARGIN
         - ``toSymbol`` must be sent when type are MARGIN_ISOLATEDMARGIN and ISOLATEDMARGIN_ISOLATEDMARGIN
@@ -2520,7 +2523,7 @@ class AsyncWallet:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1AssetWalletBalanceResponse]:
         """Query User Wallet Balance
 
@@ -2545,7 +2548,7 @@ class AsyncWallet:
         )
 
     async def query_auto_converting_stable_coins_user_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SapiV1CapitalContractConvertibleCoinsResponse:
         """Get a user's auto-conversion settings in deposit/withdrawal
 
@@ -2565,8 +2568,8 @@ class AsyncWallet:
         )
 
     async def switch_on_off_busd_and_stable_coins_conversion_user_data_user_data(
-        self, coin: str, enable: bool, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+        self, coin: str, enable: bool, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """User can use it to turn on or turn off the BUSD auto-conversion from/to a specific stable coin.
 
         Weight(UID): 600'
@@ -2589,7 +2592,7 @@ class AsyncWallet:
         )
 
     async def system_status_system(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SapiV1SystemStatusResponse:
         """Fetch system status.
 
@@ -2613,7 +2616,7 @@ class AsyncWallet:
         *,
         symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1AssetTradeFeeResponse]:
         """Fetch trade fee
 
@@ -2646,7 +2649,7 @@ class AsyncWallet:
         asset: str | None = None,
         need_btc_valuation: NeedBtcValuationOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV3AssetGetUserAssetResponse]:
         """Get user assets, just for positive data.
 
@@ -2679,7 +2682,7 @@ class AsyncWallet:
 
     async def user_universal_transfer_user_data(
         self,
-        type_: Type7OrStr,
+        type_: TypeMainc2COrStr,
         asset: str,
         amount: float,
         timestamp: int,
@@ -2688,8 +2691,8 @@ class AsyncWallet:
         from_symbol: str | None = None,
         to_symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> SapiV1AssetTransferResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> SapiV1AssetTransferResponseUserUniversalTransferUserData:
         """You need to enable ``Permits Universal Transfer`` option for the api key which requests this endpoint.
 
         - ``fromSymbol`` must be sent when type are ISOLATEDMARGIN_MARGIN and ISOLATEDMARGIN_ISOLATEDMARGIN
@@ -2778,7 +2781,7 @@ class AsyncWallet:
         name: str | None = None,
         wallet_type: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1CapitalWithdrawApplyResponse:
         """Submit a withdraw request.
 
@@ -2841,7 +2844,7 @@ class AsyncWallet:
         offset: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1CapitalWithdrawHistoryResponse]:
         """Fetch withdraw history.
 
@@ -3178,7 +3181,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def daily_account_snapshot_user_data(
         self,
-        type_: Type6OrStr,
+        type_: TypeDailyAccountSnapshotUserDataOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -3211,7 +3214,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="GET",
             url_template=self._server.default("/sapi/v1/accountSnapshot"),
             query_params=[
-                param[Type6OrStr]("type", type_),
+                param[TypeDailyAccountSnapshotUserDataOrStr]("type", type_),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[int | None]("startTime", start_time),
@@ -3334,7 +3337,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DisableFastWithdrawSwitchUserDataErrorBody]:
+    ) -> ApiResult[dict[str, Any], DisableFastWithdrawSwitchUserDataErrorBody]:
         """- This request will disable fastwithdraw switch under your account.
         - You need to enable "trade" option for the api key which requests this endpoint.
 
@@ -3359,7 +3362,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=disable_fast_withdraw_switch_user_data_error_mapper,
             request_options=request_options,
         )
@@ -3455,7 +3458,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, EnableFastWithdrawSwitchUserDataErrorBody]:
+    ) -> ApiResult[dict[str, Any], EnableFastWithdrawSwitchUserDataErrorBody]:
         """- This request will enable fastwithdraw switch under your account. You need to enable "trade" option for the
             api key which requests this endpoint.
         - When Fast Withdraw Switch is on, transferring funds to a Binance account will be done instantly. There is no
@@ -3482,7 +3485,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=enable_fast_withdraw_switch_user_data_error_mapper,
             request_options=request_options,
         )
@@ -3813,7 +3816,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         tran_id: int | None = None,
         asset: str | None = None,
-        account_type: AccountType3OrStr | None = None,
+        account_type: AccountTypeQueryConvertTransferUserDataOrStr | None = None,
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
@@ -3848,7 +3851,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[str]("signature", signature),
                 param[int | None]("tranId", tran_id),
                 param[str | None]("asset", asset),
-                param[AccountType3OrStr | None]("accountType", account_type),
+                param[AccountTypeQueryConvertTransferUserDataOrStr | None]("accountType", account_type),
                 param[int | None]("current", current),
                 param[int | None]("size", size),
                 param[int | None]("recvWindow", recv_window),
@@ -3919,7 +3922,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def query_user_universal_transfer_history_user_data(
         self,
-        type_: Type7OrStr,
+        type_: TypeMainc2COrStr,
         timestamp: int,
         signature: str,
         *,
@@ -3959,7 +3962,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="GET",
             url_template=self._server.default("/sapi/v1/asset/transfer"),
             query_params=[
-                param[Type7OrStr]("type", type_),
+                param[TypeMainc2COrStr]("type", type_),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[int | None]("startTime", start_time),
@@ -4035,7 +4038,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def switch_on_off_busd_and_stable_coins_conversion_user_data_user_data(
         self, coin: str, enable: bool, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, SwitchOnOffBusdAndStableCoinsConversionUserDataUserDataErrorBody]:
+    ) -> ApiResult[dict[str, Any], SwitchOnOffBusdAndStableCoinsConversionUserDataUserDataErrorBody]:
         """User can use it to turn on or turn off the BUSD auto-conversion from/to a specific stable coin.
 
         Weight(UID): 600'
@@ -4054,7 +4057,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             query_params=[param[str]("coin", coin), param[bool]("enable", enable)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=switch_on_off_busd_and_stable_coins_conversion_user_data_user_data_error_mapper,
             request_options=request_options,
         )
@@ -4162,7 +4165,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def user_universal_transfer_user_data(
         self,
-        type_: Type7OrStr,
+        type_: TypeMainc2COrStr,
         asset: str,
         amount: float,
         timestamp: int,
@@ -4172,7 +4175,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         to_symbol: str | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[SapiV1AssetTransferResponse1, UserUniversalTransferUserDataErrorBody]:
+    ) -> ApiResult[SapiV1AssetTransferResponseUserUniversalTransferUserData, UserUniversalTransferUserDataErrorBody]:
         """You need to enable ``Permits Universal Transfer`` option for the api key which requests this endpoint.
 
         - ``fromSymbol`` must be sent when type are ISOLATEDMARGIN_MARGIN and ISOLATEDMARGIN_ISOLATEDMARGIN
@@ -4233,7 +4236,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="POST",
             url_template=self._server.default("/sapi/v1/asset/transfer"),
             query_params=[
-                param[Type7OrStr]("type", type_),
+                param[TypeMainc2COrStr]("type", type_),
                 param[str]("asset", asset),
                 param[float]("amount", amount),
                 param[int]("timestamp", timestamp),
@@ -4244,7 +4247,7 @@ class WalletWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[SapiV1AssetTransferResponse1],
+            decoder=json_decoder[SapiV1AssetTransferResponseUserUniversalTransferUserData],
             error_mapper=user_universal_transfer_user_data_error_mapper,
             request_options=request_options,
         )
@@ -4393,7 +4396,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AccountApiTradingStatusResponse, AccountApiTradingStatusUserDataErrorBody]:
         """Fetch account API trading status with details.
 
@@ -4428,7 +4431,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AccountStatusResponse, AccountStatusUserDataErrorBody]:
         """Fetch account status detail.
 
@@ -4463,7 +4466,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AccountInfoResponse, AccountInfoUserDataErrorBody]:
         """Fetch account info detail.
 
@@ -4498,7 +4501,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1CapitalConfigGetallResponse], AllCoinsInformationUserDataErrorBody]:
         """Get information of coins (available for deposit and withdraw) for user.
 
@@ -4534,7 +4537,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         asset: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AssetAssetDetailResponse, AssetDetailUserDataErrorBody]:
         """Fetch details of assets supported on Binance.
 
@@ -4577,7 +4580,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         end_time: int | None = None,
         limit: int | None = 20,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AssetAssetDividendResponse, AssetDividendRecordUserDataErrorBody]:
         """Query asset Dividend Record
 
@@ -4624,7 +4627,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AssetConvertTransferResponse, ConvertTransferUserDataErrorBody]:
         """Convert transfer, convert between BUSD and stablecoins. If the clientId has been used before, will not do the
         convert transfer, the original transfer will be returned.
@@ -4665,7 +4668,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
 
     async def daily_account_snapshot_user_data(
         self,
-        type_: Type6OrStr,
+        type_: TypeDailyAccountSnapshotUserDataOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -4673,7 +4676,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         end_time: int | None = None,
         limit: int | None = 7,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AccountSnapshotResponse, DailyAccountSnapshotUserDataErrorBody]:
         """- The query time period must be less than 30 days
         - Support query within the last one month only
@@ -4698,7 +4701,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             http_method="GET",
             url_template=self._server.default("/sapi/v1/accountSnapshot"),
             query_params=[
-                param[Type6OrStr]("type", type_),
+                param[TypeDailyAccountSnapshotUserDataOrStr]("type", type_),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[int | None]("startTime", start_time),
@@ -4720,7 +4723,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         network: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1CapitalDepositAddressResponse, DepositAddressSupportingNetworkUserDataErrorBody]:
         """Fetch deposit address with network.
 
@@ -4769,7 +4772,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         offset: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1CapitalDepositHisrecResponse], DepositHistorySupportingNetworkUserDataErrorBody]:
         """Fetch deposit history.
 
@@ -4820,8 +4823,8 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DisableFastWithdrawSwitchUserDataErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[dict[str, Any], DisableFastWithdrawSwitchUserDataErrorBody]:
         """- This request will disable fastwithdraw switch under your account.
         - You need to enable "trade" option for the api key which requests this endpoint.
 
@@ -4846,7 +4849,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=disable_fast_withdraw_switch_user_data_error_mapper,
             request_options=request_options,
         )
@@ -4859,7 +4862,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         account_type: AccountTypeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AssetDustResponse, DustTransferUserDataErrorBody]:
         """Convert dust assets to BNB.
 
@@ -4902,7 +4905,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         start_time: int | None = None,
         end_time: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AssetDribbletResponse, DustLogUserDataErrorBody]:
         """Weight(IP): 1
 
@@ -4941,8 +4944,8 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, EnableFastWithdrawSwitchUserDataErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[dict[str, Any], EnableFastWithdrawSwitchUserDataErrorBody]:
         """- This request will enable fastwithdraw switch under your account. You need to enable "trade" option for the
             api key which requests this endpoint.
         - When Fast Withdraw Switch is on, transferring funds to a Binance account will be done instantly. There is no
@@ -4969,7 +4972,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=enable_fast_withdraw_switch_user_data_error_mapper,
             request_options=request_options,
         )
@@ -4982,7 +4985,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         network: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1CapitalDepositAddressListResponse], FetchDepositAddressListWithNetworkUserDataErrorBody]:
         """Fetch deposit address list with network.
 
@@ -5016,7 +5019,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def fetch_withdraw_address_list_user_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[SapiV1CapitalWithdrawAddressListResponse], FetchWithdrawAddressListUserDataErrorBody]:
         """Fetch withdraw address list
 
@@ -5045,7 +5048,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         asset: str | None = None,
         need_btc_valuation: NeedBtcValuationOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1AssetGetFundingAssetResponse], FundingWalletUserDataErrorBody]:
         """- Currently supports querying the following business assets：Binance Pay, Binance Card, Binance Gift Card,
             Stock Token
@@ -5086,7 +5089,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AccountApiRestrictionsResponse, GetApiKeyPermissionUserDataErrorBody]:
         """Weight(IP): 1
 
@@ -5120,7 +5123,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         account_type: AccountTypeOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AssetDustBtcResponse, GetAssetsThatCanBeConvertedIntoBnbUserDataErrorBody]:
         """Weight(IP): 1
 
@@ -5163,7 +5166,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1AssetLedgerTransferCloudMiningQueryByPageResponse, GetCloudMiningPaymentAndRefundHistoryUserDataErrorBody
     ]:
@@ -5214,7 +5217,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1SpotDelistScheduleResponse], GetSymbolsDelistScheduleForSpotMarketDataErrorBody]:
         """Get symbols delist schedule for spot
 
@@ -5253,7 +5256,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         sub_account_id: int | None = None,
         sub_user_id: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1CapitalDepositCreditApplyResponse, OneClickArrivalDepositApplyUserDataErrorBody]:
         """Apply deposit credit for expired address (One click arrival)
 
@@ -5300,11 +5303,11 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         tran_id: int | None = None,
         asset: str | None = None,
-        account_type: AccountType3OrStr | None = None,
+        account_type: AccountTypeQueryConvertTransferUserDataOrStr | None = None,
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AssetConvertTransferQueryByPageResponse, QueryConvertTransferUserDataErrorBody]:
         """Weight(UID): 5
 
@@ -5335,7 +5338,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
                 param[str]("signature", signature),
                 param[int | None]("tranId", tran_id),
                 param[str | None]("asset", asset),
-                param[AccountType3OrStr | None]("accountType", account_type),
+                param[AccountTypeQueryConvertTransferUserDataOrStr | None]("accountType", account_type),
                 param[int | None]("current", current),
                 param[int | None]("size", size),
                 param[int | None]("recvWindow", recv_window),
@@ -5359,7 +5362,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1AssetCustodyTransferHistoryResponse, QueryUserDelegationHistoryForMasterAccountUserDataErrorBody
     ]:
@@ -5406,7 +5409,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
 
     async def query_user_universal_transfer_history_user_data(
         self,
-        type_: Type7OrStr,
+        type_: TypeMainc2COrStr,
         timestamp: int,
         signature: str,
         *,
@@ -5417,7 +5420,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         from_symbol: str | None = None,
         to_symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AssetTransferResponse, QueryUserUniversalTransferHistoryUserDataErrorBody]:
         """- ``fromSymbol`` must be sent when type are ISOLATEDMARGIN_MARGIN and ISOLATEDMARGIN_ISOLATEDMARGIN
         - ``toSymbol`` must be sent when type are MARGIN_ISOLATEDMARGIN and ISOLATEDMARGIN_ISOLATEDMARGIN
@@ -5446,7 +5449,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             http_method="GET",
             url_template=self._server.default("/sapi/v1/asset/transfer"),
             query_params=[
-                param[Type7OrStr]("type", type_),
+                param[TypeMainc2COrStr]("type", type_),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[int | None]("startTime", start_time),
@@ -5469,7 +5472,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1AssetWalletBalanceResponse], QueryUserWalletBalanceUserDataErrorBody]:
         """Query User Wallet Balance
 
@@ -5499,7 +5502,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def query_auto_converting_stable_coins_user_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SapiV1CapitalContractConvertibleCoinsResponse, QueryAutoConvertingStableCoinsUserDataErrorBody]:
         """Get a user's auto-conversion settings in deposit/withdrawal
 
@@ -5521,8 +5524,8 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def switch_on_off_busd_and_stable_coins_conversion_user_data_user_data(
-        self, coin: str, enable: bool, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, SwitchOnOffBusdAndStableCoinsConversionUserDataUserDataErrorBody]:
+        self, coin: str, enable: bool, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[dict[str, Any], SwitchOnOffBusdAndStableCoinsConversionUserDataUserDataErrorBody]:
         """User can use it to turn on or turn off the BUSD auto-conversion from/to a specific stable coin.
 
         Weight(UID): 600'
@@ -5541,13 +5544,13 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             query_params=[param[str]("coin", coin), param[bool]("enable", enable)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=switch_on_off_busd_and_stable_coins_conversion_user_data_user_data_error_mapper,
             request_options=request_options,
         )
 
     async def system_status_system(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SapiV1SystemStatusResponse, RawError]:
         """Fetch system status.
 
@@ -5574,7 +5577,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1AssetTradeFeeResponse], TradeFeeUserDataErrorBody]:
         """Fetch trade fee
 
@@ -5613,7 +5616,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         asset: str | None = None,
         need_btc_valuation: NeedBtcValuationOrStr | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV3AssetGetUserAssetResponse], UserAssetUserDataErrorBody]:
         """Get user assets, just for positive data.
 
@@ -5649,7 +5652,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
 
     async def user_universal_transfer_user_data(
         self,
-        type_: Type7OrStr,
+        type_: TypeMainc2COrStr,
         asset: str,
         amount: float,
         timestamp: int,
@@ -5658,8 +5661,8 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         from_symbol: str | None = None,
         to_symbol: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[SapiV1AssetTransferResponse1, UserUniversalTransferUserDataErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[SapiV1AssetTransferResponseUserUniversalTransferUserData, UserUniversalTransferUserDataErrorBody]:
         """You need to enable ``Permits Universal Transfer`` option for the api key which requests this endpoint.
 
         - ``fromSymbol`` must be sent when type are ISOLATEDMARGIN_MARGIN and ISOLATEDMARGIN_ISOLATEDMARGIN
@@ -5720,7 +5723,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             http_method="POST",
             url_template=self._server.default("/sapi/v1/asset/transfer"),
             query_params=[
-                param[Type7OrStr]("type", type_),
+                param[TypeMainc2COrStr]("type", type_),
                 param[str]("asset", asset),
                 param[float]("amount", amount),
                 param[int]("timestamp", timestamp),
@@ -5731,7 +5734,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[SapiV1AssetTransferResponse1],
+            decoder=async_json_decoder[SapiV1AssetTransferResponseUserUniversalTransferUserData],
             error_mapper=user_universal_transfer_user_data_error_mapper,
             request_options=request_options,
         )
@@ -5751,7 +5754,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         name: str | None = None,
         wallet_type: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1CapitalWithdrawApplyResponse, WithdrawUserDataErrorBody]:
         """Submit a withdraw request.
 
@@ -5817,7 +5820,7 @@ class AsyncWalletWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         offset: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1CapitalWithdrawHistoryResponse], WithdrawHistorySupportingNetworkUserDataErrorBody]:
         """Fetch withdraw history.
 

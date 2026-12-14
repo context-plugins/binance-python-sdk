@@ -4,12 +4,13 @@
 
 Accessor: `client.portfolio_margin` · Source: `binance/apis/portfolio_margin.py` · 14 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.portfolio_margin.bnb_transfer_user_data
 
 - **Route**: `POST /sapi/v1/portfolio/bnb-transfer`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def bnb_transfer_user_data(transfer_side: TransferSideOrStr, amount: float, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `transfer_side`, `amount`, `timestamp`, `signature`
 - **Params**: `transfer_side` — query `transferSide` · `amount` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -29,6 +30,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/portfolio/repay-futures-switch`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def change_auto_repay_futures_status_user_data(auto_repay: bool, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `auto_repay`, `timestamp`, `signature`
 - **Params**: `auto_repay` — query `autoRepay` · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -47,6 +49,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/portfolio/auto-collection`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def fund_auto_collection_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -65,6 +68,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/portfolio/asset-collection`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def fund_collection_by_asset_user_data(asset: str, timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `asset`, `timestamp`, `signature`
 - **Params**: `asset` — query · `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -83,23 +87,25 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/portfolio/repay-futures-switch`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_auto_repay_futures_status_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
-- **Returns (parsed)**: `SapiV1PortfolioRepayFuturesSwitchResponse1`
-- **Returns (raw)**: `ApiResult[SapiV1PortfolioRepayFuturesSwitchResponse1, GetAutoRepayFuturesStatusUserDataErrorBody]`
+- **Returns (parsed)**: `SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData`
+- **Returns (raw)**: `ApiResult[SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData, GetAutoRepayFuturesStatusUserDataErrorBody]`
 - **Error**: `GetAutoRepayFuturesStatusUserDataErrorBody` — **Case A (typed)**
 - **Error arms**: `Error` [400, 401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `SapiV1PortfolioRepayFuturesSwitchResponse1` | `binance/models/sapi_v1_portfolio_repay_futures_switch_response1.py` |
+| `SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData` | `binance/models/sapi_v1_portfolio_repay_futures_switch_response_get_auto_repay_futures_status_user_data.py` |
 | `GetAutoRepayFuturesStatusUserDataErrorBody` | `binance/errors/get_auto_repay_futures_status_user_data_error.py` |
 | `Error` | `binance/models/error.py` |
 
 ### client.portfolio_margin.get_portfolio_margin_asset_leverage_user_data
 
 - **Route**: `GET /sapi/v1/portfolio/margin-asset-leverage`
+- **Server**: `default`
 - **Signature**: `def get_portfolio_margin_asset_leverage_user_data(*, request_options: RequestOptionsOrDict | None = None)`
 - **Returns (parsed)**: `list[SapiV1PortfolioMarginAssetLeverageResponse]`
 - **Returns (raw)**: `ApiResult[list[SapiV1PortfolioMarginAssetLeverageResponse], GetPortfolioMarginAssetLeverageUserDataErrorBody]`
@@ -116,6 +122,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/portfolio/account`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def portfolio_margin_account_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -134,6 +141,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/portfolio/pmLoan`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def portfolio_margin_bankruptcy_loan_amount_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -152,6 +160,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/portfolio/repay`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def portfolio_margin_bankruptcy_loan_repay_user_data(timestamp: int, signature: str, *, from_: str | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `from_` — query `from` · `recv_window` — query `recvWindow`
@@ -170,6 +179,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/portfolio/collateralRate`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def portfolio_margin_collateral_rate_market_data(*, request_options: RequestOptionsOrDict | None = None)`
 - **Returns (parsed)**: `list[SapiV1PortfolioCollateralRateResponse]`
 - **Returns (raw)**: `ApiResult[list[SapiV1PortfolioCollateralRateResponse], PortfolioMarginCollateralRateMarketDataErrorBody]`
@@ -186,6 +196,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v2/portfolio/collateralRate`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def portfolio_margin_pro_tiered_collateral_rate_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`
@@ -204,6 +215,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/portfolio/interest-history`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_classic_portfolio_margin_negative_balance_interest_history_user_data(asset: str, timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, size: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `asset`, `timestamp`, `signature`
 - **Params**: `asset` — query · `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `size` — query · `recv_window` — query `recvWindow`
@@ -222,6 +234,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/portfolio/asset-index-price`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def query_portfolio_margin_asset_index_price_market_data(*, asset: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `asset` — query
 - **Returns (parsed)**: `list[SapiV1PortfolioAssetIndexPriceResponse]`
@@ -239,6 +252,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /sapi/v1/portfolio/repay-futures-negative-balance`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def repay_futures_negative_balance_user_data(timestamp: int, signature: str, *, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `recv_window` — query `recvWindow`

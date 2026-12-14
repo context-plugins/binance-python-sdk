@@ -4,8 +4,14 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .asset_allocation1 import AssetAllocation1, AssetAllocation1Dict
-from .detail4 import Detail4, Detail4Dict
+from .asset_allocation_sapi_v1_lending_auto_invest_index_user_summary_response import (
+    AssetAllocationSapiV1LendingAutoInvestIndexUserSummaryResponse,
+    AssetAllocationSapiV1LendingAutoInvestIndexUserSummaryResponseDict,
+)
+from .detail_sapi_v1_lending_auto_invest_index_user_summary_response import (
+    DetailSapiV1LendingAutoInvestIndexUserSummaryResponse,
+    DetailSapiV1LendingAutoInvestIndexUserSummaryResponseDict,
+)
 
 
 class SapiV1LendingAutoInvestIndexUserSummaryResponse(SdkBaseModel):
@@ -20,8 +26,10 @@ class SapiV1LendingAutoInvestIndexUserSummaryResponse(SdkBaseModel):
     roi: str
     """ROI of the plan based on current amount"""
 
-    asset_allocation: list[AssetAllocation1] = Field(alias="assetAllocation")
-    details: list[Detail4]
+    asset_allocation: list[AssetAllocationSapiV1LendingAutoInvestIndexUserSummaryResponse] = Field(
+        alias="assetAllocation"
+    )
+    details: list[DetailSapiV1LendingAutoInvestIndexUserSummaryResponse]
 
 
 class SapiV1LendingAutoInvestIndexUserSummaryResponseDict(TypedDict):
@@ -30,5 +38,5 @@ class SapiV1LendingAutoInvestIndexUserSummaryResponseDict(TypedDict):
     current_invested_in_usd: str
     pnl_in_usd: str
     roi: str
-    asset_allocation: list[AssetAllocation1Dict]
-    details: list[Detail4Dict]
+    asset_allocation: list[AssetAllocationSapiV1LendingAutoInvestIndexUserSummaryResponseDict]
+    details: list[DetailSapiV1LendingAutoInvestIndexUserSummaryResponseDict]

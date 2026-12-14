@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -104,7 +105,7 @@ class AsyncCopyTrading:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1CopyTradingFuturesUserStatusResponse:
         """Get Futures Lead Trader Status
 
@@ -134,7 +135,7 @@ class AsyncCopyTrading:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1CopyTradingFuturesLeadSymbolResponse:
         """Get Futures Lead Trading Symbol Whitelist
 
@@ -242,7 +243,7 @@ class AsyncCopyTradingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1CopyTradingFuturesUserStatusResponse, GetFuturesLeadTraderStatusTradeErrorBody]:
         """Get Futures Lead Trader Status
 
@@ -277,7 +278,7 @@ class AsyncCopyTradingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1CopyTradingFuturesLeadSymbolResponse, GetFuturesLeadTradingSymbolWhitelistUserDataErrorBody]:
         """Get Futures Lead Trading Symbol Whitelist
 

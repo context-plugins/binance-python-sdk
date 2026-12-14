@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -263,7 +264,7 @@ class AsyncSpotAlgo:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AlgoSpotOrderResponse:
         """Cancel an open TWAP order
 
@@ -294,7 +295,7 @@ class AsyncSpotAlgo:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AlgoSpotOpenOrdersResponse:
         """Get all open SPOT TWAP orders
 
@@ -330,7 +331,7 @@ class AsyncSpotAlgo:
         page: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AlgoSpotHistoricalOrdersResponse:
         """Get all historical SPOT TWAP orders
 
@@ -378,7 +379,7 @@ class AsyncSpotAlgo:
         page: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AlgoSpotSubOrdersResponse:
         """Get respective sub orders for a specified algoId
 
@@ -423,7 +424,7 @@ class AsyncSpotAlgo:
         client_algo_id: str | None = None,
         limit_price: float | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1AlgoSpotNewOrderTwapResponse:
         """Place a new spot TWAP order with Algo service.
 
@@ -702,7 +703,7 @@ class AsyncSpotAlgoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AlgoSpotOrderResponse, CancelAlgoOrderErrorBody]:
         """Cancel an open TWAP order
 
@@ -740,7 +741,7 @@ class AsyncSpotAlgoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AlgoSpotOpenOrdersResponse, QueryCurrentAlgoOpenOrdersErrorBody]:
         """Get all open SPOT TWAP orders
 
@@ -781,7 +782,7 @@ class AsyncSpotAlgoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         page: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AlgoSpotHistoricalOrdersResponse, QueryHistoricalAlgoOrdersErrorBody]:
         """Get all historical SPOT TWAP orders
 
@@ -831,7 +832,7 @@ class AsyncSpotAlgoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         page: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AlgoSpotSubOrdersResponse, QuerySubOrdersErrorBody]:
         """Get respective sub orders for a specified algoId
 
@@ -878,7 +879,7 @@ class AsyncSpotAlgoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         client_algo_id: str | None = None,
         limit_price: float | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1AlgoSpotNewOrderTwapResponse, TimeWeightedAveragePriceTwapNewOrderErrorBody]:
         """Place a new spot TWAP order with Algo service.
 

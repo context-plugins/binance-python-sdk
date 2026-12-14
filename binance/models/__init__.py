@@ -1,7 +1,7 @@
 from . import enums, unions
 from .account import Account, AccountDict
 from .account_profit import AccountProfit, AccountProfitDict
-from .account_profit1 import AccountProfit1, AccountProfit1Dict
+from .account_profit_data import AccountProfitData, AccountProfitDataDict
 from .agg_trade import AggTrade, AggTradeDict
 from .api_v3_account_commission_response import ApiV3AccountCommissionResponse, ApiV3AccountCommissionResponseDict
 from .api_v3_all_order_list_response import ApiV3AllOrderListResponse, ApiV3AllOrderListResponseDict
@@ -22,16 +22,25 @@ from .api_v3_ticker_response import ApiV3TickerResponse, ApiV3TickerResponseDict
 from .api_v3_time_response import ApiV3TimeResponse, ApiV3TimeResponseDict
 from .api_v3_user_data_stream_response import ApiV3UserDataStreamResponse, ApiV3UserDataStreamResponseDict
 from .asset import Asset, AssetDict
-from .asset1 import Asset1, Asset1Dict
-from .asset2 import Asset2, Asset2Dict
 from .asset_allocation import AssetAllocation, AssetAllocationDict
-from .asset_allocation1 import AssetAllocation1, AssetAllocation1Dict
+from .asset_allocation_sapi_v1_lending_auto_invest_index_user_summary_response import (
+    AssetAllocationSapiV1LendingAutoInvestIndexUserSummaryResponse,
+    AssetAllocationSapiV1LendingAutoInvestIndexUserSummaryResponseDict,
+)
+from .asset_data import AssetData, AssetDataDict
+from .asset_with_asset import AssetWithAsset, AssetWithAssetDict
 from .assets import Assets, AssetsDict
-from .assets1 import Assets1, Assets1Dict
-from .assets2 import Assets2, Assets2Dict
+from .assets_data import AssetsData, AssetsDataDict
+from .assets_sapi_v1_sub_account_futures_account_response import (
+    AssetsSapiV1SubAccountFuturesAccountResponse,
+    AssetsSapiV1SubAccountFuturesAccountResponseDict,
+)
 from .auto_invest_asset_list import AutoInvestAssetList, AutoInvestAssetListDict
 from .balance import Balance, BalanceDict
-from .balance2 import Balance2, Balance2Dict
+from .balance_sapi_v3_sub_account_assets_response import (
+    BalanceSapiV3SubAccountAssetsResponse,
+    BalanceSapiV3SubAccountAssetsResponseDict,
+)
 from .base_asset import BaseAsset, BaseAssetDict
 from .bnb_burn_status import BnbBurnStatus, BnbBurnStatusDict
 from .book_ticker import BookTicker, BookTickerDict
@@ -46,51 +55,126 @@ from .config_detail import ConfigDetail, ConfigDetailDict
 from .ctr import Ctr, CtrDict
 from .current_basket import CurrentBasket, CurrentBasketDict
 from .data import Data, DataDict
-from .data1 import Data1, Data1Dict
-from .data2 import Data2, Data2Dict
-from .data3 import Data3, Data3Dict
-from .data4 import Data4, Data4Dict
-from .data6 import Data6, Data6Dict
-from .data7 import Data7, Data7Dict
-from .data8 import Data8, Data8Dict
-from .data9 import Data9, Data9Dict
-from .data10 import Data10, Data10Dict
-from .data11 import Data11, Data11Dict
-from .data12 import Data12, Data12Dict
-from .data13 import Data13, Data13Dict
-from .data14 import Data14, Data14Dict
-from .data15 import Data15, Data15Dict
-from .data16 import Data16, Data16Dict
-from .data17 import Data17, Data17Dict
-from .data18 import Data18, Data18Dict
-from .data19 import Data19, Data19Dict
-from .data20 import Data20, Data20Dict
-from .data21 import Data21, Data21Dict
-from .data22 import Data22, Data22Dict
-from .data23 import Data23, Data23Dict
-from .data24 import Data24, Data24Dict
-from .data25 import Data25, Data25Dict
-from .data26 import Data26, Data26Dict
-from .data27 import Data27, Data27Dict
-from .data29 import Data29, Data29Dict
-from .data30 import Data30, Data30Dict
-from .data31 import Data31, Data31Dict
+from .data_data_sapi_v1_rebate_tax_query_response import (
+    DataDataSapiV1RebateTaxQueryResponse,
+    DataDataSapiV1RebateTaxQueryResponseDict,
+)
+from .data_sapi_v1_account_api_trading_status_response import (
+    DataSapiV1AccountApiTradingStatusResponse,
+    DataSapiV1AccountApiTradingStatusResponseDict,
+)
+from .data_sapi_v1_c2_c_order_match_list_user_order_history_response import (
+    DataSapiV1C2COrderMatchListUserOrderHistoryResponse,
+    DataSapiV1C2COrderMatchListUserOrderHistoryResponseDict,
+)
+from .data_sapi_v1_copy_trading_futures_lead_symbol_response import (
+    DataSapiV1CopyTradingFuturesLeadSymbolResponse,
+    DataSapiV1CopyTradingFuturesLeadSymbolResponseDict,
+)
+from .data_sapi_v1_copy_trading_futures_user_status_response import (
+    DataSapiV1CopyTradingFuturesUserStatusResponse,
+    DataSapiV1CopyTradingFuturesUserStatusResponseDict,
+)
+from .data_sapi_v1_fiat_orders_response import DataSapiV1FiatOrdersResponse, DataSapiV1FiatOrdersResponseDict
+from .data_sapi_v1_fiat_payments_response import DataSapiV1FiatPaymentsResponse, DataSapiV1FiatPaymentsResponseDict
+from .data_sapi_v1_futures_hist_data_link_response import (
+    DataSapiV1FuturesHistDataLinkResponse,
+    DataSapiV1FuturesHistDataLinkResponseDict,
+)
+from .data_sapi_v1_giftcard_buy_code_token_limit_response import (
+    DataSapiV1GiftcardBuyCodeTokenLimitResponse,
+    DataSapiV1GiftcardBuyCodeTokenLimitResponseDict,
+)
+from .data_sapi_v1_giftcard_redeem_code_response import (
+    DataSapiV1GiftcardRedeemCodeResponse,
+    DataSapiV1GiftcardRedeemCodeResponseDict,
+)
+from .data_sapi_v1_giftcard_verify_response import (
+    DataSapiV1GiftcardVerifyResponse,
+    DataSapiV1GiftcardVerifyResponseDict,
+)
+from .data_sapi_v1_margin_isolated_margin_data_response import (
+    DataSapiV1MarginIsolatedMarginDataResponse,
+    DataSapiV1MarginIsolatedMarginDataResponseDict,
+)
+from .data_sapi_v1_mining_hash_transfer_config_details_list_response import (
+    DataSapiV1MiningHashTransferConfigDetailsListResponse,
+    DataSapiV1MiningHashTransferConfigDetailsListResponseDict,
+)
+from .data_sapi_v1_mining_hash_transfer_profit_details_response import (
+    DataSapiV1MiningHashTransferProfitDetailsResponse,
+    DataSapiV1MiningHashTransferProfitDetailsResponseDict,
+)
+from .data_sapi_v1_mining_payment_list_response import (
+    DataSapiV1MiningPaymentListResponse,
+    DataSapiV1MiningPaymentListResponseDict,
+)
+from .data_sapi_v1_mining_payment_other_response import (
+    DataSapiV1MiningPaymentOtherResponse,
+    DataSapiV1MiningPaymentOtherResponseDict,
+)
+from .data_sapi_v1_mining_payment_uid_response import (
+    DataSapiV1MiningPaymentUidResponse,
+    DataSapiV1MiningPaymentUidResponseDict,
+)
+from .data_sapi_v1_mining_pub_algo_list_response import (
+    DataSapiV1MiningPubAlgoListResponse,
+    DataSapiV1MiningPubAlgoListResponseDict,
+)
+from .data_sapi_v1_mining_pub_coin_list_response import (
+    DataSapiV1MiningPubCoinListResponse,
+    DataSapiV1MiningPubCoinListResponseDict,
+)
+from .data_sapi_v1_mining_statistics_user_list_response import (
+    DataSapiV1MiningStatisticsUserListResponse,
+    DataSapiV1MiningStatisticsUserListResponseDict,
+)
+from .data_sapi_v1_mining_statistics_user_status_response import (
+    DataSapiV1MiningStatisticsUserStatusResponse,
+    DataSapiV1MiningStatisticsUserStatusResponseDict,
+)
+from .data_sapi_v1_mining_worker_detail_response import (
+    DataSapiV1MiningWorkerDetailResponse,
+    DataSapiV1MiningWorkerDetailResponseDict,
+)
+from .data_sapi_v1_mining_worker_list_response import (
+    DataSapiV1MiningWorkerListResponse,
+    DataSapiV1MiningWorkerListResponseDict,
+)
+from .data_sapi_v1_pay_transactions_response import (
+    DataSapiV1PayTransactionsResponse,
+    DataSapiV1PayTransactionsResponseDict,
+)
+from .data_sapi_v1_rebate_tax_query_response import (
+    DataSapiV1RebateTaxQueryResponse,
+    DataSapiV1RebateTaxQueryResponseDict,
+)
+from .data_snapshot_vo import DataSnapshotVo, DataSnapshotVoDict
+from .data_snapshot_vo_sapi_v1_managed_subaccount_fetch_future_asset_response import (
+    DataSnapshotVoSapiV1ManagedSubaccountFetchFutureAssetResponse,
+    DataSnapshotVoSapiV1ManagedSubaccountFetchFutureAssetResponseDict,
+)
+from .data_snapshot_vo_snapshot_futures import DataSnapshotVoSnapshotFutures, DataSnapshotVoSnapshotFuturesDict
+from .data_with_reference_no import DataWithReferenceNo, DataWithReferenceNoDict
 from .day_ticker import DayTicker, DayTickerDict
 from .delivery_account_summary_resp import DeliveryAccountSummaryResp, DeliveryAccountSummaryRespDict
 from .delivery_position_risk_vo import DeliveryPositionRiskVo, DeliveryPositionRiskVoDict
 from .detail import Detail, DetailDict
-from .detail1 import Detail1, Detail1Dict
-from .detail3 import Detail3, Detail3Dict
-from .detail4 import Detail4, Detail4Dict
-from .detail5 import Detail5, Detail5Dict
-from .detail6 import Detail6, Detail6Dict
+from .detail_one_time_transaction_trade import DetailOneTimeTransactionTrade, DetailOneTimeTransactionTradeDict
+from .detail_plan import DetailPlan, DetailPlanDict
+from .detail_row import DetailRow, DetailRowDict
+from .detail_sapi_v1_lending_auto_invest_index_user_summary_response import (
+    DetailSapiV1LendingAutoInvestIndexUserSummaryResponse,
+    DetailSapiV1LendingAutoInvestIndexUserSummaryResponseDict,
+)
+from .detail_with_target_asset import DetailWithTargetAsset, DetailWithTargetAssetDict
 from .discount import Discount, DiscountDict
 from .error import Error, ErrorDict
 from .error_error import ErrorError, ErrorErrorDict
 from .exchange_rates import ExchangeRates, ExchangeRatesDict
 from .extend import Extend, ExtendDict
 from .fill import Fill, FillDict
-from .fill2 import Fill2, Fill2Dict
+from .fill_api_v3_sor_order_response import FillApiV3SorOrderResponse, FillApiV3SorOrderResponseDict
 from .filter import Filter, FilterDict
 from .funds_detail import FundsDetail, FundsDetailDict
 from .future_account_resp import FutureAccountResp, FutureAccountRespDict
@@ -100,17 +184,44 @@ from .hashrate_data import HashrateData, HashrateDataDict
 from .holdings import Holdings, HoldingsDict
 from .indicators import Indicators, IndicatorsDict
 from .isolated_margin_account_info import IsolatedMarginAccountInfo, IsolatedMarginAccountInfoDict
-from .list import List, ListDict
-from .list1 import List1, List1Dict
-from .list2 import List2, List2Dict
-from .list3 import List3, List3Dict
-from .list4 import List4, List4Dict
-from .list5 import List5, List5Dict
-from .list6 import List6, List6Dict
-from .list7 import List7, List7Dict
-from .list8 import List8, List8Dict
+from .list_model import ListModel, ListModelDict
+from .list_sapi_v1_convert_limit_query_open_orders_response import (
+    ListSapiV1ConvertLimitQueryOpenOrdersResponse,
+    ListSapiV1ConvertLimitQueryOpenOrdersResponseDict,
+)
+from .list_sapi_v1_convert_trade_flow_response import (
+    ListSapiV1ConvertTradeFlowResponse,
+    ListSapiV1ConvertTradeFlowResponseDict,
+)
+from .list_sapi_v1_dci_product_list_response import (
+    ListSapiV1DciProductListResponse,
+    ListSapiV1DciProductListResponseDict,
+)
+from .list_sapi_v1_dci_product_positions_response import (
+    ListSapiV1DciProductPositionsResponse,
+    ListSapiV1DciProductPositionsResponseDict,
+)
+from .list_sapi_v1_nft_history_deposit_response import (
+    ListSapiV1NftHistoryDepositResponse,
+    ListSapiV1NftHistoryDepositResponseDict,
+)
+from .list_sapi_v1_nft_history_transactions_response import (
+    ListSapiV1NftHistoryTransactionsResponse,
+    ListSapiV1NftHistoryTransactionsResponseDict,
+)
+from .list_sapi_v1_nft_history_withdraw_response import (
+    ListSapiV1NftHistoryWithdrawResponse,
+    ListSapiV1NftHistoryWithdrawResponseDict,
+)
+from .list_sapi_v1_nft_user_get_asset_response import (
+    ListSapiV1NftUserGetAssetResponse,
+    ListSapiV1NftUserGetAssetResponseDict,
+)
 from .manager_sub_transfer_history_vo import ManagerSubTransferHistoryVo, ManagerSubTransferHistoryVoDict
-from .manager_sub_transfer_history_vo2 import ManagerSubTransferHistoryVo2, ManagerSubTransferHistoryVo2Dict
+from .manager_sub_transfer_history_vo_sapi_v1_managed_subaccount_query_trans_log_response import (
+    ManagerSubTransferHistoryVoSapiV1ManagedSubaccountQueryTransLogResponse,
+    ManagerSubTransferHistoryVoSapiV1ManagedSubaccountQueryTransLogResponseDict,
+)
 from .manager_sub_user_info_vo_list import ManagerSubUserInfoVoList, ManagerSubUserInfoVoListDict
 from .margin_oco_order import MarginOcoOrder, MarginOcoOrderDict
 from .margin_order import MarginOrder, MarginOrderDict
@@ -127,25 +238,40 @@ from .network_list import NetworkList, NetworkListDict
 from .new_order_response import NewOrderResponse, NewOrderResponseDict
 from .oco_order import OcoOrder, OcoOrderDict
 from .order import Order, OrderDict
-from .order1 import Order1, Order1Dict
-from .order15 import Order15, Order15Dict
-from .order17 import Order17, Order17Dict
 from .order_details import OrderDetails, OrderDetailsDict
 from .order_report import OrderReport, OrderReportDict
-from .order_report1 import OrderReport1, OrderReport1Dict
-from .order_report2 import OrderReport2, OrderReport2Dict
-from .order_report3 import OrderReport3, OrderReport3Dict
-from .order_report5 import OrderReport5, OrderReport5Dict
-from .order_report6 import OrderReport6, OrderReport6Dict
+from .order_report_api_v3_order_list_oco_response import (
+    OrderReportApiV3OrderListOcoResponse,
+    OrderReportApiV3OrderListOcoResponseDict,
+)
+from .order_report_margin_oco_order import OrderReportMarginOcoOrder, OrderReportMarginOcoOrderDict
+from .order_report_sapi_v1_margin_order_oco_response import (
+    OrderReportSapiV1MarginOrderOcoResponse,
+    OrderReportSapiV1MarginOrderOcoResponseDict,
+)
+from .order_report_with_working_time import OrderReportWithWorkingTime, OrderReportWithWorkingTimeDict
+from .order_report_without_orig_client_order_id import (
+    OrderReportWithoutOrigClientOrderId,
+    OrderReportWithoutOrigClientOrderIdDict,
+)
 from .order_response_ack import OrderResponseAck, OrderResponseAckDict
 from .order_response_full import OrderResponseFull, OrderResponseFullDict
 from .order_response_result import OrderResponseResult, OrderResponseResultDict
+from .order_with_algo_id import OrderWithAlgoId, OrderWithAlgoIdDict
+from .order_with_algo_id_without_position_side import (
+    OrderWithAlgoIdWithoutPositionSide,
+    OrderWithAlgoIdWithoutPositionSideDict,
+)
+from .order_without_orig_client_order_id import OrderWithoutOrigClientOrderId, OrderWithoutOrigClientOrderIdDict
 from .other_profit import OtherProfit, OtherProfitDict
 from .payer_info import PayerInfo, PayerInfoDict
 from .plan import Plan, PlanDict
-from .plan1 import Plan1, Plan1Dict
+from .plan_sapi_v1_lending_auto_invest_plan_id_response import (
+    PlanSapiV1LendingAutoInvestPlanIdResponse,
+    PlanSapiV1LendingAutoInvestPlanIdResponseDict,
+)
 from .position import Position, PositionDict
-from .position1 import Position1, Position1Dict
+from .position_data import PositionData, PositionDataDict
 from .price_ticker import PriceTicker, PriceTickerDict
 from .profit import Profit, ProfitDict
 from .profit_today import ProfitToday, ProfitTodayDict
@@ -159,54 +285,189 @@ from .repayment_info import RepaymentInfo, RepaymentInfoDict
 from .repayment_info2 import RepaymentInfo2, RepaymentInfo2Dict
 from .roi_and_dimension_type_list import RoiAndDimensionTypeList, RoiAndDimensionTypeListDict
 from .row import Row, RowDict
-from .row1 import Row1, Row1Dict
-from .row2 import Row2, Row2Dict
-from .row3 import Row3, Row3Dict
-from .row4 import Row4, Row4Dict
-from .row5 import Row5, Row5Dict
-from .row6 import Row6, Row6Dict
-from .row7 import Row7, Row7Dict
-from .row8 import Row8, Row8Dict
-from .row9 import Row9, Row9Dict
-from .row10 import Row10, Row10Dict
-from .row11 import Row11, Row11Dict
-from .row12 import Row12, Row12Dict
-from .row13 import Row13, Row13Dict
-from .row14 import Row14, Row14Dict
-from .row15 import Row15, Row15Dict
-from .row16 import Row16, Row16Dict
-from .row17 import Row17, Row17Dict
-from .row18 import Row18, Row18Dict
-from .row19 import Row19, Row19Dict
-from .row20 import Row20, Row20Dict
-from .row21 import Row21, Row21Dict
-from .row22 import Row22, Row22Dict
-from .row23 import Row23, Row23Dict
-from .row24 import Row24, Row24Dict
-from .row25 import Row25, Row25Dict
-from .row26 import Row26, Row26Dict
-from .row27 import Row27, Row27Dict
-from .row28 import Row28, Row28Dict
-from .row29 import Row29, Row29Dict
-from .row30 import Row30, Row30Dict
-from .row31 import Row31, Row31Dict
-from .row32 import Row32, Row32Dict
-from .row33 import Row33, Row33Dict
-from .row34 import Row34, Row34Dict
-from .row35 import Row35, Row35Dict
-from .row37 import Row37, Row37Dict
-from .row38 import Row38, Row38Dict
-from .row39 import Row39, Row39Dict
-from .row40 import Row40, Row40Dict
-from .row41 import Row41, Row41Dict
-from .row42 import Row42, Row42Dict
-from .row43 import Row43, Row43Dict
-from .row44 import Row44, Row44Dict
-from .row45 import Row45, Row45Dict
-from .row46 import Row46, Row46Dict
-from .row47 import Row47, Row47Dict
-from .row48 import Row48, Row48Dict
-from .row49 import Row49, Row49Dict
+from .row_sapi_v1_asset_asset_dividend_response import (
+    RowSapiV1AssetAssetDividendResponse,
+    RowSapiV1AssetAssetDividendResponseDict,
+)
+from .row_sapi_v1_asset_convert_transfer_query_by_page_response import (
+    RowSapiV1AssetConvertTransferQueryByPageResponse,
+    RowSapiV1AssetConvertTransferQueryByPageResponseDict,
+)
+from .row_sapi_v1_asset_custody_transfer_history_response import (
+    RowSapiV1AssetCustodyTransferHistoryResponse,
+    RowSapiV1AssetCustodyTransferHistoryResponseDict,
+)
+from .row_sapi_v1_asset_ledger_transfer_cloud_mining_query_by_page_response import (
+    RowSapiV1AssetLedgerTransferCloudMiningQueryByPageResponse,
+    RowSapiV1AssetLedgerTransferCloudMiningQueryByPageResponseDict,
+)
+from .row_sapi_v1_asset_transfer_response import RowSapiV1AssetTransferResponse, RowSapiV1AssetTransferResponseDict
+from .row_sapi_v1_eth_staking_eth_history_rate_history_response import (
+    RowSapiV1EthStakingEthHistoryRateHistoryResponse,
+    RowSapiV1EthStakingEthHistoryRateHistoryResponseDict,
+)
+from .row_sapi_v1_eth_staking_eth_history_redemption_history_response import (
+    RowSapiV1EthStakingEthHistoryRedemptionHistoryResponse,
+    RowSapiV1EthStakingEthHistoryRedemptionHistoryResponseDict,
+)
+from .row_sapi_v1_eth_staking_eth_history_rewards_history_response import (
+    RowSapiV1EthStakingEthHistoryRewardsHistoryResponse,
+    RowSapiV1EthStakingEthHistoryRewardsHistoryResponseDict,
+)
+from .row_sapi_v1_eth_staking_eth_history_staking_history_response import (
+    RowSapiV1EthStakingEthHistoryStakingHistoryResponse,
+    RowSapiV1EthStakingEthHistoryStakingHistoryResponseDict,
+)
+from .row_sapi_v1_eth_staking_eth_history_wbeth_rewards_history_response import (
+    RowSapiV1EthStakingEthHistoryWbethRewardsHistoryResponse,
+    RowSapiV1EthStakingEthHistoryWbethRewardsHistoryResponseDict,
+)
+from .row_sapi_v1_futures_transfer_response import (
+    RowSapiV1FuturesTransferResponse,
+    RowSapiV1FuturesTransferResponseDict,
+)
+from .row_sapi_v1_loan_borrow_history_response import (
+    RowSapiV1LoanBorrowHistoryResponse,
+    RowSapiV1LoanBorrowHistoryResponseDict,
+)
+from .row_sapi_v1_loan_collateral_data_response import (
+    RowSapiV1LoanCollateralDataResponse,
+    RowSapiV1LoanCollateralDataResponseDict,
+)
+from .row_sapi_v1_loan_customize_margin_call_response import (
+    RowSapiV1LoanCustomizeMarginCallResponse,
+    RowSapiV1LoanCustomizeMarginCallResponseDict,
+)
+from .row_sapi_v1_loan_loanable_data_response import (
+    RowSapiV1LoanLoanableDataResponse,
+    RowSapiV1LoanLoanableDataResponseDict,
+)
+from .row_sapi_v1_loan_ltv_adjustment_history_response import (
+    RowSapiV1LoanLtvAdjustmentHistoryResponse,
+    RowSapiV1LoanLtvAdjustmentHistoryResponseDict,
+)
+from .row_sapi_v1_loan_ongoing_orders_response import (
+    RowSapiV1LoanOngoingOrdersResponse,
+    RowSapiV1LoanOngoingOrdersResponseDict,
+)
+from .row_sapi_v1_loan_repay_history_response import (
+    RowSapiV1LoanRepayHistoryResponse,
+    RowSapiV1LoanRepayHistoryResponseDict,
+)
+from .row_sapi_v1_loan_vip_collateral_account_response import (
+    RowSapiV1LoanVipCollateralAccountResponse,
+    RowSapiV1LoanVipCollateralAccountResponseDict,
+)
+from .row_sapi_v1_loan_vip_collateral_data_response import (
+    RowSapiV1LoanVipCollateralDataResponse,
+    RowSapiV1LoanVipCollateralDataResponseDict,
+)
+from .row_sapi_v1_loan_vip_loanable_data_response import (
+    RowSapiV1LoanVipLoanableDataResponse,
+    RowSapiV1LoanVipLoanableDataResponseDict,
+)
+from .row_sapi_v1_loan_vip_ongoing_orders_response import (
+    RowSapiV1LoanVipOngoingOrdersResponse,
+    RowSapiV1LoanVipOngoingOrdersResponseDict,
+)
+from .row_sapi_v1_loan_vip_repay_history_response import (
+    RowSapiV1LoanVipRepayHistoryResponse,
+    RowSapiV1LoanVipRepayHistoryResponseDict,
+)
+from .row_sapi_v1_loan_vip_request_data_response import (
+    RowSapiV1LoanVipRequestDataResponse,
+    RowSapiV1LoanVipRequestDataResponseDict,
+)
+from .row_sapi_v1_margin_borrow_repay_response import (
+    RowSapiV1MarginBorrowRepayResponse,
+    RowSapiV1MarginBorrowRepayResponseDict,
+)
+from .row_sapi_v1_margin_exchange_small_liability_history_response import (
+    RowSapiV1MarginExchangeSmallLiabilityHistoryResponse,
+    RowSapiV1MarginExchangeSmallLiabilityHistoryResponseDict,
+)
+from .row_sapi_v1_margin_force_liquidation_rec_response import (
+    RowSapiV1MarginForceLiquidationRecResponse,
+    RowSapiV1MarginForceLiquidationRecResponseDict,
+)
+from .row_sapi_v1_margin_interest_history_response import (
+    RowSapiV1MarginInterestHistoryResponse,
+    RowSapiV1MarginInterestHistoryResponseDict,
+)
+from .row_sapi_v1_margin_transfer_response import RowSapiV1MarginTransferResponse, RowSapiV1MarginTransferResponseDict
+from .row_sapi_v1_simple_earn_flexible_history_collateral_record_response import (
+    RowSapiV1SimpleEarnFlexibleHistoryCollateralRecordResponse,
+    RowSapiV1SimpleEarnFlexibleHistoryCollateralRecordResponseDict,
+)
+from .row_sapi_v1_simple_earn_flexible_history_rate_history_response import (
+    RowSapiV1SimpleEarnFlexibleHistoryRateHistoryResponse,
+    RowSapiV1SimpleEarnFlexibleHistoryRateHistoryResponseDict,
+)
+from .row_sapi_v1_simple_earn_flexible_history_redemption_record_response import (
+    RowSapiV1SimpleEarnFlexibleHistoryRedemptionRecordResponse,
+    RowSapiV1SimpleEarnFlexibleHistoryRedemptionRecordResponseDict,
+)
+from .row_sapi_v1_simple_earn_flexible_history_rewards_record_response import (
+    RowSapiV1SimpleEarnFlexibleHistoryRewardsRecordResponse,
+    RowSapiV1SimpleEarnFlexibleHistoryRewardsRecordResponseDict,
+)
+from .row_sapi_v1_simple_earn_flexible_history_subscription_record_response import (
+    RowSapiV1SimpleEarnFlexibleHistorySubscriptionRecordResponse,
+    RowSapiV1SimpleEarnFlexibleHistorySubscriptionRecordResponseDict,
+)
+from .row_sapi_v1_simple_earn_flexible_list_response import (
+    RowSapiV1SimpleEarnFlexibleListResponse,
+    RowSapiV1SimpleEarnFlexibleListResponseDict,
+)
+from .row_sapi_v1_simple_earn_flexible_position_response import (
+    RowSapiV1SimpleEarnFlexiblePositionResponse,
+    RowSapiV1SimpleEarnFlexiblePositionResponseDict,
+)
+from .row_sapi_v1_simple_earn_locked_history_redemption_record_response import (
+    RowSapiV1SimpleEarnLockedHistoryRedemptionRecordResponse,
+    RowSapiV1SimpleEarnLockedHistoryRedemptionRecordResponseDict,
+)
+from .row_sapi_v1_simple_earn_locked_history_rewards_record_response import (
+    RowSapiV1SimpleEarnLockedHistoryRewardsRecordResponse,
+    RowSapiV1SimpleEarnLockedHistoryRewardsRecordResponseDict,
+)
+from .row_sapi_v1_simple_earn_locked_history_subscription_record_response import (
+    RowSapiV1SimpleEarnLockedHistorySubscriptionRecordResponse,
+    RowSapiV1SimpleEarnLockedHistorySubscriptionRecordResponseDict,
+)
+from .row_sapi_v1_simple_earn_locked_list_response import (
+    RowSapiV1SimpleEarnLockedListResponse,
+    RowSapiV1SimpleEarnLockedListResponseDict,
+)
+from .row_sapi_v1_simple_earn_locked_position_response import (
+    RowSapiV1SimpleEarnLockedPositionResponse,
+    RowSapiV1SimpleEarnLockedPositionResponseDict,
+)
+from .row_sapi_v2_loan_flexible_borrow_history_response import (
+    RowSapiV2LoanFlexibleBorrowHistoryResponse,
+    RowSapiV2LoanFlexibleBorrowHistoryResponseDict,
+)
+from .row_sapi_v2_loan_flexible_collateral_data_response import (
+    RowSapiV2LoanFlexibleCollateralDataResponse,
+    RowSapiV2LoanFlexibleCollateralDataResponseDict,
+)
+from .row_sapi_v2_loan_flexible_loanable_data_response import (
+    RowSapiV2LoanFlexibleLoanableDataResponse,
+    RowSapiV2LoanFlexibleLoanableDataResponseDict,
+)
+from .row_sapi_v2_loan_flexible_ltv_adjustment_history_response import (
+    RowSapiV2LoanFlexibleLtvAdjustmentHistoryResponse,
+    RowSapiV2LoanFlexibleLtvAdjustmentHistoryResponseDict,
+)
+from .row_sapi_v2_loan_flexible_ongoing_orders_response import (
+    RowSapiV2LoanFlexibleOngoingOrdersResponse,
+    RowSapiV2LoanFlexibleOngoingOrdersResponseDict,
+)
+from .row_sapi_v2_loan_flexible_repay_history_response import (
+    RowSapiV2LoanFlexibleRepayHistoryResponse,
+    RowSapiV2LoanFlexibleRepayHistoryResponseDict,
+)
+from .row_with_time import RowWithTime, RowWithTimeDict
 from .sapi_v1_account_api_restrictions_response import (
     SapiV1AccountApiRestrictionsResponse,
     SapiV1AccountApiRestrictionsResponseDict,
@@ -282,7 +543,10 @@ from .sapi_v1_asset_ledger_transfer_cloud_mining_query_by_page_response import (
 )
 from .sapi_v1_asset_trade_fee_response import SapiV1AssetTradeFeeResponse, SapiV1AssetTradeFeeResponseDict
 from .sapi_v1_asset_transfer_response import SapiV1AssetTransferResponse, SapiV1AssetTransferResponseDict
-from .sapi_v1_asset_transfer_response1 import SapiV1AssetTransferResponse1, SapiV1AssetTransferResponse1Dict
+from .sapi_v1_asset_transfer_response_user_universal_transfer_user_data import (
+    SapiV1AssetTransferResponseUserUniversalTransferUserData,
+    SapiV1AssetTransferResponseUserUniversalTransferUserDataDict,
+)
 from .sapi_v1_asset_wallet_balance_response import (
     SapiV1AssetWalletBalanceResponse,
     SapiV1AssetWalletBalanceResponseDict,
@@ -443,7 +707,10 @@ from .sapi_v1_futures_hist_data_link_response import (
     SapiV1FuturesHistDataLinkResponseDict,
 )
 from .sapi_v1_futures_transfer_response import SapiV1FuturesTransferResponse, SapiV1FuturesTransferResponseDict
-from .sapi_v1_futures_transfer_response1 import SapiV1FuturesTransferResponse1, SapiV1FuturesTransferResponse1Dict
+from .sapi_v1_futures_transfer_response_get_future_account_transaction_history_list_user_data import (
+    SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserData,
+    SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserDataDict,
+)
 from .sapi_v1_giftcard_buy_code_response import SapiV1GiftcardBuyCodeResponse, SapiV1GiftcardBuyCodeResponseDict
 from .sapi_v1_giftcard_buy_code_token_limit_response import (
     SapiV1GiftcardBuyCodeTokenLimitResponse,
@@ -656,9 +923,9 @@ from .sapi_v1_margin_available_inventory_response import (
     SapiV1MarginAvailableInventoryResponseDict,
 )
 from .sapi_v1_margin_borrow_repay_response import SapiV1MarginBorrowRepayResponse, SapiV1MarginBorrowRepayResponseDict
-from .sapi_v1_margin_borrow_repay_response1 import (
-    SapiV1MarginBorrowRepayResponse1,
-    SapiV1MarginBorrowRepayResponse1Dict,
+from .sapi_v1_margin_borrow_repay_response_query_borrow_repay_records_in_margin_account_user_data import (
+    SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData,
+    SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserDataDict,
 )
 from .sapi_v1_margin_capital_flow_response import SapiV1MarginCapitalFlowResponse, SapiV1MarginCapitalFlowResponseDict
 from .sapi_v1_margin_cross_margin_collateral_ratio_response import (
@@ -835,9 +1102,9 @@ from .sapi_v1_portfolio_repay_futures_switch_response import (
     SapiV1PortfolioRepayFuturesSwitchResponse,
     SapiV1PortfolioRepayFuturesSwitchResponseDict,
 )
-from .sapi_v1_portfolio_repay_futures_switch_response1 import (
-    SapiV1PortfolioRepayFuturesSwitchResponse1,
-    SapiV1PortfolioRepayFuturesSwitchResponse1Dict,
+from .sapi_v1_portfolio_repay_futures_switch_response_get_auto_repay_futures_status_user_data import (
+    SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData,
+    SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserDataDict,
 )
 from .sapi_v1_portfolio_repay_response import SapiV1PortfolioRepayResponse, SapiV1PortfolioRepayResponseDict
 from .sapi_v1_rebate_tax_query_response import SapiV1RebateTaxQueryResponse, SapiV1RebateTaxQueryResponseDict
@@ -962,9 +1229,9 @@ from .sapi_v1_sub_account_futures_internal_transfer_response import (
     SapiV1SubAccountFuturesInternalTransferResponse,
     SapiV1SubAccountFuturesInternalTransferResponseDict,
 )
-from .sapi_v1_sub_account_futures_internal_transfer_response1 import (
-    SapiV1SubAccountFuturesInternalTransferResponse1,
-    SapiV1SubAccountFuturesInternalTransferResponse1Dict,
+from .sapi_v1_sub_account_futures_internal_transfer_response_variant_vfyznh import (
+    SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh,
+    SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznhDict,
 )
 from .sapi_v1_sub_account_futures_position_risk_response import (
     SapiV1SubAccountFuturesPositionRiskResponse,
@@ -1028,9 +1295,9 @@ from .sapi_v1_sub_account_universal_transfer_response import (
     SapiV1SubAccountUniversalTransferResponse,
     SapiV1SubAccountUniversalTransferResponseDict,
 )
-from .sapi_v1_sub_account_universal_transfer_response1 import (
-    SapiV1SubAccountUniversalTransferResponse1,
-    SapiV1SubAccountUniversalTransferResponse1Dict,
+from .sapi_v1_sub_account_universal_transfer_response_universal_transfer_for_master_account import (
+    SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount,
+    SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccountDict,
 )
 from .sapi_v1_sub_account_virtual_sub_account_response import (
     SapiV1SubAccountVirtualSubAccountResponse,
@@ -1095,31 +1362,46 @@ from .snapshot_futures import SnapshotFutures, SnapshotFuturesDict
 from .snapshot_margin import SnapshotMargin, SnapshotMarginDict
 from .snapshot_spot import SnapshotSpot, SnapshotSpotDict
 from .snapshot_vo import SnapshotVo, SnapshotVoDict
-from .snapshot_vo1 import SnapshotVo1, SnapshotVo1Dict
-from .snapshot_vo2 import SnapshotVo2, SnapshotVo2Dict
-from .snapshot_vo4 import SnapshotVo4, SnapshotVo4Dict
+from .snapshot_vo_sapi_v1_managed_subaccount_fetch_future_asset_response import (
+    SnapshotVoSapiV1ManagedSubaccountFetchFutureAssetResponse,
+    SnapshotVoSapiV1ManagedSubaccountFetchFutureAssetResponseDict,
+)
+from .snapshot_vo_snapshot_futures import SnapshotVoSnapshotFutures, SnapshotVoSnapshotFuturesDict
+from .snapshot_vo_snapshot_margin import SnapshotVoSnapshotMargin, SnapshotVoSnapshotMarginDict
 from .source_asset import SourceAsset, SourceAssetDict
 from .spot_sub_user_asset_btc_vo_list import SpotSubUserAssetBtcVoList, SpotSubUserAssetBtcVoListDict
 from .standard_commission import StandardCommission, StandardCommissionDict
 from .sub_account import SubAccount, SubAccountDict
-from .sub_account_coinfutures_details import SubAccountCoinfuturesDetails, SubAccountCoinfuturesDetailsDict
-from .sub_account_coinfutures_position_risk import (
-    SubAccountCoinfuturesPositionRisk,
-    SubAccountCoinfuturesPositionRiskDict,
+from .sub_account_coin_futures_details import SubAccountCoinFuturesDetails, SubAccountCoinFuturesDetailsDict
+from .sub_account_coin_futures_position_risk import (
+    SubAccountCoinFuturesPositionRisk,
+    SubAccountCoinFuturesPositionRiskDict,
 )
-from .sub_account_coinfutures_summary import SubAccountCoinfuturesSummary, SubAccountCoinfuturesSummaryDict
+from .sub_account_coin_futures_summary import SubAccountCoinFuturesSummary, SubAccountCoinFuturesSummaryDict
 from .sub_account_list import SubAccountList, SubAccountListDict
-from .sub_account_list1 import SubAccountList1, SubAccountList1Dict
-from .sub_account_list2 import SubAccountList2, SubAccountList2Dict
-from .sub_account_list3 import SubAccountList3, SubAccountList3Dict
-from .sub_account_usdtfutures_details import SubAccountUsdtfuturesDetails, SubAccountUsdtfuturesDetailsDict
-from .sub_account_usdtfutures_position_risk import (
-    SubAccountUsdtfuturesPositionRisk,
-    SubAccountUsdtfuturesPositionRiskDict,
+from .sub_account_list_delivery_account_summary_resp import (
+    SubAccountListDeliveryAccountSummaryResp,
+    SubAccountListDeliveryAccountSummaryRespDict,
 )
-from .sub_account_usdtfutures_summary import SubAccountUsdtfuturesSummary, SubAccountUsdtfuturesSummaryDict
+from .sub_account_list_sapi_v1_sub_account_futures_account_summary_response import (
+    SubAccountListSapiV1SubAccountFuturesAccountSummaryResponse,
+    SubAccountListSapiV1SubAccountFuturesAccountSummaryResponseDict,
+)
+from .sub_account_list_sapi_v1_sub_account_margin_account_summary_response import (
+    SubAccountListSapiV1SubAccountMarginAccountSummaryResponse,
+    SubAccountListSapiV1SubAccountMarginAccountSummaryResponseDict,
+)
+from .sub_account_usdt_futures_details import SubAccountUsdtFuturesDetails, SubAccountUsdtFuturesDetailsDict
+from .sub_account_usdt_futures_position_risk import (
+    SubAccountUsdtFuturesPositionRisk,
+    SubAccountUsdtFuturesPositionRiskDict,
+)
+from .sub_account_usdt_futures_summary import SubAccountUsdtFuturesSummary, SubAccountUsdtFuturesSummaryDict
 from .sub_order import SubOrder, SubOrderDict
-from .sub_order1 import SubOrder1, SubOrder1Dict
+from .sub_order_sapi_v1_algo_spot_sub_orders_response import (
+    SubOrderSapiV1AlgoSpotSubOrdersResponse,
+    SubOrderSapiV1AlgoSpotSubOrdersResponseDict,
+)
 from .symbol import Symbol, SymbolDict
 from .tax_commission import TaxCommission, TaxCommissionDict
 from .ticker import Ticker, TickerDict
@@ -1175,8 +1457,8 @@ __all__ = [
     "Account",
     "AccountDict",
     "AccountProfit",
-    "AccountProfit1",
-    "AccountProfit1Dict",
+    "AccountProfitData",
+    "AccountProfitDataDict",
     "AccountProfitDict",
     "AggTrade",
     "AggTradeDict",
@@ -1233,27 +1515,27 @@ __all__ = [
     "ApiV3UserDataStreamResponse",
     "ApiV3UserDataStreamResponseDict",
     "Asset",
-    "Asset1",
-    "Asset1Dict",
-    "Asset2",
-    "Asset2Dict",
     "AssetAllocation",
-    "AssetAllocation1",
-    "AssetAllocation1Dict",
     "AssetAllocationDict",
+    "AssetAllocationSapiV1LendingAutoInvestIndexUserSummaryResponse",
+    "AssetAllocationSapiV1LendingAutoInvestIndexUserSummaryResponseDict",
+    "AssetData",
+    "AssetDataDict",
     "AssetDict",
+    "AssetWithAsset",
+    "AssetWithAssetDict",
     "Assets",
-    "Assets1",
-    "Assets1Dict",
-    "Assets2",
-    "Assets2Dict",
+    "AssetsData",
+    "AssetsDataDict",
     "AssetsDict",
+    "AssetsSapiV1SubAccountFuturesAccountResponse",
+    "AssetsSapiV1SubAccountFuturesAccountResponseDict",
     "AutoInvestAssetList",
     "AutoInvestAssetListDict",
     "Balance",
-    "Balance2",
-    "Balance2Dict",
     "BalanceDict",
+    "BalanceSapiV3SubAccountAssetsResponse",
+    "BalanceSapiV3SubAccountAssetsResponseDict",
     "BaseAsset",
     "BaseAssetDict",
     "BnbBurnStatus",
@@ -1281,65 +1563,65 @@ __all__ = [
     "CurrentBasket",
     "CurrentBasketDict",
     "Data",
-    "Data1",
-    "Data10",
-    "Data10Dict",
-    "Data11",
-    "Data11Dict",
-    "Data12",
-    "Data12Dict",
-    "Data13",
-    "Data13Dict",
-    "Data14",
-    "Data14Dict",
-    "Data15",
-    "Data15Dict",
-    "Data16",
-    "Data16Dict",
-    "Data17",
-    "Data17Dict",
-    "Data18",
-    "Data18Dict",
-    "Data19",
-    "Data19Dict",
-    "Data1Dict",
-    "Data2",
-    "Data20",
-    "Data20Dict",
-    "Data21",
-    "Data21Dict",
-    "Data22",
-    "Data22Dict",
-    "Data23",
-    "Data23Dict",
-    "Data24",
-    "Data24Dict",
-    "Data25",
-    "Data25Dict",
-    "Data26",
-    "Data26Dict",
-    "Data27",
-    "Data27Dict",
-    "Data29",
-    "Data29Dict",
-    "Data2Dict",
-    "Data3",
-    "Data30",
-    "Data30Dict",
-    "Data31",
-    "Data31Dict",
-    "Data3Dict",
-    "Data4",
-    "Data4Dict",
-    "Data6",
-    "Data6Dict",
-    "Data7",
-    "Data7Dict",
-    "Data8",
-    "Data8Dict",
-    "Data9",
-    "Data9Dict",
+    "DataDataSapiV1RebateTaxQueryResponse",
+    "DataDataSapiV1RebateTaxQueryResponseDict",
     "DataDict",
+    "DataSapiV1AccountApiTradingStatusResponse",
+    "DataSapiV1AccountApiTradingStatusResponseDict",
+    "DataSapiV1C2COrderMatchListUserOrderHistoryResponse",
+    "DataSapiV1C2COrderMatchListUserOrderHistoryResponseDict",
+    "DataSapiV1CopyTradingFuturesLeadSymbolResponse",
+    "DataSapiV1CopyTradingFuturesLeadSymbolResponseDict",
+    "DataSapiV1CopyTradingFuturesUserStatusResponse",
+    "DataSapiV1CopyTradingFuturesUserStatusResponseDict",
+    "DataSapiV1FiatOrdersResponse",
+    "DataSapiV1FiatOrdersResponseDict",
+    "DataSapiV1FiatPaymentsResponse",
+    "DataSapiV1FiatPaymentsResponseDict",
+    "DataSapiV1FuturesHistDataLinkResponse",
+    "DataSapiV1FuturesHistDataLinkResponseDict",
+    "DataSapiV1GiftcardBuyCodeTokenLimitResponse",
+    "DataSapiV1GiftcardBuyCodeTokenLimitResponseDict",
+    "DataSapiV1GiftcardRedeemCodeResponse",
+    "DataSapiV1GiftcardRedeemCodeResponseDict",
+    "DataSapiV1GiftcardVerifyResponse",
+    "DataSapiV1GiftcardVerifyResponseDict",
+    "DataSapiV1MarginIsolatedMarginDataResponse",
+    "DataSapiV1MarginIsolatedMarginDataResponseDict",
+    "DataSapiV1MiningHashTransferConfigDetailsListResponse",
+    "DataSapiV1MiningHashTransferConfigDetailsListResponseDict",
+    "DataSapiV1MiningHashTransferProfitDetailsResponse",
+    "DataSapiV1MiningHashTransferProfitDetailsResponseDict",
+    "DataSapiV1MiningPaymentListResponse",
+    "DataSapiV1MiningPaymentListResponseDict",
+    "DataSapiV1MiningPaymentOtherResponse",
+    "DataSapiV1MiningPaymentOtherResponseDict",
+    "DataSapiV1MiningPaymentUidResponse",
+    "DataSapiV1MiningPaymentUidResponseDict",
+    "DataSapiV1MiningPubAlgoListResponse",
+    "DataSapiV1MiningPubAlgoListResponseDict",
+    "DataSapiV1MiningPubCoinListResponse",
+    "DataSapiV1MiningPubCoinListResponseDict",
+    "DataSapiV1MiningStatisticsUserListResponse",
+    "DataSapiV1MiningStatisticsUserListResponseDict",
+    "DataSapiV1MiningStatisticsUserStatusResponse",
+    "DataSapiV1MiningStatisticsUserStatusResponseDict",
+    "DataSapiV1MiningWorkerDetailResponse",
+    "DataSapiV1MiningWorkerDetailResponseDict",
+    "DataSapiV1MiningWorkerListResponse",
+    "DataSapiV1MiningWorkerListResponseDict",
+    "DataSapiV1PayTransactionsResponse",
+    "DataSapiV1PayTransactionsResponseDict",
+    "DataSapiV1RebateTaxQueryResponse",
+    "DataSapiV1RebateTaxQueryResponseDict",
+    "DataSnapshotVo",
+    "DataSnapshotVoDict",
+    "DataSnapshotVoSapiV1ManagedSubaccountFetchFutureAssetResponse",
+    "DataSnapshotVoSapiV1ManagedSubaccountFetchFutureAssetResponseDict",
+    "DataSnapshotVoSnapshotFutures",
+    "DataSnapshotVoSnapshotFuturesDict",
+    "DataWithReferenceNo",
+    "DataWithReferenceNoDict",
     "DayTicker",
     "DayTickerDict",
     "DeliveryAccountSummaryResp",
@@ -1347,17 +1629,17 @@ __all__ = [
     "DeliveryPositionRiskVo",
     "DeliveryPositionRiskVoDict",
     "Detail",
-    "Detail1",
-    "Detail1Dict",
-    "Detail3",
-    "Detail3Dict",
-    "Detail4",
-    "Detail4Dict",
-    "Detail5",
-    "Detail5Dict",
-    "Detail6",
-    "Detail6Dict",
     "DetailDict",
+    "DetailOneTimeTransactionTrade",
+    "DetailOneTimeTransactionTradeDict",
+    "DetailPlan",
+    "DetailPlanDict",
+    "DetailRow",
+    "DetailRowDict",
+    "DetailSapiV1LendingAutoInvestIndexUserSummaryResponse",
+    "DetailSapiV1LendingAutoInvestIndexUserSummaryResponseDict",
+    "DetailWithTargetAsset",
+    "DetailWithTargetAssetDict",
     "Discount",
     "DiscountDict",
     "Error",
@@ -1369,8 +1651,8 @@ __all__ = [
     "Extend",
     "ExtendDict",
     "Fill",
-    "Fill2",
-    "Fill2Dict",
+    "FillApiV3SorOrderResponse",
+    "FillApiV3SorOrderResponseDict",
     "FillDict",
     "Filter",
     "FilterDict",
@@ -1390,28 +1672,28 @@ __all__ = [
     "IndicatorsDict",
     "IsolatedMarginAccountInfo",
     "IsolatedMarginAccountInfoDict",
-    "List",
-    "List1",
-    "List1Dict",
-    "List2",
-    "List2Dict",
-    "List3",
-    "List3Dict",
-    "List4",
-    "List4Dict",
-    "List5",
-    "List5Dict",
-    "List6",
-    "List6Dict",
-    "List7",
-    "List7Dict",
-    "List8",
-    "List8Dict",
-    "ListDict",
+    "ListModel",
+    "ListModelDict",
+    "ListSapiV1ConvertLimitQueryOpenOrdersResponse",
+    "ListSapiV1ConvertLimitQueryOpenOrdersResponseDict",
+    "ListSapiV1ConvertTradeFlowResponse",
+    "ListSapiV1ConvertTradeFlowResponseDict",
+    "ListSapiV1DciProductListResponse",
+    "ListSapiV1DciProductListResponseDict",
+    "ListSapiV1DciProductPositionsResponse",
+    "ListSapiV1DciProductPositionsResponseDict",
+    "ListSapiV1NftHistoryDepositResponse",
+    "ListSapiV1NftHistoryDepositResponseDict",
+    "ListSapiV1NftHistoryTransactionsResponse",
+    "ListSapiV1NftHistoryTransactionsResponseDict",
+    "ListSapiV1NftHistoryWithdrawResponse",
+    "ListSapiV1NftHistoryWithdrawResponseDict",
+    "ListSapiV1NftUserGetAssetResponse",
+    "ListSapiV1NftUserGetAssetResponseDict",
     "ManagerSubTransferHistoryVo",
-    "ManagerSubTransferHistoryVo2",
-    "ManagerSubTransferHistoryVo2Dict",
     "ManagerSubTransferHistoryVoDict",
+    "ManagerSubTransferHistoryVoSapiV1ManagedSubaccountQueryTransLogResponse",
+    "ManagerSubTransferHistoryVoSapiV1ManagedSubaccountQueryTransLogResponseDict",
     "ManagerSubUserInfoVoList",
     "ManagerSubUserInfoVoListDict",
     "MarginOcoOrder",
@@ -1443,44 +1725,44 @@ __all__ = [
     "OcoOrder",
     "OcoOrderDict",
     "Order",
-    "Order1",
-    "Order15",
-    "Order15Dict",
-    "Order17",
-    "Order17Dict",
-    "Order1Dict",
     "OrderDetails",
     "OrderDetailsDict",
     "OrderDict",
     "OrderReport",
-    "OrderReport1",
-    "OrderReport1Dict",
-    "OrderReport2",
-    "OrderReport2Dict",
-    "OrderReport3",
-    "OrderReport3Dict",
-    "OrderReport5",
-    "OrderReport5Dict",
-    "OrderReport6",
-    "OrderReport6Dict",
+    "OrderReportApiV3OrderListOcoResponse",
+    "OrderReportApiV3OrderListOcoResponseDict",
     "OrderReportDict",
+    "OrderReportMarginOcoOrder",
+    "OrderReportMarginOcoOrderDict",
+    "OrderReportSapiV1MarginOrderOcoResponse",
+    "OrderReportSapiV1MarginOrderOcoResponseDict",
+    "OrderReportWithWorkingTime",
+    "OrderReportWithWorkingTimeDict",
+    "OrderReportWithoutOrigClientOrderId",
+    "OrderReportWithoutOrigClientOrderIdDict",
     "OrderResponseAck",
     "OrderResponseAckDict",
     "OrderResponseFull",
     "OrderResponseFullDict",
     "OrderResponseResult",
     "OrderResponseResultDict",
+    "OrderWithAlgoId",
+    "OrderWithAlgoIdDict",
+    "OrderWithAlgoIdWithoutPositionSide",
+    "OrderWithAlgoIdWithoutPositionSideDict",
+    "OrderWithoutOrigClientOrderId",
+    "OrderWithoutOrigClientOrderIdDict",
     "OtherProfit",
     "OtherProfitDict",
     "PayerInfo",
     "PayerInfoDict",
     "Plan",
-    "Plan1",
-    "Plan1Dict",
     "PlanDict",
+    "PlanSapiV1LendingAutoInvestPlanIdResponse",
+    "PlanSapiV1LendingAutoInvestPlanIdResponseDict",
     "Position",
-    "Position1",
-    "Position1Dict",
+    "PositionData",
+    "PositionDataDict",
     "PositionDict",
     "PriceTicker",
     "PriceTickerDict",
@@ -1507,103 +1789,103 @@ __all__ = [
     "RoiAndDimensionTypeList",
     "RoiAndDimensionTypeListDict",
     "Row",
-    "Row1",
-    "Row10",
-    "Row10Dict",
-    "Row11",
-    "Row11Dict",
-    "Row12",
-    "Row12Dict",
-    "Row13",
-    "Row13Dict",
-    "Row14",
-    "Row14Dict",
-    "Row15",
-    "Row15Dict",
-    "Row16",
-    "Row16Dict",
-    "Row17",
-    "Row17Dict",
-    "Row18",
-    "Row18Dict",
-    "Row19",
-    "Row19Dict",
-    "Row1Dict",
-    "Row2",
-    "Row20",
-    "Row20Dict",
-    "Row21",
-    "Row21Dict",
-    "Row22",
-    "Row22Dict",
-    "Row23",
-    "Row23Dict",
-    "Row24",
-    "Row24Dict",
-    "Row25",
-    "Row25Dict",
-    "Row26",
-    "Row26Dict",
-    "Row27",
-    "Row27Dict",
-    "Row28",
-    "Row28Dict",
-    "Row29",
-    "Row29Dict",
-    "Row2Dict",
-    "Row3",
-    "Row30",
-    "Row30Dict",
-    "Row31",
-    "Row31Dict",
-    "Row32",
-    "Row32Dict",
-    "Row33",
-    "Row33Dict",
-    "Row34",
-    "Row34Dict",
-    "Row35",
-    "Row35Dict",
-    "Row37",
-    "Row37Dict",
-    "Row38",
-    "Row38Dict",
-    "Row39",
-    "Row39Dict",
-    "Row3Dict",
-    "Row4",
-    "Row40",
-    "Row40Dict",
-    "Row41",
-    "Row41Dict",
-    "Row42",
-    "Row42Dict",
-    "Row43",
-    "Row43Dict",
-    "Row44",
-    "Row44Dict",
-    "Row45",
-    "Row45Dict",
-    "Row46",
-    "Row46Dict",
-    "Row47",
-    "Row47Dict",
-    "Row48",
-    "Row48Dict",
-    "Row49",
-    "Row49Dict",
-    "Row4Dict",
-    "Row5",
-    "Row5Dict",
-    "Row6",
-    "Row6Dict",
-    "Row7",
-    "Row7Dict",
-    "Row8",
-    "Row8Dict",
-    "Row9",
-    "Row9Dict",
     "RowDict",
+    "RowSapiV1AssetAssetDividendResponse",
+    "RowSapiV1AssetAssetDividendResponseDict",
+    "RowSapiV1AssetConvertTransferQueryByPageResponse",
+    "RowSapiV1AssetConvertTransferQueryByPageResponseDict",
+    "RowSapiV1AssetCustodyTransferHistoryResponse",
+    "RowSapiV1AssetCustodyTransferHistoryResponseDict",
+    "RowSapiV1AssetLedgerTransferCloudMiningQueryByPageResponse",
+    "RowSapiV1AssetLedgerTransferCloudMiningQueryByPageResponseDict",
+    "RowSapiV1AssetTransferResponse",
+    "RowSapiV1AssetTransferResponseDict",
+    "RowSapiV1EthStakingEthHistoryRateHistoryResponse",
+    "RowSapiV1EthStakingEthHistoryRateHistoryResponseDict",
+    "RowSapiV1EthStakingEthHistoryRedemptionHistoryResponse",
+    "RowSapiV1EthStakingEthHistoryRedemptionHistoryResponseDict",
+    "RowSapiV1EthStakingEthHistoryRewardsHistoryResponse",
+    "RowSapiV1EthStakingEthHistoryRewardsHistoryResponseDict",
+    "RowSapiV1EthStakingEthHistoryStakingHistoryResponse",
+    "RowSapiV1EthStakingEthHistoryStakingHistoryResponseDict",
+    "RowSapiV1EthStakingEthHistoryWbethRewardsHistoryResponse",
+    "RowSapiV1EthStakingEthHistoryWbethRewardsHistoryResponseDict",
+    "RowSapiV1FuturesTransferResponse",
+    "RowSapiV1FuturesTransferResponseDict",
+    "RowSapiV1LoanBorrowHistoryResponse",
+    "RowSapiV1LoanBorrowHistoryResponseDict",
+    "RowSapiV1LoanCollateralDataResponse",
+    "RowSapiV1LoanCollateralDataResponseDict",
+    "RowSapiV1LoanCustomizeMarginCallResponse",
+    "RowSapiV1LoanCustomizeMarginCallResponseDict",
+    "RowSapiV1LoanLoanableDataResponse",
+    "RowSapiV1LoanLoanableDataResponseDict",
+    "RowSapiV1LoanLtvAdjustmentHistoryResponse",
+    "RowSapiV1LoanLtvAdjustmentHistoryResponseDict",
+    "RowSapiV1LoanOngoingOrdersResponse",
+    "RowSapiV1LoanOngoingOrdersResponseDict",
+    "RowSapiV1LoanRepayHistoryResponse",
+    "RowSapiV1LoanRepayHistoryResponseDict",
+    "RowSapiV1LoanVipCollateralAccountResponse",
+    "RowSapiV1LoanVipCollateralAccountResponseDict",
+    "RowSapiV1LoanVipCollateralDataResponse",
+    "RowSapiV1LoanVipCollateralDataResponseDict",
+    "RowSapiV1LoanVipLoanableDataResponse",
+    "RowSapiV1LoanVipLoanableDataResponseDict",
+    "RowSapiV1LoanVipOngoingOrdersResponse",
+    "RowSapiV1LoanVipOngoingOrdersResponseDict",
+    "RowSapiV1LoanVipRepayHistoryResponse",
+    "RowSapiV1LoanVipRepayHistoryResponseDict",
+    "RowSapiV1LoanVipRequestDataResponse",
+    "RowSapiV1LoanVipRequestDataResponseDict",
+    "RowSapiV1MarginBorrowRepayResponse",
+    "RowSapiV1MarginBorrowRepayResponseDict",
+    "RowSapiV1MarginExchangeSmallLiabilityHistoryResponse",
+    "RowSapiV1MarginExchangeSmallLiabilityHistoryResponseDict",
+    "RowSapiV1MarginForceLiquidationRecResponse",
+    "RowSapiV1MarginForceLiquidationRecResponseDict",
+    "RowSapiV1MarginInterestHistoryResponse",
+    "RowSapiV1MarginInterestHistoryResponseDict",
+    "RowSapiV1MarginTransferResponse",
+    "RowSapiV1MarginTransferResponseDict",
+    "RowSapiV1SimpleEarnFlexibleHistoryCollateralRecordResponse",
+    "RowSapiV1SimpleEarnFlexibleHistoryCollateralRecordResponseDict",
+    "RowSapiV1SimpleEarnFlexibleHistoryRateHistoryResponse",
+    "RowSapiV1SimpleEarnFlexibleHistoryRateHistoryResponseDict",
+    "RowSapiV1SimpleEarnFlexibleHistoryRedemptionRecordResponse",
+    "RowSapiV1SimpleEarnFlexibleHistoryRedemptionRecordResponseDict",
+    "RowSapiV1SimpleEarnFlexibleHistoryRewardsRecordResponse",
+    "RowSapiV1SimpleEarnFlexibleHistoryRewardsRecordResponseDict",
+    "RowSapiV1SimpleEarnFlexibleHistorySubscriptionRecordResponse",
+    "RowSapiV1SimpleEarnFlexibleHistorySubscriptionRecordResponseDict",
+    "RowSapiV1SimpleEarnFlexibleListResponse",
+    "RowSapiV1SimpleEarnFlexibleListResponseDict",
+    "RowSapiV1SimpleEarnFlexiblePositionResponse",
+    "RowSapiV1SimpleEarnFlexiblePositionResponseDict",
+    "RowSapiV1SimpleEarnLockedHistoryRedemptionRecordResponse",
+    "RowSapiV1SimpleEarnLockedHistoryRedemptionRecordResponseDict",
+    "RowSapiV1SimpleEarnLockedHistoryRewardsRecordResponse",
+    "RowSapiV1SimpleEarnLockedHistoryRewardsRecordResponseDict",
+    "RowSapiV1SimpleEarnLockedHistorySubscriptionRecordResponse",
+    "RowSapiV1SimpleEarnLockedHistorySubscriptionRecordResponseDict",
+    "RowSapiV1SimpleEarnLockedListResponse",
+    "RowSapiV1SimpleEarnLockedListResponseDict",
+    "RowSapiV1SimpleEarnLockedPositionResponse",
+    "RowSapiV1SimpleEarnLockedPositionResponseDict",
+    "RowSapiV2LoanFlexibleBorrowHistoryResponse",
+    "RowSapiV2LoanFlexibleBorrowHistoryResponseDict",
+    "RowSapiV2LoanFlexibleCollateralDataResponse",
+    "RowSapiV2LoanFlexibleCollateralDataResponseDict",
+    "RowSapiV2LoanFlexibleLoanableDataResponse",
+    "RowSapiV2LoanFlexibleLoanableDataResponseDict",
+    "RowSapiV2LoanFlexibleLtvAdjustmentHistoryResponse",
+    "RowSapiV2LoanFlexibleLtvAdjustmentHistoryResponseDict",
+    "RowSapiV2LoanFlexibleOngoingOrdersResponse",
+    "RowSapiV2LoanFlexibleOngoingOrdersResponseDict",
+    "RowSapiV2LoanFlexibleRepayHistoryResponse",
+    "RowSapiV2LoanFlexibleRepayHistoryResponseDict",
+    "RowWithTime",
+    "RowWithTimeDict",
     "SapiV1AccountApiRestrictionsResponse",
     "SapiV1AccountApiRestrictionsResponseDict",
     "SapiV1AccountApiTradingStatusResponse",
@@ -1659,9 +1941,9 @@ __all__ = [
     "SapiV1AssetTradeFeeResponse",
     "SapiV1AssetTradeFeeResponseDict",
     "SapiV1AssetTransferResponse",
-    "SapiV1AssetTransferResponse1",
-    "SapiV1AssetTransferResponse1Dict",
     "SapiV1AssetTransferResponseDict",
+    "SapiV1AssetTransferResponseUserUniversalTransferUserData",
+    "SapiV1AssetTransferResponseUserUniversalTransferUserDataDict",
     "SapiV1AssetWalletBalanceResponse",
     "SapiV1AssetWalletBalanceResponseDict",
     "SapiV1BlvtRedeemRecordResponse",
@@ -1759,9 +2041,9 @@ __all__ = [
     "SapiV1FuturesHistDataLinkResponse",
     "SapiV1FuturesHistDataLinkResponseDict",
     "SapiV1FuturesTransferResponse",
-    "SapiV1FuturesTransferResponse1",
-    "SapiV1FuturesTransferResponse1Dict",
     "SapiV1FuturesTransferResponseDict",
+    "SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserData",
+    "SapiV1FuturesTransferResponseGetFutureAccountTransactionHistoryListUserDataDict",
     "SapiV1GiftcardBuyCodeResponse",
     "SapiV1GiftcardBuyCodeResponseDict",
     "SapiV1GiftcardBuyCodeTokenLimitResponse",
@@ -1893,9 +2175,9 @@ __all__ = [
     "SapiV1MarginAvailableInventoryResponse",
     "SapiV1MarginAvailableInventoryResponseDict",
     "SapiV1MarginBorrowRepayResponse",
-    "SapiV1MarginBorrowRepayResponse1",
-    "SapiV1MarginBorrowRepayResponse1Dict",
     "SapiV1MarginBorrowRepayResponseDict",
+    "SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserData",
+    "SapiV1MarginBorrowRepayResponseQueryBorrowRepayRecordsInMarginAccountUserDataDict",
     "SapiV1MarginCapitalFlowResponse",
     "SapiV1MarginCapitalFlowResponseDict",
     "SapiV1MarginCrossMarginCollateralRatioResponse",
@@ -2015,9 +2297,9 @@ __all__ = [
     "SapiV1PortfolioRepayFuturesNegativeBalanceResponse",
     "SapiV1PortfolioRepayFuturesNegativeBalanceResponseDict",
     "SapiV1PortfolioRepayFuturesSwitchResponse",
-    "SapiV1PortfolioRepayFuturesSwitchResponse1",
-    "SapiV1PortfolioRepayFuturesSwitchResponse1Dict",
     "SapiV1PortfolioRepayFuturesSwitchResponseDict",
+    "SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserData",
+    "SapiV1PortfolioRepayFuturesSwitchResponseGetAutoRepayFuturesStatusUserDataDict",
     "SapiV1PortfolioRepayResponse",
     "SapiV1PortfolioRepayResponseDict",
     "SapiV1RebateTaxQueryResponse",
@@ -2083,9 +2365,9 @@ __all__ = [
     "SapiV1SubAccountFuturesEnableResponse",
     "SapiV1SubAccountFuturesEnableResponseDict",
     "SapiV1SubAccountFuturesInternalTransferResponse",
-    "SapiV1SubAccountFuturesInternalTransferResponse1",
-    "SapiV1SubAccountFuturesInternalTransferResponse1Dict",
     "SapiV1SubAccountFuturesInternalTransferResponseDict",
+    "SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznh",
+    "SapiV1SubAccountFuturesInternalTransferResponseVariantVfyznhDict",
     "SapiV1SubAccountFuturesPositionRiskResponse",
     "SapiV1SubAccountFuturesPositionRiskResponseDict",
     "SapiV1SubAccountFuturesTransferResponse",
@@ -2119,9 +2401,9 @@ __all__ = [
     "SapiV1SubAccountTransferSubUserHistoryResponse",
     "SapiV1SubAccountTransferSubUserHistoryResponseDict",
     "SapiV1SubAccountUniversalTransferResponse",
-    "SapiV1SubAccountUniversalTransferResponse1",
-    "SapiV1SubAccountUniversalTransferResponse1Dict",
     "SapiV1SubAccountUniversalTransferResponseDict",
+    "SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccount",
+    "SapiV1SubAccountUniversalTransferResponseUniversalTransferForMasterAccountDict",
     "SapiV1SubAccountVirtualSubAccountResponse",
     "SapiV1SubAccountVirtualSubAccountResponseDict",
     "SapiV1SystemStatusResponse",
@@ -2175,13 +2457,13 @@ __all__ = [
     "SnapshotSpot",
     "SnapshotSpotDict",
     "SnapshotVo",
-    "SnapshotVo1",
-    "SnapshotVo1Dict",
-    "SnapshotVo2",
-    "SnapshotVo2Dict",
-    "SnapshotVo4",
-    "SnapshotVo4Dict",
     "SnapshotVoDict",
+    "SnapshotVoSapiV1ManagedSubaccountFetchFutureAssetResponse",
+    "SnapshotVoSapiV1ManagedSubaccountFetchFutureAssetResponseDict",
+    "SnapshotVoSnapshotFutures",
+    "SnapshotVoSnapshotFuturesDict",
+    "SnapshotVoSnapshotMargin",
+    "SnapshotVoSnapshotMarginDict",
     "SourceAsset",
     "SourceAssetDict",
     "SpotSubUserAssetBtcVoList",
@@ -2189,31 +2471,31 @@ __all__ = [
     "StandardCommission",
     "StandardCommissionDict",
     "SubAccount",
-    "SubAccountCoinfuturesDetails",
-    "SubAccountCoinfuturesDetailsDict",
-    "SubAccountCoinfuturesPositionRisk",
-    "SubAccountCoinfuturesPositionRiskDict",
-    "SubAccountCoinfuturesSummary",
-    "SubAccountCoinfuturesSummaryDict",
+    "SubAccountCoinFuturesDetails",
+    "SubAccountCoinFuturesDetailsDict",
+    "SubAccountCoinFuturesPositionRisk",
+    "SubAccountCoinFuturesPositionRiskDict",
+    "SubAccountCoinFuturesSummary",
+    "SubAccountCoinFuturesSummaryDict",
     "SubAccountDict",
     "SubAccountList",
-    "SubAccountList1",
-    "SubAccountList1Dict",
-    "SubAccountList2",
-    "SubAccountList2Dict",
-    "SubAccountList3",
-    "SubAccountList3Dict",
+    "SubAccountListDeliveryAccountSummaryResp",
+    "SubAccountListDeliveryAccountSummaryRespDict",
     "SubAccountListDict",
-    "SubAccountUsdtfuturesDetails",
-    "SubAccountUsdtfuturesDetailsDict",
-    "SubAccountUsdtfuturesPositionRisk",
-    "SubAccountUsdtfuturesPositionRiskDict",
-    "SubAccountUsdtfuturesSummary",
-    "SubAccountUsdtfuturesSummaryDict",
+    "SubAccountListSapiV1SubAccountFuturesAccountSummaryResponse",
+    "SubAccountListSapiV1SubAccountFuturesAccountSummaryResponseDict",
+    "SubAccountListSapiV1SubAccountMarginAccountSummaryResponse",
+    "SubAccountListSapiV1SubAccountMarginAccountSummaryResponseDict",
+    "SubAccountUsdtFuturesDetails",
+    "SubAccountUsdtFuturesDetailsDict",
+    "SubAccountUsdtFuturesPositionRisk",
+    "SubAccountUsdtFuturesPositionRiskDict",
+    "SubAccountUsdtFuturesSummary",
+    "SubAccountUsdtFuturesSummaryDict",
     "SubOrder",
-    "SubOrder1",
-    "SubOrder1Dict",
     "SubOrderDict",
+    "SubOrderSapiV1AlgoSpotSubOrdersResponse",
+    "SubOrderSapiV1AlgoSpotSubOrdersResponseDict",
     "Symbol",
     "SymbolDict",
     "TaxCommission",

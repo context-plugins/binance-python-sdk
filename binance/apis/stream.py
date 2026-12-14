@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -35,7 +36,7 @@ class Stream:
 
     def close_a_listen_key_user_stream(
         self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Close out a user data stream.
 
         Weight: 2
@@ -78,7 +79,7 @@ class Stream:
 
     def ping_keep_alive_a_listen_key_user_stream(
         self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Keepalive a user data stream to prevent a time out. User data streams will close after 60 minutes. It's
         recommended to send a ping about every 30 minutes.
 
@@ -110,8 +111,8 @@ class AsyncStream:
         self._with_raw_response = AsyncStreamWithRawResponse(client, server, auth)
 
     async def close_a_listen_key_user_stream(
-        self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+        self, *, listen_key: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Close out a user data stream.
 
         Weight: 2
@@ -133,7 +134,7 @@ class AsyncStream:
         )
 
     async def create_a_listen_key_user_stream(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV3UserDataStreamResponse:
         """Start a new user data stream. The stream will close after 60 minutes unless a keepalive is sent. If the
         account has an active ``listenKey``, that ``listenKey`` will be returned and its validity will be extended for
@@ -153,8 +154,8 @@ class AsyncStream:
         return unwrap(await self._with_raw_response.create_a_listen_key_user_stream(request_options=request_options))
 
     async def ping_keep_alive_a_listen_key_user_stream(
-        self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+        self, *, listen_key: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Keepalive a user data stream to prevent a time out. User data streams will close after 60 minutes. It's
         recommended to send a ping about every 30 minutes.
 
@@ -184,7 +185,7 @@ class AsyncStream:
 class StreamWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def close_a_listen_key_user_stream(
         self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, CloseAListenKeyUserStreamErrorBody]:
+    ) -> ApiResult[dict[str, Any], CloseAListenKeyUserStreamErrorBody]:
         """Close out a user data stream.
 
         Weight: 2
@@ -202,7 +203,7 @@ class StreamWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             query_params=[param[str | None]("listenKey", listen_key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=close_a_listen_key_user_stream_error_mapper,
             request_options=request_options,
         )
@@ -234,7 +235,7 @@ class StreamWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def ping_keep_alive_a_listen_key_user_stream(
         self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, PingKeepAliveAListenKeyUserStreamApiErrorBody]:
+    ) -> ApiResult[dict[str, Any], PingKeepAliveAListenKeyUserStreamApiErrorBody]:
         """Keepalive a user data stream to prevent a time out. User data streams will close after 60 minutes. It's
         recommended to send a ping about every 30 minutes.
 
@@ -253,7 +254,7 @@ class StreamWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             query_params=[param[str | None]("listenKey", listen_key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=ping_keep_alive_a_listen_key_user_stream_api_error_mapper,
             request_options=request_options,
         )
@@ -261,8 +262,8 @@ class StreamWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
 class AsyncStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def close_a_listen_key_user_stream(
-        self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, CloseAListenKeyUserStreamErrorBody]:
+        self, *, listen_key: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[dict[str, Any], CloseAListenKeyUserStreamErrorBody]:
         """Close out a user data stream.
 
         Weight: 2
@@ -280,13 +281,13 @@ class AsyncStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             query_params=[param[str | None]("listenKey", listen_key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=close_a_listen_key_user_stream_error_mapper,
             request_options=request_options,
         )
 
     async def create_a_listen_key_user_stream(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV3UserDataStreamResponse, RawError]:
         """Start a new user data stream. The stream will close after 60 minutes unless a keepalive is sent. If the
         account has an active ``listenKey``, that ``listenKey`` will be returned and its validity will be extended for
@@ -311,8 +312,8 @@ class AsyncStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def ping_keep_alive_a_listen_key_user_stream(
-        self, *, listen_key: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, PingKeepAliveAListenKeyUserStreamApiErrorBody]:
+        self, *, listen_key: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[dict[str, Any], PingKeepAliveAListenKeyUserStreamApiErrorBody]:
         """Keepalive a user data stream to prevent a time out. User data streams will close after 60 minutes. It's
         recommended to send a ping about every 30 minutes.
 
@@ -331,7 +332,7 @@ class AsyncStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             query_params=[param[str | None]("listenKey", listen_key)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=ping_keep_alive_a_listen_key_user_stream_api_error_mapper,
             request_options=request_options,
         )

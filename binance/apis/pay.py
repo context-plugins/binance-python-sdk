@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -86,7 +87,7 @@ class AsyncPay:
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1PayTransactionsResponse:
         """- If startTime and endTime are not sent, the recent 90 days' data will be returned.
         - The max interval between startTime and endTime is 90 days.
@@ -184,7 +185,7 @@ class AsyncPayWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         end_time: int | None = None,
         limit: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1PayTransactionsResponse, GetPayTradeHistoryUserDataErrorBody]:
         """- If startTime and endTime are not sent, the recent 90 days' data will be returned.
         - The max interval between startTime and endTime is 90 days.

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -36,7 +37,7 @@ from ..errors.subscribe_dual_investment_products_user_data_error import (
 )
 from ..models.enums.auto_compound_plan import AutoCompoundPlanOrStr
 from ..models.enums.option_type import OptionTypeOrStr
-from ..models.enums.status2 import Status2OrStr
+from ..models.enums.status_get_dual_investment_positions_user_data import StatusGetDualInvestmentPositionsUserDataOrStr
 from ..models.sapi_v1_dci_product_accounts_response import SapiV1DciProductAccountsResponse
 from ..models.sapi_v1_dci_product_auto_compound_edit_status_response import (
     SapiV1DciProductAutoCompoundEditStatusResponse,
@@ -129,7 +130,7 @@ class DualInvestment:
         timestamp: int,
         signature: str,
         *,
-        status: Status2OrStr | None = None,
+        status: StatusGetDualInvestmentPositionsUserDataOrStr | None = None,
         page_size: str | None = None,
         page_index: int | None = None,
         recv_window: int | None = None,
@@ -286,7 +287,7 @@ class AsyncDualInvestment:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1DciProductAutoCompoundEditStatusResponse:
         """Change Auto-Compound status
 
@@ -327,7 +328,7 @@ class AsyncDualInvestment:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1DciProductAccountsResponse:
         """Check Dual Investment accounts
 
@@ -356,11 +357,11 @@ class AsyncDualInvestment:
         timestamp: int,
         signature: str,
         *,
-        status: Status2OrStr | None = None,
+        status: StatusGetDualInvestmentPositionsUserDataOrStr | None = None,
         page_size: str | None = None,
         page_index: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1DciProductPositionsResponse:
         """Get Dual Investment positions (batch)
 
@@ -407,7 +408,7 @@ class AsyncDualInvestment:
         page_size: str | None = None,
         page_index: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1DciProductListResponse:
         """Get Dual Investment product list
 
@@ -458,7 +459,7 @@ class AsyncDualInvestment:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1DciProductSubscribeResponse:
         """Subscribe Dual Investment products
 
@@ -588,7 +589,7 @@ class DualInvestmentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         timestamp: int,
         signature: str,
         *,
-        status: Status2OrStr | None = None,
+        status: StatusGetDualInvestmentPositionsUserDataOrStr | None = None,
         page_size: str | None = None,
         page_index: int | None = None,
         recv_window: int | None = None,
@@ -619,7 +620,7 @@ class DualInvestmentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             query_params=[
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
-                param[Status2OrStr | None]("status", status),
+                param[StatusGetDualInvestmentPositionsUserDataOrStr | None]("status", status),
                 param[str | None]("pageSize", page_size),
                 param[int | None]("pageIndex", page_index),
                 param[int | None]("recvWindow", recv_window),
@@ -745,7 +746,7 @@ class AsyncDualInvestmentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1DciProductAutoCompoundEditStatusResponse, ChangeAutoCompoundStatusUserDataErrorBody]:
         """Change Auto-Compound status
 
@@ -789,7 +790,7 @@ class AsyncDualInvestmentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1DciProductAccountsResponse, CheckDualInvestmentAccountsUserDataErrorBody]:
         """Check Dual Investment accounts
 
@@ -823,11 +824,11 @@ class AsyncDualInvestmentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         timestamp: int,
         signature: str,
         *,
-        status: Status2OrStr | None = None,
+        status: StatusGetDualInvestmentPositionsUserDataOrStr | None = None,
         page_size: str | None = None,
         page_index: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1DciProductPositionsResponse, GetDualInvestmentPositionsUserDataErrorBody]:
         """Get Dual Investment positions (batch)
 
@@ -854,7 +855,7 @@ class AsyncDualInvestmentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             query_params=[
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
-                param[Status2OrStr | None]("status", status),
+                param[StatusGetDualInvestmentPositionsUserDataOrStr | None]("status", status),
                 param[str | None]("pageSize", page_size),
                 param[int | None]("pageIndex", page_index),
                 param[int | None]("recvWindow", recv_window),
@@ -876,7 +877,7 @@ class AsyncDualInvestmentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         page_size: str | None = None,
         page_index: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1DciProductListResponse, GetDualInvestmentProductListUserDataErrorBody]:
         """Get Dual Investment product list
 
@@ -929,7 +930,7 @@ class AsyncDualInvestmentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1DciProductSubscribeResponse, SubscribeDualInvestmentProductsUserDataErrorBody]:
         """Subscribe Dual Investment products
 

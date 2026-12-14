@@ -3,14 +3,14 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .row2 import Row2, Row2Dict
+from .row_sapi_v1_margin_transfer_response import RowSapiV1MarginTransferResponse, RowSapiV1MarginTransferResponseDict
 
 
 class SapiV1MarginTransferResponse(SdkBaseModel):
-    rows: list[Row2]
+    rows: list[RowSapiV1MarginTransferResponse]
     total: int
 
 
 class SapiV1MarginTransferResponseDict(TypedDict):
-    rows: list[Row2Dict]
+    rows: list[RowSapiV1MarginTransferResponseDict]
     total: int

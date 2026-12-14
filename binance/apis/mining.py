@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -597,7 +598,7 @@ class AsyncMining:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MiningStatisticsUserListResponse:
         """Weight(IP): 5
 
@@ -622,7 +623,7 @@ class AsyncMining:
         )
 
     async def acquiring_algorithm_market_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SapiV1MiningPubAlgoListResponse:
         """Weight(IP): 1
 
@@ -638,7 +639,7 @@ class AsyncMining:
         return unwrap(await self._with_raw_response.acquiring_algorithm_market_data(request_options=request_options))
 
     async def acquiring_coin_name_market_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SapiV1MiningPubCoinListResponse:
         """Weight(IP): 1
 
@@ -661,7 +662,7 @@ class AsyncMining:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MiningHashTransferConfigCancelResponse:
         """Weight(IP): 5
 
@@ -698,7 +699,7 @@ class AsyncMining:
         page_index: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MiningPaymentListResponse:
         """Weight(IP): 5
 
@@ -750,7 +751,7 @@ class AsyncMining:
         page_index: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MiningPaymentOtherResponse:
         """Weight(IP): 5
 
@@ -799,7 +800,7 @@ class AsyncMining:
         page_index: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MiningHashTransferProfitDetailsResponse:
         """Weight(IP): 5
 
@@ -840,7 +841,7 @@ class AsyncMining:
         page_index: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MiningHashTransferConfigDetailsListResponse:
         """Weight(IP): 5
 
@@ -881,7 +882,7 @@ class AsyncMining:
         start_date: str | None = None,
         end_date: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MiningHashTransferConfigResponse:
         """Weight(IP): 5
 
@@ -930,7 +931,7 @@ class AsyncMining:
         page_index: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MiningPaymentUidResponse:
         """Weight(IP): 5
 
@@ -974,7 +975,7 @@ class AsyncMining:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MiningWorkerDetailResponse:
         """Weight(IP): 5
 
@@ -1017,7 +1018,7 @@ class AsyncMining:
         sort_column: int | None = None,
         worker_status: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MiningWorkerListResponse:
         """Weight(IP): 5
 
@@ -1063,7 +1064,7 @@ class AsyncMining:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1MiningStatisticsUserStatusResponse:
         """Weight(IP): 5
 
@@ -1648,7 +1649,7 @@ class AsyncMiningWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MiningStatisticsUserListResponse, AccountListUserDataErrorBody]:
         """Weight(IP): 5
 
@@ -1680,7 +1681,7 @@ class AsyncMiningWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def acquiring_algorithm_market_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SapiV1MiningPubAlgoListResponse, AcquiringAlgorithmMarketDataErrorBody]:
         """Weight(IP): 1
 
@@ -1700,7 +1701,7 @@ class AsyncMiningWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def acquiring_coin_name_market_data(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SapiV1MiningPubCoinListResponse, AcquiringCoinNameMarketDataErrorBody]:
         """Weight(IP): 1
 
@@ -1727,7 +1728,7 @@ class AsyncMiningWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MiningHashTransferConfigCancelResponse, CancelHashrateResaleConfigurationUserDataErrorBody]:
         """Weight(IP): 5
 
@@ -1772,7 +1773,7 @@ class AsyncMiningWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         page_index: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MiningPaymentListResponse, EarningsListUserDataErrorBody]:
         """Weight(IP): 5
 
@@ -1826,7 +1827,7 @@ class AsyncMiningWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         page_index: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MiningPaymentOtherResponse, ExtraBonusListUserDataErrorBody]:
         """Weight(IP): 5
 
@@ -1877,7 +1878,7 @@ class AsyncMiningWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         page_index: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MiningHashTransferProfitDetailsResponse, HashrateResaleDetailsUserDataErrorBody]:
         """Weight(IP): 5
 
@@ -1920,7 +1921,7 @@ class AsyncMiningWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         page_index: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MiningHashTransferConfigDetailsListResponse, HashrateResaleListUserDataErrorBody]:
         """Weight(IP): 5
 
@@ -1963,7 +1964,7 @@ class AsyncMiningWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         start_date: str | None = None,
         end_date: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MiningHashTransferConfigResponse, HashrateResaleRequestUserDataErrorBody]:
         """Weight(IP): 5
 
@@ -2015,7 +2016,7 @@ class AsyncMiningWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         page_index: int | None = None,
         page_size: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MiningPaymentUidResponse, MiningAccountEarningUserDataErrorBody]:
         """Weight(IP): 5
 
@@ -2061,7 +2062,7 @@ class AsyncMiningWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MiningWorkerDetailResponse, RequestForDetailMinerListUserDataErrorBody]:
         """Weight(IP): 5
 
@@ -2106,7 +2107,7 @@ class AsyncMiningWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         sort_column: int | None = None,
         worker_status: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MiningWorkerListResponse, RequestForMinerListUserDataErrorBody]:
         """Weight(IP): 5
 
@@ -2154,7 +2155,7 @@ class AsyncMiningWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1MiningStatisticsUserStatusResponse, StatisticListUserDataErrorBody]:
         """Weight(IP): 5
 

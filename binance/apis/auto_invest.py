@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -76,12 +77,14 @@ from ..errors.query_subscription_transaction_history_error import (
     QuerySubscriptionTransactionHistoryErrorBody,
     query_subscription_transaction_history_error_mapper,
 )
-from ..models.detail1 import Detail1, Detail1Dict
-from ..models.detail5 import Detail5, Detail5Dict
+from ..models.detail_one_time_transaction_trade import DetailOneTimeTransactionTrade, DetailOneTimeTransactionTradeDict
+from ..models.detail_with_target_asset import DetailWithTargetAsset, DetailWithTargetAssetDict
 from ..models.enums.plan_type import PlanTypeOrStr
-from ..models.enums.plan_type1 import PlanType1OrStr
+from ..models.enums.plan_type_query_subscription_transaction_history import (
+    PlanTypeQuerySubscriptionTransactionHistoryOrStr,
+)
 from ..models.enums.source_type import SourceTypeOrStr
-from ..models.enums.status1 import Status1OrStr
+from ..models.enums.status_change_plan_status import StatusChangePlanStatusOrStr
 from ..models.enums.subscription_cycle import SubscriptionCycleOrStr
 from ..models.enums.subscription_start_weekday import SubscriptionStartWeekdayOrStr
 from ..models.sapi_v1_lending_auto_invest_all_asset_response import SapiV1LendingAutoInvestAllAssetResponse
@@ -121,7 +124,7 @@ class AutoInvest:
     def change_plan_status(
         self,
         plan_id: int,
-        status: Status1OrStr,
+        status: StatusChangePlanStatusOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -420,7 +423,7 @@ class AutoInvest:
         subscription_start_day: int | None = None,
         subscription_start_weekday: SubscriptionStartWeekdayOrStr | None = None,
         flexible_allowed_to_use: bool | None = None,
-        details: list[Detail1 | Detail1Dict] | None = None,
+        details: list[DetailWithTargetAsset | DetailWithTargetAssetDict] | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestPlanEditResponse:
@@ -475,7 +478,7 @@ class AutoInvest:
         subscription_cycle: SubscriptionCycleOrStr,
         subscription_start_time: int,
         source_asset: str,
-        details: list[Detail1 | Detail1Dict],
+        details: list[DetailWithTargetAsset | DetailWithTargetAssetDict],
         timestamp: int,
         signature: str,
         *,
@@ -548,7 +551,7 @@ class AutoInvest:
         flexible_allowed_to_use: bool | None = None,
         plan_id: int | None = None,
         index_id: int | None = None,
-        details: list[Detail5 | Detail5Dict] | None = None,
+        details: list[DetailOneTimeTransactionTrade | DetailOneTimeTransactionTradeDict] | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestOneOffResponse:
@@ -819,7 +822,7 @@ class AutoInvest:
         start_time: int | None = None,
         end_time: int | None = None,
         target_asset: int | None = None,
-        plan_type: PlanType1OrStr | None = None,
+        plan_type: PlanTypeQuerySubscriptionTransactionHistoryOrStr | None = None,
         size: int | None = None,
         current: int | None = None,
         recv_window: int | None = None,
@@ -876,12 +879,12 @@ class AsyncAutoInvest:
     async def change_plan_status(
         self,
         plan_id: int,
-        status: Status1OrStr,
+        status: StatusChangePlanStatusOrStr,
         timestamp: int,
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestPlanEditStatusResponse:
         """Change Plan Status
 
@@ -914,7 +917,7 @@ class AsyncAutoInvest:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestPlanListResponse:
         """Query plan lists
 
@@ -947,7 +950,7 @@ class AsyncAutoInvest:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1LendingAutoInvestTargetAssetRoiListResponse]:
         """ROI return list for target asset
 
@@ -987,7 +990,7 @@ class AsyncAutoInvest:
         size: int | None = None,
         current: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestTargetAssetListResponse:
         """Weight(IP): 1
 
@@ -1028,7 +1031,7 @@ class AsyncAutoInvest:
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1LendingAutoInvestRebalanceHistoryResponse]:
         """Get the history of Index Linked Plan Redemption transactions
 
@@ -1075,7 +1078,7 @@ class AsyncAutoInvest:
         *,
         request_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestRedeemResponse:
         """To redeem index-Linked plan holdings
 
@@ -1120,7 +1123,7 @@ class AsyncAutoInvest:
         asset: str | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1LendingAutoInvestRedeemHistoryResponse]:
         """Get the history of Index Linked Plan Redemption transactions
 
@@ -1175,9 +1178,9 @@ class AsyncAutoInvest:
         subscription_start_day: int | None = None,
         subscription_start_weekday: SubscriptionStartWeekdayOrStr | None = None,
         flexible_allowed_to_use: bool | None = None,
-        details: list[Detail1 | Detail1Dict] | None = None,
+        details: list[DetailWithTargetAsset | DetailWithTargetAssetDict] | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestPlanEditResponse:
         """Query Source Asset to be used for investment
 
@@ -1230,7 +1233,7 @@ class AsyncAutoInvest:
         subscription_cycle: SubscriptionCycleOrStr,
         subscription_start_time: int,
         source_asset: str,
-        details: list[Detail1 | Detail1Dict],
+        details: list[DetailWithTargetAsset | DetailWithTargetAssetDict],
         timestamp: int,
         signature: str,
         *,
@@ -1240,7 +1243,7 @@ class AsyncAutoInvest:
         subscription_start_weekday: SubscriptionStartWeekdayOrStr | None = None,
         flexible_allowed_to_use: bool | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestPlanAddResponse:
         """Post an investment plan creation
 
@@ -1303,9 +1306,9 @@ class AsyncAutoInvest:
         flexible_allowed_to_use: bool | None = None,
         plan_id: int | None = None,
         index_id: int | None = None,
-        details: list[Detail5 | Detail5Dict] | None = None,
+        details: list[DetailOneTimeTransactionTrade | DetailOneTimeTransactionTradeDict] | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestOneOffResponse:
         """One time transaction
 
@@ -1355,7 +1358,7 @@ class AsyncAutoInvest:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestIndexInfoResponse:
         """Query index details
 
@@ -1387,7 +1390,7 @@ class AsyncAutoInvest:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestIndexUserSummaryResponse:
         """Details on users Index-Linked plan position details
 
@@ -1420,7 +1423,7 @@ class AsyncAutoInvest:
         *,
         request_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestOneOffStatusResponse:
         """Transaction status for one-time transaction
 
@@ -1457,7 +1460,7 @@ class AsyncAutoInvest:
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestAllAssetResponse:
         """Query all source assets and target assets
 
@@ -1489,7 +1492,7 @@ class AsyncAutoInvest:
         plan_id: int | None = None,
         request_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestPlanIdResponse:
         """Query holding details of the plan
 
@@ -1530,7 +1533,7 @@ class AsyncAutoInvest:
         index_id: int | None = None,
         flexible_allowed_to_use: bool | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SapiV1LendingAutoInvestSourceAssetListResponse:
         """Query Source Asset to be used for investment
 
@@ -1574,11 +1577,11 @@ class AsyncAutoInvest:
         start_time: int | None = None,
         end_time: int | None = None,
         target_asset: int | None = None,
-        plan_type: PlanType1OrStr | None = None,
+        plan_type: PlanTypeQuerySubscriptionTransactionHistoryOrStr | None = None,
         size: int | None = None,
         current: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SapiV1LendingAutoInvestHistoryListResponse]:
         """Query subscription transaction history of a plan
 
@@ -1628,7 +1631,7 @@ class AutoInvestWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
     def change_plan_status(
         self,
         plan_id: int,
-        status: Status1OrStr,
+        status: StatusChangePlanStatusOrStr,
         timestamp: int,
         signature: str,
         *,
@@ -1655,7 +1658,7 @@ class AutoInvestWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/sapi/v1/lending/auto-invest/plan/edit-status"),
             query_params=[
                 param[int]("planId", plan_id),
-                param[Status1OrStr]("status", status),
+                param[StatusChangePlanStatusOrStr]("status", status),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[int | None]("recvWindow", recv_window),
@@ -1956,7 +1959,7 @@ class AutoInvestWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         subscription_start_day: int | None = None,
         subscription_start_weekday: SubscriptionStartWeekdayOrStr | None = None,
         flexible_allowed_to_use: bool | None = None,
-        details: list[Detail1 | Detail1Dict] | None = None,
+        details: list[DetailWithTargetAsset | DetailWithTargetAssetDict] | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingAutoInvestPlanEditResponse, InvestmentPlanAdjustmentErrorBody]:
@@ -1996,7 +1999,7 @@ class AutoInvestWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
                 param[int | None]("subscriptionStartDay", subscription_start_day),
                 param[SubscriptionStartWeekdayOrStr | None]("subscriptionStartWeekday", subscription_start_weekday),
                 param[bool | None]("flexibleAllowedToUse", flexible_allowed_to_use),
-                param[list[Detail1 | Detail1Dict] | None]("details", details),
+                param[list[DetailWithTargetAsset | DetailWithTargetAssetDict] | None]("details", details),
                 param[int | None]("recvWindow", recv_window),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
@@ -2014,7 +2017,7 @@ class AutoInvestWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         subscription_cycle: SubscriptionCycleOrStr,
         subscription_start_time: int,
         source_asset: str,
-        details: list[Detail1 | Detail1Dict],
+        details: list[DetailWithTargetAsset | DetailWithTargetAssetDict],
         timestamp: int,
         signature: str,
         *,
@@ -2061,7 +2064,7 @@ class AutoInvestWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
                 param[SubscriptionCycleOrStr]("subscriptionCycle", subscription_cycle),
                 param[int]("subscriptionStartTime", subscription_start_time),
                 param[str]("sourceAsset", source_asset),
-                param[list[Detail1 | Detail1Dict]]("details", details),
+                param[list[DetailWithTargetAsset | DetailWithTargetAssetDict]]("details", details),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[str | None]("requestId", request_id),
@@ -2090,7 +2093,7 @@ class AutoInvestWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         flexible_allowed_to_use: bool | None = None,
         plan_id: int | None = None,
         index_id: int | None = None,
-        details: list[Detail5 | Detail5Dict] | None = None,
+        details: list[DetailOneTimeTransactionTrade | DetailOneTimeTransactionTradeDict] | None = None,
         recv_window: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingAutoInvestOneOffResponse, OneTimeTransactionTradeErrorBody]:
@@ -2128,7 +2131,9 @@ class AutoInvestWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
                 param[bool | None]("flexibleAllowedToUse", flexible_allowed_to_use),
                 param[int | None]("planId", plan_id),
                 param[int | None]("indexId", index_id),
-                param[list[Detail5 | Detail5Dict] | None]("details", details),
+                param[list[DetailOneTimeTransactionTrade | DetailOneTimeTransactionTradeDict] | None](
+                    "details", details
+                ),
                 param[int | None]("recvWindow", recv_window),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
@@ -2389,7 +2394,7 @@ class AutoInvestWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         start_time: int | None = None,
         end_time: int | None = None,
         target_asset: int | None = None,
-        plan_type: PlanType1OrStr | None = None,
+        plan_type: PlanTypeQuerySubscriptionTransactionHistoryOrStr | None = None,
         size: int | None = None,
         current: int | None = None,
         recv_window: int | None = None,
@@ -2425,7 +2430,7 @@ class AutoInvestWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
                 param[int | None]("startTime", start_time),
                 param[int | None]("endTime", end_time),
                 param[int | None]("targetAsset", target_asset),
-                param[PlanType1OrStr | None]("planType", plan_type),
+                param[PlanTypeQuerySubscriptionTransactionHistoryOrStr | None]("planType", plan_type),
                 param[int | None]("size", size),
                 param[int | None]("current", current),
                 param[int | None]("recvWindow", recv_window),
@@ -2441,12 +2446,12 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
     async def change_plan_status(
         self,
         plan_id: int,
-        status: Status1OrStr,
+        status: StatusChangePlanStatusOrStr,
         timestamp: int,
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingAutoInvestPlanEditStatusResponse, ChangePlanStatusErrorBody]:
         """Change Plan Status
 
@@ -2468,7 +2473,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/sapi/v1/lending/auto-invest/plan/edit-status"),
             query_params=[
                 param[int]("planId", plan_id),
-                param[Status1OrStr]("status", status),
+                param[StatusChangePlanStatusOrStr]("status", status),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[int | None]("recvWindow", recv_window),
@@ -2487,7 +2492,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingAutoInvestPlanListResponse, GetListOfPlansErrorBody]:
         """Query plan lists
 
@@ -2526,7 +2531,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1LendingAutoInvestTargetAssetRoiListResponse], GetTargetAssetRoiDataUserDataErrorBody]:
         """ROI return list for target asset
 
@@ -2568,7 +2573,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         size: int | None = None,
         current: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingAutoInvestTargetAssetListResponse, GetTargetAssetListUserDataErrorBody]:
         """Weight(IP): 1
 
@@ -2611,7 +2616,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         current: int | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[SapiV1LendingAutoInvestRebalanceHistoryResponse], IndexLinkedPlanRebalanceDetailsUserDataErrorBody
     ]:
@@ -2662,7 +2667,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         request_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingAutoInvestRedeemResponse, IndexLinkedPlanRedemptionTradeErrorBody]:
         """To redeem index-Linked plan holdings
 
@@ -2710,7 +2715,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         asset: str | None = None,
         size: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[SapiV1LendingAutoInvestRedeemHistoryResponse], IndexLinkedPlanRedemptionHistoryUserDataErrorBody
     ]:
@@ -2769,9 +2774,9 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         subscription_start_day: int | None = None,
         subscription_start_weekday: SubscriptionStartWeekdayOrStr | None = None,
         flexible_allowed_to_use: bool | None = None,
-        details: list[Detail1 | Detail1Dict] | None = None,
+        details: list[DetailWithTargetAsset | DetailWithTargetAssetDict] | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingAutoInvestPlanEditResponse, InvestmentPlanAdjustmentErrorBody]:
         """Query Source Asset to be used for investment
 
@@ -2809,7 +2814,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
                 param[int | None]("subscriptionStartDay", subscription_start_day),
                 param[SubscriptionStartWeekdayOrStr | None]("subscriptionStartWeekday", subscription_start_weekday),
                 param[bool | None]("flexibleAllowedToUse", flexible_allowed_to_use),
-                param[list[Detail1 | Detail1Dict] | None]("details", details),
+                param[list[DetailWithTargetAsset | DetailWithTargetAssetDict] | None]("details", details),
                 param[int | None]("recvWindow", recv_window),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
@@ -2827,7 +2832,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         subscription_cycle: SubscriptionCycleOrStr,
         subscription_start_time: int,
         source_asset: str,
-        details: list[Detail1 | Detail1Dict],
+        details: list[DetailWithTargetAsset | DetailWithTargetAssetDict],
         timestamp: int,
         signature: str,
         *,
@@ -2837,7 +2842,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         subscription_start_weekday: SubscriptionStartWeekdayOrStr | None = None,
         flexible_allowed_to_use: bool | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingAutoInvestPlanAddResponse, InvestmentPlanCreationUserDataErrorBody]:
         """Post an investment plan creation
 
@@ -2874,7 +2879,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
                 param[SubscriptionCycleOrStr]("subscriptionCycle", subscription_cycle),
                 param[int]("subscriptionStartTime", subscription_start_time),
                 param[str]("sourceAsset", source_asset),
-                param[list[Detail1 | Detail1Dict]]("details", details),
+                param[list[DetailWithTargetAsset | DetailWithTargetAssetDict]]("details", details),
                 param[int]("timestamp", timestamp),
                 param[str]("signature", signature),
                 param[str | None]("requestId", request_id),
@@ -2903,9 +2908,9 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         flexible_allowed_to_use: bool | None = None,
         plan_id: int | None = None,
         index_id: int | None = None,
-        details: list[Detail5 | Detail5Dict] | None = None,
+        details: list[DetailOneTimeTransactionTrade | DetailOneTimeTransactionTradeDict] | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingAutoInvestOneOffResponse, OneTimeTransactionTradeErrorBody]:
         """One time transaction
 
@@ -2941,7 +2946,9 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
                 param[bool | None]("flexibleAllowedToUse", flexible_allowed_to_use),
                 param[int | None]("planId", plan_id),
                 param[int | None]("indexId", index_id),
-                param[list[Detail5 | Detail5Dict] | None]("details", details),
+                param[list[DetailOneTimeTransactionTrade | DetailOneTimeTransactionTradeDict] | None](
+                    "details", details
+                ),
                 param[int | None]("recvWindow", recv_window),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
@@ -2958,7 +2965,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingAutoInvestIndexInfoResponse, QueryIndexDetailsUserDataErrorBody]:
         """Query index details
 
@@ -2996,7 +3003,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         SapiV1LendingAutoInvestIndexUserSummaryResponse, QueryIndexLinkedPlanPositionDetailsUserDataErrorBody
     ]:
@@ -3037,7 +3044,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         request_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingAutoInvestOneOffStatusResponse, QueryOneTimeTransactionStatusUserDataErrorBody]:
         """Transaction status for one-time transaction
 
@@ -3076,7 +3083,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         signature: str,
         *,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingAutoInvestAllAssetResponse, QueryAllSourceAssetAndTargetAssetUserDataErrorBody]:
         """Query all source assets and target assets
 
@@ -3113,7 +3120,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         plan_id: int | None = None,
         request_id: str | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingAutoInvestPlanIdResponse, QueryHoldingDetailsOfThePlanErrorBody]:
         """Query holding details of the plan
 
@@ -3156,7 +3163,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         index_id: int | None = None,
         flexible_allowed_to_use: bool | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SapiV1LendingAutoInvestSourceAssetListResponse, QuerySourceAssetListUserDataErrorBody]:
         """Query Source Asset to be used for investment
 
@@ -3202,11 +3209,11 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         start_time: int | None = None,
         end_time: int | None = None,
         target_asset: int | None = None,
-        plan_type: PlanType1OrStr | None = None,
+        plan_type: PlanTypeQuerySubscriptionTransactionHistoryOrStr | None = None,
         size: int | None = None,
         current: int | None = None,
         recv_window: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SapiV1LendingAutoInvestHistoryListResponse], QuerySubscriptionTransactionHistoryErrorBody]:
         """Query subscription transaction history of a plan
 
@@ -3238,7 +3245,7 @@ class AsyncAutoInvestWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
                 param[int | None]("startTime", start_time),
                 param[int | None]("endTime", end_time),
                 param[int | None]("targetAsset", target_asset),
-                param[PlanType1OrStr | None]("planType", plan_type),
+                param[PlanTypeQuerySubscriptionTransactionHistoryOrStr | None]("planType", plan_type),
                 param[int | None]("size", size),
                 param[int | None]("current", current),
                 param[int | None]("recvWindow", recv_window),

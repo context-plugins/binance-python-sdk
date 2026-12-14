@@ -3,14 +3,17 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .row10 import Row10, Row10Dict
+from .row_sapi_v1_asset_custody_transfer_history_response import (
+    RowSapiV1AssetCustodyTransferHistoryResponse,
+    RowSapiV1AssetCustodyTransferHistoryResponseDict,
+)
 
 
 class SapiV1AssetCustodyTransferHistoryResponse(SdkBaseModel):
     total: int
-    rows: list[Row10]
+    rows: list[RowSapiV1AssetCustodyTransferHistoryResponse]
 
 
 class SapiV1AssetCustodyTransferHistoryResponseDict(TypedDict):
     total: int
-    rows: list[Row10Dict]
+    rows: list[RowSapiV1AssetCustodyTransferHistoryResponseDict]

@@ -1,7 +1,11 @@
 from __future__ import annotations
 
-from typing import TypeAlias
+from typing import Annotated, TypeAlias
 
-ApiV3KlinesResponse: TypeAlias = int | str
+from pydantic import Field
 
-ApiV3KlinesResponseDict: TypeAlias = int | str
+from ...core import Unknown
+
+ApiV3KlinesResponse: TypeAlias = Annotated[str | int | Unknown, Field(union_mode="left_to_right")]
+
+ApiV3KlinesResponseDict: TypeAlias = str | int

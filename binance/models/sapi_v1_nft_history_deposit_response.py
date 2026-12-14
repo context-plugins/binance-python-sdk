@@ -4,14 +4,17 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .list4 import List4, List4Dict
+from .list_sapi_v1_nft_history_deposit_response import (
+    ListSapiV1NftHistoryDepositResponse,
+    ListSapiV1NftHistoryDepositResponseDict,
+)
 
 
 class SapiV1NftHistoryDepositResponse(SdkBaseModel):
     total: int
-    list_: list[List4] = Field(alias="list")
+    list_: list[ListSapiV1NftHistoryDepositResponse] = Field(alias="list")
 
 
 class SapiV1NftHistoryDepositResponseDict(TypedDict):
     total: int
-    list_: list[List4Dict]
+    list_: list[ListSapiV1NftHistoryDepositResponseDict]

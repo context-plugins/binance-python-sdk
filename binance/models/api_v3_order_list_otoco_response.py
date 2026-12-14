@@ -4,8 +4,8 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .order1 import Order1, Order1Dict
-from .order_report3 import OrderReport3, OrderReport3Dict
+from .order_report_with_working_time import OrderReportWithWorkingTime, OrderReportWithWorkingTimeDict
+from .order_without_orig_client_order_id import OrderWithoutOrigClientOrderId, OrderWithoutOrigClientOrderIdDict
 
 
 class ApiV3OrderListOtocoResponse(SdkBaseModel):
@@ -16,8 +16,8 @@ class ApiV3OrderListOtocoResponse(SdkBaseModel):
     list_client_order_id: str = Field(alias="listClientOrderId")
     transaction_time: int = Field(alias="transactionTime")
     symbol: str
-    orders: list[Order1]
-    order_reports: list[OrderReport3] = Field(alias="orderReports")
+    orders: list[OrderWithoutOrigClientOrderId]
+    order_reports: list[OrderReportWithWorkingTime] = Field(alias="orderReports")
 
 
 class ApiV3OrderListOtocoResponseDict(TypedDict):
@@ -28,5 +28,5 @@ class ApiV3OrderListOtocoResponseDict(TypedDict):
     list_client_order_id: str
     transaction_time: int
     symbol: str
-    orders: list[Order1Dict]
-    order_reports: list[OrderReport3Dict]
+    orders: list[OrderWithoutOrigClientOrderIdDict]
+    order_reports: list[OrderReportWithWorkingTimeDict]

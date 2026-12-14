@@ -4,12 +4,13 @@
 
 Accessor: `client.nft` · Source: `binance/apis/nft.py` · 4 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.nft.get_nft_asset_user_data
 
 - **Route**: `GET /sapi/v1/nft/user/getAsset`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_nft_asset_user_data(timestamp: int, signature: str, *, limit: int | None = None, page: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `limit` — query · `page` — query · `recv_window` — query `recvWindow`
@@ -28,6 +29,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/nft/history/deposit`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_nft_deposit_history_user_data(timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, limit: int | None = None, page: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `limit` — query · `page` — query · `recv_window` — query `recvWindow`
@@ -46,6 +48,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/nft/history/transactions`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_nft_transaction_history_user_data(order_type: int, timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, limit: int | None = None, page: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `order_type`, `timestamp`, `signature`
 - **Params**: `order_type` — query `orderType` · `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `limit` — query · `page` — query · `recv_window` — query `recvWindow`
@@ -64,6 +67,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /sapi/v1/nft/history/withdraw`
 - **Auth**: `api_key_auth`
+- **Server**: `default`
 - **Signature**: `def get_nft_withdraw_history_user_data(timestamp: int, signature: str, *, start_time: int | None = None, end_time: int | None = None, limit: int | None = None, page: int | None = None, recv_window: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `timestamp`, `signature`
 - **Params**: `timestamp` — query · `signature` — query · `start_time` — query `startTime` · `end_time` — query `endTime` · `limit` — query · `page` — query · `recv_window` — query `recvWindow`
